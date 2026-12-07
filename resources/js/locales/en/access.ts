@@ -97,6 +97,9 @@ export default {
       audit: {
         view: 'View Inventory Activity Logs and Stock Audits',
       },
+      log: {
+        view: 'View Inventory Activity Logs and Asset Logs',
+      },
       notifications: {
         manage: 'View and Manage Personal Notifications',
       },

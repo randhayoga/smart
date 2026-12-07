@@ -65,6 +65,7 @@ use App\Http\Controllers\Smart\Admin\ManualRequest\ManualRequestController;
 use App\Http\Controllers\Smart\Admin\ManualRequest\ManualRequestCatalogController;
 use App\Http\Controllers\Smart\Admin\ManualRequest\ManualRequestOptionController;
 use App\Http\Controllers\Smart\Admin\Employees\EmployeeController;
+use App\Http\Controllers\Smart\Admin\Employees\EmployeeFacilityController;
 use App\Http\Controllers\Smart\Admin\Employees\EmployeeLoanController;
 use App\Http\Controllers\Smart\MultiRoles\AssetDeletionApproval\AdminAssetDeletionApprovalController;
 use App\Http\Controllers\Smart\MultiRoles\AssetDeletionApproval\ManagerAssetDeletionApprovalController;
@@ -231,6 +232,13 @@ Route::middleware(['auth'])->prefix('smart')->name('smart.')->group(function () 
     Route::middleware(['permission:karyawan.view'])->group(function () {
         Route::get('/employee-list', [EmployeeController::class, 'index'])->name('employees.index');
         Route::get('/employee-list/{employee}/loans', [EmployeeLoanController::class, 'index'])->name('employees.loans');
+        Route::get('/employee-list/{employee}/facilities', [EmployeeFacilityController::class, 'index'])->name('employees.facilities.index');
+    });
+
+    // Employee Facilities Management
+    Route::middleware(['permission:inventory.manage'])->group(function () {
+        Route::post('/employee-list/{employee}/facilities', [EmployeeFacilityController::class, 'store'])->name('employees.facilities.store');
+        Route::delete('/employee-list/{employee}/facilities/{facility}', [EmployeeFacilityController::class, 'destroy'])->name('employees.facilities.destroy');
     });
 
     // Asset & Inventory Logs

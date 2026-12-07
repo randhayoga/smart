@@ -23,6 +23,8 @@ import DataTable from '@/Components/DataTable.vue';
 import ResetFilterButton from '@/Components/ResetFilterButton.vue';
 import Tabs from '@/Components/Tabs.vue';
 import DetailAssetModal from '@/Pages/Smart/Admin/StockManagement/Modals/DetailAssetModal.vue';
+import EmployeeFacilitiesTab from '../Tabs/EmployeeFacilitiesTab.vue';
+import type { EmployeeFacilityItem } from './FacilityFormModal.vue';
 import type { ColumnDef } from '@tanstack/vue-table';
 import { X, ArrowUpDown, Loader2, ChevronDown, Eye } from 'lucide-vue-next';
 
@@ -36,6 +38,7 @@ export interface EmployeeData {
   email?: string;
   department: string;
   active_assets_count?: number;
+  facilities_count?: number;
   is_active?: boolean;
 }
 
@@ -64,6 +67,7 @@ interface Props {
 const props = defineProps<Props>();
 const emit = defineEmits<{
   (e: 'update:open', val: boolean): void;
+  (e: 'facilities-updated', payload: { employeeId: number; count: number }): void;
 }>();
 
 useModalLock(computed(() => props.open));
@@ -78,12 +82,13 @@ const openViewAssetModal = (rowOriginal: any) => {
 };
 
 // --- Active Tab State ---
-const activeTab = ref<'active' | 'history' | 'pic_active' | 'pic_history'>('active');
+const activeTab = ref<'active' | 'history' | 'pic_active' | 'pic_history' | 'facilities'>('active');
 const isLoading = ref(false);
 const activeLoans = ref<LoanItem[]>([]);
 const historicalLoans = ref<LoanItem[]>([]);
 const activeLocationAssignments = ref<LoanItem[]>([]);
 const historicalLocationAssignments = ref<LoanItem[]>([]);
+const facilities = ref<EmployeeFacilityItem[]>([]);
 
 // --- Filters for Peminjaman Aktif ---
 const activeSearchQuery = ref('');
@@ -112,6 +117,7 @@ const tabLabels = computed(() => [
   `${t('admin.historicalLoansTab')} (${historicalLoans.value.length})`,
   `${t('admin.picLocationAssignmentTab')} (${activeLocationAssignments.value.length})`,
   `${t('admin.picLocationHistoryTab')} (${historicalLocationAssignments.value.length})`,
+  `${t('admin.facilitiesTab')} (${facilities.value.filter(f => f.is_active).length})`,
 ]);
 
 const currentTabName = computed({
@@ -119,7 +125,8 @@ const currentTabName = computed({
     if (activeTab.value === 'active') return tabLabels.value[0];
     if (activeTab.value === 'history') return tabLabels.value[1];
     if (activeTab.value === 'pic_active') return tabLabels.value[2];
-    return tabLabels.value[3];
+    if (activeTab.value === 'pic_history') return tabLabels.value[3];
+    return tabLabels.value[4];
   },
   set(val: string) {
     if (val === tabLabels.value[0]) {
@@ -128,8 +135,10 @@ const currentTabName = computed({
       activeTab.value = 'history';
     } else if (val === tabLabels.value[2]) {
       activeTab.value = 'pic_active';
-    } else {
+    } else if (val === tabLabels.value[3]) {
       activeTab.value = 'pic_history';
+    } else {
+      activeTab.value = 'facilities';
     }
     clearPicFilters();
   }
@@ -318,27 +327,41 @@ const picRowsPerPageLabel = computed(() => {
   return picRowsPerPage.value;
 });
 
-// Fetch employee loans from endpoint
+// Fetch employee loans and facilities in parallel
 const fetchEmployeeLoans = async () => {
   if (!props.employee) return;
   isLoading.value = true;
 
   try {
-    const url = `/smart/employee-list/${props.employee.id}/loans`;
-    const response = await axios.get(url);
-    activeLoans.value = response.data.active || [];
-    historicalLoans.value = response.data.history || [];
-    activeLocationAssignments.value = response.data.active_location_assignments || [];
-    historicalLocationAssignments.value = response.data.location_assignment_history || [];
+    const [loansResp, facilitiesResp] = await Promise.all([
+      axios.get(`/smart/employee-list/${props.employee.id}/loans`),
+      axios.get(`/smart/employee-list/${props.employee.id}/facilities`),
+    ]);
+    activeLoans.value = loansResp.data.active || [];
+    historicalLoans.value = loansResp.data.history || [];
+    activeLocationAssignments.value = loansResp.data.active_location_assignments || [];
+    historicalLocationAssignments.value = loansResp.data.location_assignment_history || [];
+    facilities.value = facilitiesResp.data.facilities || [];
   } catch (err: any) {
-    console.error('Failed to fetch employee loans:', err);
+    console.error('Failed to fetch employee details:', err);
     toast.error(t('admin.loadLoansFailed'));
     activeLoans.value = [];
     historicalLoans.value = [];
     activeLocationAssignments.value = [];
     historicalLocationAssignments.value = [];
+    facilities.value = [];
   } finally {
     isLoading.value = false;
+  }
+};
+
+const handleFacilitiesUpdated = (nextFacilities: EmployeeFacilityItem[]) => {
+  facilities.value = nextFacilities;
+  if (props.employee) {
+    emit('facilities-updated', {
+      employeeId: props.employee.id,
+      count: nextFacilities.filter(f => f.is_active).length,
+    });
   }
 };
 
@@ -357,6 +380,7 @@ watch(() => props.open, (isOpen) => {
     historicalLoans.value = [];
     activeLocationAssignments.value = [];
     historicalLocationAssignments.value = [];
+    facilities.value = [];
   }
 });
 
@@ -903,7 +927,7 @@ const activeAssignmentColumns = computed<ColumnDef<LoanItem>[]>(() =>
               </div>
 
               <!-- Tab 3 & 4: PIC Location Assignment (active) & PIC Location History (completed) -->
-              <div v-else class="space-y-4">
+              <div v-else-if="activeTab === 'pic_active' || activeTab === 'pic_history'" class="space-y-4">
                 <div v-if="currentPicSource.length > 0" class="flex items-center justify-between gap-4 flex-wrap">
                   <div class="flex items-center gap-3 flex-wrap flex-grow">
                     <div class="w-full sm:w-72">
@@ -996,6 +1020,15 @@ const activeAssignmentColumns = computed<ColumnDef<LoanItem>[]>(() =>
                   />
                 </div>
               </div>
+
+              <!-- Tab 5: Facilities -->
+              <EmployeeFacilitiesTab
+                v-if="activeTab === 'facilities'"
+                :employee-id="employee?.id ?? null"
+                :employee-email="employee?.email ?? null"
+                :facilities="facilities"
+                @updated="handleFacilitiesUpdated"
+              />
             </div>
 
             <!-- Modal Footer -->

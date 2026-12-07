@@ -36,6 +36,7 @@ interface Props {
   messageClass?: string;
   showNotice?: boolean;
   maxWidthClass?: string;
+  zIndexClass?: string;
   actionType?: 'approved' | 'rejected' | string;
   processing?: boolean;
 }
@@ -52,6 +53,7 @@ const props = withDefaults(defineProps<Props>(), {
   messageClass: 'text-destructive',
   showNotice: true,
   maxWidthClass: 'max-w-[576px]',
+  zIndexClass: 'z-[100]',
   actionType: '',
   processing: false,
 });
@@ -696,7 +698,7 @@ onUnmounted(() => {
       leave-from-class="opacity-100"
       leave-to-class="opacity-0"
     >
-      <div v-if="isOpen" @click="emit('close')" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 overscroll-contain">
+      <div v-if="isOpen" @click="emit('close')" :class="['fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 overscroll-contain', zIndexClass]">
         <Transition
           enter-active-class="ease-out duration-200"
           enter-from-class="opacity-0 scale-95"

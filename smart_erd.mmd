@@ -563,3 +563,18 @@ erDiagram
     REQUEST_FULFILLMENT||--o{ASSET_OPNAME:"from fulfillment"
     REQUEST||--o{ASSET_OPNAME:"to request"
     ASSET_OPNAME||--o{REQUEST:"originates"
+
+    EMPLOYEE_FACILITY {
+        int id PK ""
+        int employee_id FK "USER_HRIS_HRD_EMPLOYEE's id"
+        varchar_50 facility_type "id_card | parking_card | email | internet"
+        varchar facility_value "nullable | filtered unique when active"
+        int assigned_by FK "nullable | USER_HRIS_HRD_EMPLOYEE's id"
+        datetime assigned_at "index"
+        int revoked_by FK "nullable | USER_HRIS_HRD_EMPLOYEE's id"
+        datetime revoked_at "nullable | index"
+    }
+
+    USER_HRIS_HRD_EMPLOYEE||--o{EMPLOYEE_FACILITY:"holds facility"
+    USER_HRIS_HRD_EMPLOYEE||--o{EMPLOYEE_FACILITY:"assigns facility"
+    USER_HRIS_HRD_EMPLOYEE||--o{EMPLOYEE_FACILITY:"revokes facility"

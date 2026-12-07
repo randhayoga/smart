@@ -97,6 +97,9 @@ export default {
       audit: {
         view: 'Lihat Log Aktivitas Inventaris dan Audit Stok',
       },
+      log: {
+        view: 'Lihat Log Aktivitas Inventaris dan Log Aset',
+      },
       notifications: {
         manage: 'Lihat dan Kelola Notifikasi Pribadi',
       },

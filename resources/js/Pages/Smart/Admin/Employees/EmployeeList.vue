@@ -4,7 +4,7 @@
  * Displays employees, departments, and active asset loan counts with search and filter capabilities.
  * Adheres to Cruddy by Design, KISS, and DRY principles.
  */
-import { ref, computed, onMounted, onUnmounted, h } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted, h } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import { Eye, ArrowUpDown, ChevronDown } from 'lucide-vue-next';
@@ -33,6 +33,10 @@ interface Props {
 
 const props = defineProps<Props>();
 
+const employeeRows = ref<EmployeeData[]>(props.employees || []);
+watch(() => props.employees, (next) => {
+  employeeRows.value = next || [];
+});
 const searchQuery = ref('');
 const departmentFilter = ref<string | number | null>('');
 const statusFilter = ref<'active' | 'all'>('active');
@@ -48,9 +52,18 @@ const openDetailModal = (emp: EmployeeData) => {
   isDetailModalOpen.value = true;
 };
 
+const handleFacilitiesUpdated = ({ employeeId, count }: { employeeId: number; count: number }) => {
+  employeeRows.value = employeeRows.value.map(emp =>
+    emp.id === employeeId ? { ...emp, facilities_count: count } : emp
+  );
+  if (selectedEmployee.value?.id === employeeId) {
+    selectedEmployee.value = { ...selectedEmployee.value, facilities_count: count };
+  }
+};
+
 // Filtered Employees computed
 const filteredEmployees = computed(() => {
-  let list = props.employees || [];
+  let list = employeeRows.value || [];
 
   if (statusFilter.value === 'active') {
     list = list.filter(emp => emp.is_active !== false);
@@ -153,6 +166,21 @@ const columns = computed<ColumnDef<EmployeeData>[]>(() => [
     cell: ({ row }) => {
       const count = Number(row.getValue('active_assets_count')) || 0;
       return h('span', { class: 'text-muted-foreground text-sm' }, t('admin.assetsCountSuffix', { count }));
+    }
+  },
+  {
+    accessorKey: 'facilities_count',
+    header: ({ column }) => h(Button, {
+      variant: 'ghost',
+      onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
+      class: 'p-0 hover:bg-transparent font-semibold text-foreground justify-start'
+    }, () => [
+      t('admin.facilitiesCount'),
+      h(ArrowUpDown, { class: 'ml-2 h-3.5 w-3.5 text-muted-foreground' }),
+    ]),
+    cell: ({ row }) => {
+      const count = Number(row.getValue('facilities_count')) || 0;
+      return h('span', { class: 'text-muted-foreground text-sm' }, t('admin.facilitiesCountSuffix', { count }));
     }
   },
   {
@@ -298,6 +326,7 @@ const pageSizeNumber = computed(() => {
       :open="isDetailModalOpen"
       :employee="selectedEmployee"
       @update:open="isDetailModalOpen = $event"
+      @facilities-updated="handleFacilitiesUpdated"
     />
   </AppLayout>
 </template>

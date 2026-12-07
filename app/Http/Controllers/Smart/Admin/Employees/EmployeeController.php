@@ -42,6 +42,13 @@ class EmployeeController extends Controller
             ->select('r.user_id', DB::raw('COUNT(DISTINCT rf.asset_id) as total_assets'))
             ->pluck('total_assets', 'r.user_id');
 
+        // Single grouped SQL query to calculate active assigned facilities per employee_id
+        $facilityCounts = DB::table('employee_facilities')
+            ->whereNull('revoked_at')
+            ->groupBy('employee_id')
+            ->select('employee_id', DB::raw('COUNT(*) as total_facilities'))
+            ->pluck('total_facilities', 'employee_id');
+
         $employees = DB::connection('user_hris')
             ->table('hrd_employee as e')
             ->leftJoin('hrd_orgchart as o', 'o.id', '=', 'e.orgchart_id')
@@ -55,7 +62,7 @@ class EmployeeController extends Controller
             ])
             ->orderBy('e.employee_id', 'asc')
             ->get()
-            ->map(function ($emp) use ($activeAssetCounts) {
+            ->map(function ($emp) use ($activeAssetCounts, $facilityCounts) {
                 $userId = (int) $emp->id;
                 $npk = $emp->employee_id !== null ? trim((string) $emp->employee_id) : '-';
                 return [
@@ -66,6 +73,7 @@ class EmployeeController extends Controller
                     'email' => $emp->email ?? '-',
                     'department' => $emp->org_name ?? '-',
                     'active_assets_count' => (int) ($activeAssetCounts[$userId] ?? 0),
+                    'facilities_count' => (int) ($facilityCounts[$userId] ?? 0),
                     'is_active' => (bool) $emp->active,
                 ];
             });
