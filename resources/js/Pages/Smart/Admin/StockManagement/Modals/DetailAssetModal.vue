@@ -16,8 +16,9 @@ import { hasAssetStatus, isMaintenanceAllowed } from '@/lib/assetStatus';
 import StatusBadge from '@/Components/StatusBadge.vue';
 import Tabs from '@/Components/Tabs.vue';
 import AssetLifecycleTab from '@/Pages/Smart/MultiRoles/Tabs/AssetLifecycleTab.vue';
-import MaintenanceTab from './MaintenanceTab.vue';
 
+const CorrectiveMaintenanceTab = defineAsyncComponent(() => import('./CorrectiveMaintenanceTab.vue'));
+const CorrectiveMaintenanceHistoryTab = defineAsyncComponent(() => import('./CorrectiveMaintenanceHistoryTab.vue'));
 const InvalidAssignmentFollowUpTab = defineAsyncComponent(() => import('./InvalidAssignmentFollowUpTab.vue'));
 const EditAssetForm = defineAsyncComponent(() => import('./EditAsset/EditAssetForm.vue'));
 
@@ -277,7 +278,11 @@ const tabs = computed(() => {
   }
 
   if (can('inventory.maintenance') && isMaintenanceAllowed(effectiveAsset.value?.status, effectiveAsset.value?.approval_status, effectiveAsset.value?.active_status)) {
-    list.push({ id: 'Perawatan', label: t('inventory.maintenanceTab') });
+    list.push({ id: 'Perawatan', label: t('inventory.correctiveMaintenanceTab') });
+  }
+
+  if (can('inventory.view') || can('inventory.maintenance')) {
+    list.push({ id: 'Riwayat Perawatan', label: t('inventory.correctiveMaintenanceHistory') });
   }
 
   list.push({ id: 'Asset Lifecycle', label: t('inventory.assetLifecycle') });
@@ -489,6 +494,7 @@ const editFormRef = ref<any>(null);
 const isEditSubmitting = ref(false);
 const maintenanceTabRef = ref<any>(null);
 const isMaintenanceSubmitting = ref(false);
+const maintenanceRefreshKey = ref(0);
 const followUpTabRef = ref<any>(null);
 const isFollowUpSubmitting = ref(false);
 
@@ -551,6 +557,7 @@ const handleMaintenanceSaved = async (payload: { maintenance: any; assetConditio
       props.asset.condition = payload.assetCondition;
     }
   }
+  maintenanceRefreshKey.value += 1;
   await completeActionAndReturnToDetail();
 };
 
@@ -907,14 +914,22 @@ const isAssetLocationActive = computed(() => {
                 @submitting="isFollowUpSubmitting = $event"
               />
 
-              <!-- ── TAB 2: PERAWATAN / MAINTENANCE ── -->
-              <MaintenanceTab
+              <!-- ── TAB 2: PERAWATAN KOREKTIF / CORRECTIVE MAINTENANCE ── -->
+              <CorrectiveMaintenanceTab
                 ref="maintenanceTabRef"
                 v-if="detailActiveTab === 'Perawatan'"
                 :asset="effectiveAsset"
                 :users="resolvedUsers"
+                :active-borrowing="resolvedActiveBorrowing"
                 @saved="handleMaintenanceSaved"
                 @submitting="isMaintenanceSubmitting = $event"
+              />
+
+              <!-- ── TAB 2b: RIWAYAT PERAWATAN KOREKTIF / CORRECTIVE HISTORY ── -->
+              <CorrectiveMaintenanceHistoryTab
+                v-if="detailActiveTab === 'Riwayat Perawatan'"
+                :asset="effectiveAsset"
+                :refresh-key="maintenanceRefreshKey"
               />
 
               <!-- ── TAB 3: JEJAK AUDIT ── -->

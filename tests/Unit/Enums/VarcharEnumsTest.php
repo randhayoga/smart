@@ -8,8 +8,7 @@ use App\Enums\AssetBorrowingType;
 use App\Enums\AssetClassification;
 use App\Enums\AssetCondition;
 use App\Enums\AssetLifecycleAction;
-use App\Enums\AssetMaintenanceSource;
-use App\Enums\AssetMaintenanceType;
+use App\Enums\AssetCorrectiveMaintenanceSource;
 use App\Enums\AssetStatus;
 use App\Enums\InventoryBurden;
 use App\Enums\LotEntryType;
@@ -30,8 +29,7 @@ class VarcharEnumsTest extends TestCase
             InventoryBurden::class,
             LotEntryType::class,
             AssetLifecycleAction::class,
-            AssetMaintenanceType::class,
-            AssetMaintenanceSource::class,
+            AssetCorrectiveMaintenanceSource::class,
             RequestStatus::class,
         ];
 

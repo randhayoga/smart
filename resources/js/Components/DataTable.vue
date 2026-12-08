@@ -442,7 +442,7 @@ onUnmounted(() => {
             <TableCell 
               v-for="cell in row.getVisibleCells()" 
               :key="cell.id" 
-              :class="['text-left', props.cellClass, getCellClass(cell)]"
+              :class="['text-left', props.cellClass, getCellClass(cell), (cell.column.columnDef.meta as any)?.cellClass]"
             >
               <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
             </TableCell>

@@ -25,7 +25,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2018-03-27 00:00:00',
                 'return_date' => '2018-03-27 13:53:58',
                 'items' => [
-                    ['type_id' => 52, 'model_id' => 171, 'reasoning' => null, 'assets' => [['asset_id' => 2056, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2018-03-27 00:00:00', 'return_at' => '2018-03-27 13:53:58']]],
+                    ['type_id' => 52, 'model_id' => 171, 'reasoning' => null, 'assets' => [['asset_id' => 4004, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2018-03-27 00:00:00', 'return_at' => '2018-03-27 13:53:58']]],
                 ],
             ],
             [
@@ -38,7 +38,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2018-04-16 00:00:00',
                 'return_date' => '2018-04-16 15:18:49',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 121, 'reasoning' => null, 'assets' => [['asset_id' => 1511, 'condition' => 'bagus', 'location_id' => 230, 'assigned_at' => '2018-04-16 00:00:00', 'return_at' => '2018-04-16 15:18:49']]],
+                    ['type_id' => 51, 'model_id' => 121, 'reasoning' => null, 'assets' => [['asset_id' => 4046, 'condition' => 'bagus', 'location_id' => 230, 'assigned_at' => '2018-04-16 00:00:00', 'return_at' => '2018-04-16 15:18:49']]],
                 ],
             ],
             [
@@ -51,7 +51,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 14:20:35',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 107, 'reasoning' => null, 'assets' => [['asset_id' => 1261, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 14:20:35']]],
+                    ['type_id' => 50, 'model_id' => 107, 'reasoning' => null, 'assets' => [['asset_id' => 4138, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 14:20:35']]],
                 ],
             ],
             [
@@ -64,7 +64,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 15:09:27',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => 'Process All', 'assets' => [['asset_id' => 1176, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 15:09:27']]],
+                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => 'Process All', 'assets' => [['asset_id' => 3736, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 15:09:27']]],
                 ],
             ],
             [
@@ -77,7 +77,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 14:03:30',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 110, 'reasoning' => null, 'assets' => [['asset_id' => 1189, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 14:03:30']]],
+                    ['type_id' => 50, 'model_id' => 110, 'reasoning' => null, 'assets' => [['asset_id' => 3767, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 14:03:30']]],
                 ],
             ],
             [
@@ -90,7 +90,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 09:56:24',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1313, 'condition' => 'bagus', 'location_id' => 225, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 09:56:24']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5266, 'condition' => 'bagus', 'location_id' => 225, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 09:56:24']]],
                 ],
             ],
             [
@@ -103,7 +103,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 14:55:26',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1278, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 14:55:26']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5188, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 14:55:26']]],
                 ],
             ],
             [
@@ -116,7 +116,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 11:10:54',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 107, 'reasoning' => null, 'assets' => [['asset_id' => 1254, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 11:10:54']]],
+                    ['type_id' => 50, 'model_id' => 107, 'reasoning' => null, 'assets' => [['asset_id' => 4107, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 11:10:54']]],
                 ],
             ],
             [
@@ -129,7 +129,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 14:10:48',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2077, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 14:10:48']]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 3651, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 14:10:48']]],
                 ],
             ],
             [
@@ -142,7 +142,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 14:26:13',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 110, 'reasoning' => null, 'assets' => [['asset_id' => 1179, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 14:26:13']]],
+                    ['type_id' => 50, 'model_id' => 110, 'reasoning' => null, 'assets' => [['asset_id' => 3748, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 14:26:13']]],
                 ],
             ],
             [
@@ -155,7 +155,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 14:26:17',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 110, 'reasoning' => null, 'assets' => [['asset_id' => 1179, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 14:26:17']]],
+                    ['type_id' => 50, 'model_id' => 110, 'reasoning' => null, 'assets' => [['asset_id' => 3748, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 14:26:17']]],
                 ],
             ],
             [
@@ -168,7 +168,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 09:50:37',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 110, 'reasoning' => null, 'assets' => [['asset_id' => 1190, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 09:50:37']]],
+                    ['type_id' => 50, 'model_id' => 110, 'reasoning' => null, 'assets' => [['asset_id' => 3768, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 09:50:37']]],
                 ],
             ],
             [
@@ -181,7 +181,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 12:58:34',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1278, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 12:58:34']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5188, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 12:58:34']]],
                 ],
             ],
             [
@@ -194,7 +194,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 15:05:18',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1278, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 15:05:18']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5188, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 15:05:18']]],
                 ],
             ],
             [
@@ -207,7 +207,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 10:03:42',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 1234, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 10:03:42']]],
+                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 3936, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 10:03:42']]],
                 ],
             ],
             [
@@ -220,7 +220,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 13:26:09',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1320, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 13:26:09']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5280, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 13:26:09']]],
                 ],
             ],
             [
@@ -233,7 +233,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 11:12:54',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1281, 'condition' => 'bagus', 'location_id' => 166, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 11:12:54']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5195, 'condition' => 'bagus', 'location_id' => 166, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 11:12:54']]],
                 ],
             ],
             [
@@ -246,7 +246,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 11:13:13',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1281, 'condition' => 'bagus', 'location_id' => 166, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 11:13:13']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5195, 'condition' => 'bagus', 'location_id' => 166, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 11:13:13']]],
                 ],
             ],
             [
@@ -259,7 +259,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 11:13:59',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1281, 'condition' => 'bagus', 'location_id' => 166, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 11:13:59']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5195, 'condition' => 'bagus', 'location_id' => 166, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 11:13:59']]],
                 ],
             ],
             [
@@ -272,7 +272,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 13:02:38',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 98, 'reasoning' => null, 'assets' => [['asset_id' => 997, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 13:02:38']]],
+                    ['type_id' => 50, 'model_id' => 98, 'reasoning' => null, 'assets' => [['asset_id' => 3392, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 13:02:38']]],
                 ],
             ],
             [
@@ -285,7 +285,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 13:28:19',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1286, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 13:28:19']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5205, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 13:28:19']]],
                 ],
             ],
             [
@@ -298,7 +298,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 13:39:03',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 101, 'reasoning' => null, 'assets' => [['asset_id' => 1042, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 13:39:03']]],
+                    ['type_id' => 50, 'model_id' => 101, 'reasoning' => null, 'assets' => [['asset_id' => 3466, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 13:39:03']]],
                 ],
             ],
             [
@@ -311,7 +311,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-18 13:19:35',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 959, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 13:19:35']]],
+                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 3334, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-18 13:19:35']]],
                 ],
             ],
             [
@@ -324,7 +324,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-22 09:19:45',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1299, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-22 09:19:45']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5231, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-22 09:19:45']]],
                 ],
             ],
             [
@@ -337,7 +337,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2019-02-22 10:23:00',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1281, 'condition' => 'bagus', 'location_id' => 166, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-22 10:23:00']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5195, 'condition' => 'bagus', 'location_id' => 166, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2019-02-22 10:23:00']]],
                 ],
             ],
             [
@@ -350,7 +350,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2023-01-12 15:21:55',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1268, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2023-01-12 15:21:55']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5162, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2023-01-12 15:21:55']]],
                 ],
             ],
             [
@@ -363,7 +363,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2023-01-13 09:57:58',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1300, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2023-01-13 09:57:58']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5233, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2023-01-13 09:57:58']]],
                 ],
             ],
             [
@@ -376,7 +376,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2023-10-28 23:10:17',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1262, 'condition' => 'bagus', 'location_id' => 175, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2023-10-28 23:10:17']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 4144, 'condition' => 'bagus', 'location_id' => 175, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2023-10-28 23:10:17']]],
                 ],
             ],
             [
@@ -389,7 +389,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2023-10-28 22:45:42',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1311, 'condition' => 'bagus', 'location_id' => 231, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2023-10-28 22:45:42']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5255, 'condition' => 'bagus', 'location_id' => 231, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2023-10-28 22:45:42']]],
                 ],
             ],
             [
@@ -402,7 +402,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2023-11-06 15:29:11',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1304, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2023-11-06 15:29:11']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5241, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2023-11-06 15:29:11']]],
                 ],
             ],
             [
@@ -415,7 +415,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2025-01-13 08:26:21',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 136, 'reasoning' => null, 'assets' => [['asset_id' => 1557, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2025-01-13 08:26:21']]],
+                    ['type_id' => 51, 'model_id' => 136, 'reasoning' => null, 'assets' => [['asset_id' => 4113, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2025-01-13 08:26:21']]],
                 ],
             ],
             [
@@ -428,7 +428,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-18 00:00:00',
                 'return_date' => '2025-02-07 21:23:32',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1278, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2025-02-07 21:23:32']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5188, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2019-02-18 00:00:00', 'return_at' => '2025-02-07 21:23:32']]],
                 ],
             ],
             [
@@ -441,7 +441,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-22 00:00:00',
                 'return_date' => '2019-02-22 10:23:22',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1281, 'condition' => 'bagus', 'location_id' => 166, 'assigned_at' => '2019-02-22 00:00:00', 'return_at' => '2019-02-22 10:23:22']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5195, 'condition' => 'bagus', 'location_id' => 166, 'assigned_at' => '2019-02-22 00:00:00', 'return_at' => '2019-02-22 10:23:22']]],
                 ],
             ],
             [
@@ -454,7 +454,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-22 00:00:00',
                 'return_date' => '2023-10-28 22:57:33',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1299, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2019-02-22 00:00:00', 'return_at' => '2023-10-28 22:57:33']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5231, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2019-02-22 00:00:00', 'return_at' => '2023-10-28 22:57:33']]],
                 ],
             ],
             [
@@ -467,7 +467,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-02-22 00:00:00',
                 'return_date' => '2025-10-20 19:31:04',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1320, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2019-02-22 00:00:00', 'return_at' => '2025-10-20 19:31:04']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5280, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2019-02-22 00:00:00', 'return_at' => '2025-10-20 19:31:04']]],
                 ],
             ],
             [
@@ -480,7 +480,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2019-05-13 00:00:00',
                 'return_date' => '2023-01-13 10:01:39',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 1603, 'condition' => 'hilang', 'location_id' => 223, 'assigned_at' => '2019-05-13 00:00:00', 'return_at' => '2023-01-13 10:01:39']]],
+                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 5295, 'condition' => 'hilang', 'location_id' => 223, 'assigned_at' => '2019-05-13 00:00:00', 'return_at' => '2023-01-13 10:01:39']]],
                 ],
             ],
             [
@@ -493,23 +493,23 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2020-05-22 00:00:00',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 98, 'reasoning' => null, 'assets' => [['asset_id' => 978, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 989, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 990, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 991, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 992, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 996, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1000, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1001, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1054, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 980, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1174, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1184, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1209, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1220, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1234, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1245, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1251, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 50, 'model_id' => 101, 'reasoning' => null, 'assets' => [['asset_id' => 1044, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 50, 'model_id' => 105, 'reasoning' => null, 'assets' => [['asset_id' => 1096, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 50, 'model_id' => 99, 'reasoning' => null, 'assets' => [['asset_id' => 1128, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 50, 'model_id' => 100, 'reasoning' => null, 'assets' => [['asset_id' => 1142, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1146, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1151, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1153, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1154, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 50, 'model_id' => 110, 'reasoning' => null, 'assets' => [['asset_id' => 1158, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1178, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1179, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1180, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1191, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1198, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 50, 'model_id' => 107, 'reasoning' => null, 'assets' => [['asset_id' => 1254, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1255, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1258, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1263, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1265, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1266, 'condition' => 'bagus', 'location_id' => 139, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1269, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1282, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1289, 'condition' => 'bagus', 'location_id' => 120, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1294, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1296, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1301, 'condition' => 'bagus', 'location_id' => 245, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1305, 'condition' => 'bagus', 'location_id' => 95, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1307, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1308, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1310, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1315, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1319, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1323, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1329, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1331, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1335, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1337, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1338, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1345, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1352, 'condition' => 'rusak', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1353, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1358, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1372, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1373, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1375, 'condition' => 'bagus', 'location_id' => 242, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1376, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1379, 'condition' => 'bagus', 'location_id' => 165, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1382, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1385, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1389, 'condition' => 'bagus', 'location_id' => 165, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1390, 'condition' => 'bagus', 'location_id' => 151, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1392, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1394, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1396, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1399, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1401, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1402, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1403, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1404, 'condition' => 'bagus', 'location_id' => 139, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1405, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1408, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1411, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1412, 'condition' => 'bagus', 'location_id' => 139, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1413, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1414, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1416, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1417, 'condition' => 'bagus', 'location_id' => 165, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1421, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1422, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1424, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1426, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1427, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1434, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 51, 'model_id' => 120, 'reasoning' => null, 'assets' => [['asset_id' => 1462, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 1528, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1541, 'condition' => 'bagus', 'location_id' => 225, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1543, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1609, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1610, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1611, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1627, 'condition' => 'rusak', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1650, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1651, 'condition' => 'bagus', 'location_id' => 139, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 51, 'model_id' => 136, 'reasoning' => null, 'assets' => [['asset_id' => 1573, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1574, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1575, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1576, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 51, 'model_id' => 137, 'reasoning' => null, 'assets' => [['asset_id' => 1589, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1592, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1593, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1594, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1595, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1596, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1634, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1635, 'condition' => 'bagus', 'location_id' => 225, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1636, 'condition' => 'bagus', 'location_id' => 230, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 1590, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1591, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1597, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1598, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1599, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1600, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1601, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1602, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1603, 'condition' => 'hilang', 'location_id' => 223, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1604, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1607, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1608, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1612, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1613, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1615, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1616, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1617, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1619, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1620, 'condition' => 'bagus', 'location_id' => 222, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1621, 'condition' => 'bagus', 'location_id' => 242, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1622, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1624, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1628, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1629, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1630, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1631, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1643, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1644, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1645, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1646, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1655, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1657, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1665, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1690, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1691, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1693, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 51, 'model_id' => 139, 'reasoning' => null, 'assets' => [['asset_id' => 1661, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2076, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 2078, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 2083, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 2084, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 2085, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 2086, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 2088, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 2089, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 2102, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 2103, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 2106, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
-                    ['type_id' => 53, 'model_id' => 174, 'reasoning' => null, 'assets' => [['asset_id' => 2099, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 2100, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 50, 'model_id' => 98, 'reasoning' => null, 'assets' => [['asset_id' => 3361, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3384, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3385, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3386, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3387, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3391, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3395, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3396, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3487, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 3363, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3734, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3753, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3845, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3870, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3936, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3976, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3989, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 50, 'model_id' => 101, 'reasoning' => null, 'assets' => [['asset_id' => 3470, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 51, 'model_id' => 120, 'reasoning' => null, 'assets' => [['asset_id' => 3548, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 50, 'model_id' => 105, 'reasoning' => null, 'assets' => [['asset_id' => 3556, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 50, 'model_id' => 99, 'reasoning' => null, 'assets' => [['asset_id' => 3612, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 50, 'model_id' => 100, 'reasoning' => null, 'assets' => [['asset_id' => 3626, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3630, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3635, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3637, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3638, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 3650, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3652, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3657, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3658, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3659, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3660, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3662, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3663, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3923, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3924, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6333, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 50, 'model_id' => 110, 'reasoning' => null, 'assets' => [['asset_id' => 3718, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3747, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3748, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3749, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3769, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3814, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 53, 'model_id' => 174, 'reasoning' => null, 'assets' => [['asset_id' => 3908, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3909, 'condition' => 'bagus', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 4080, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 4093, 'condition' => 'bagus', 'location_id' => 225, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 4095, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6250, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6251, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6252, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6332, 'condition' => 'rusak', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6395, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6396, 'condition' => 'bagus', 'location_id' => 139, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 50, 'model_id' => 107, 'reasoning' => null, 'assets' => [['asset_id' => 4107, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 4108, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 4134, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 51, 'model_id' => 136, 'reasoning' => null, 'assets' => [['asset_id' => 4140, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 4141, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 4142, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 4143, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 4145, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5145, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5146, 'condition' => 'bagus', 'location_id' => 139, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5164, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5197, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5211, 'condition' => 'bagus', 'location_id' => 120, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5221, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5225, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5235, 'condition' => 'bagus', 'location_id' => 245, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5243, 'condition' => 'bagus', 'location_id' => 95, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5247, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5249, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5253, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5270, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5278, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6163, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6175, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6179, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6187, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6191, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6193, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6210, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6224, 'condition' => 'rusak', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6226, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6236, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6295, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6297, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6301, 'condition' => 'bagus', 'location_id' => 242, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6303, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6312, 'condition' => 'bagus', 'location_id' => 165, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6318, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6324, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6337, 'condition' => 'bagus', 'location_id' => 165, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6339, 'condition' => 'bagus', 'location_id' => 151, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6343, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6347, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6351, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6397, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6401, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6403, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6405, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6407, 'condition' => 'bagus', 'location_id' => 139, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6409, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6415, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6444, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6446, 'condition' => 'bagus', 'location_id' => 139, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6448, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6451, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6456, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6458, 'condition' => 'bagus', 'location_id' => 165, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6483, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6485, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6489, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6493, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6495, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6542, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 51, 'model_id' => 137, 'reasoning' => null, 'assets' => [['asset_id' => 5257, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5284, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5285, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5286, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5287, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5288, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6378, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6379, 'condition' => 'bagus', 'location_id' => 225, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6380, 'condition' => 'bagus', 'location_id' => 230, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 5258, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5259, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5289, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5290, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5291, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5292, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5293, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5294, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 5295, 'condition' => 'hilang', 'location_id' => 223, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6159, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6248, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6249, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6254, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6255, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6257, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6258, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6259, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6261, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6262, 'condition' => 'bagus', 'location_id' => 222, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6263, 'condition' => 'bagus', 'location_id' => 242, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6264, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6266, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6372, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6373, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6374, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6375, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6388, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6389, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6390, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6391, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6420, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6422, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6430, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6528, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6529, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 6559, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 51, 'model_id' => 139, 'reasoning' => null, 'assets' => [['asset_id' => 6426, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
                 ],
             ],
             [
@@ -522,7 +522,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2020-05-22 00:00:00',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 128, 'reasoning' => null, 'assets' => [['asset_id' => 1495, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1496, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 1497, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
+                    ['type_id' => 51, 'model_id' => 128, 'reasoning' => null, 'assets' => [['asset_id' => 3899, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3900, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00'], ['asset_id' => 3901, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-05-22 00:00:00']]],
                 ],
             ],
             [
@@ -535,7 +535,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2020-11-09 15:16:48',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1313, 'condition' => 'bagus', 'location_id' => 225, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-11-09 15:16:48']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5266, 'condition' => 'bagus', 'location_id' => 225, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-11-09 15:16:48']]],
                 ],
             ],
             [
@@ -548,7 +548,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2020-11-23 10:48:45',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 1546, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-11-23 10:48:45']]],
+                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 4098, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2020-11-23 10:48:45']]],
                 ],
             ],
             [
@@ -561,7 +561,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-01-10 17:18:12',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 1696, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-10 17:18:12']]],
+                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 6562, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-10 17:18:12']]],
                 ],
             ],
             [
@@ -574,7 +574,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-01-10 17:14:30',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 136, 'reasoning' => null, 'assets' => [['asset_id' => 1563, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-10 17:14:30']]],
+                    ['type_id' => 51, 'model_id' => 136, 'reasoning' => null, 'assets' => [['asset_id' => 4119, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-10 17:14:30']]],
                 ],
             ],
             [
@@ -587,7 +587,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-01-12 10:17:30',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1279, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-12 10:17:30']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5191, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-12 10:17:30']]],
                 ],
             ],
             [
@@ -600,7 +600,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-01-12 10:03:36',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 98, 'reasoning' => null, 'assets' => [['asset_id' => 969, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-12 10:03:36']]],
+                    ['type_id' => 50, 'model_id' => 98, 'reasoning' => null, 'assets' => [['asset_id' => 3352, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-12 10:03:36']]],
                 ],
             ],
             [
@@ -613,7 +613,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-01-12 13:25:48',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1271, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-12 13:25:48']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5168, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-12 13:25:48']]],
                 ],
             ],
             [
@@ -626,7 +626,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-01-13 15:00:31',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 1203, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-13 15:00:31']]],
+                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 3824, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-13 15:00:31']]],
                 ],
             ],
             [
@@ -639,7 +639,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-01-13 15:02:35',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1316, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-13 15:02:35']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5272, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-13 15:02:35']]],
                 ],
             ],
             [
@@ -652,7 +652,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-01-13 14:08:19',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 1244, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-13 14:08:19']]],
+                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 3973, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-13 14:08:19']]],
                 ],
             ],
             [
@@ -665,7 +665,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-01-13 13:40:24',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1286, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-13 13:40:24']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5205, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-13 13:40:24']]],
                 ],
             ],
             [
@@ -678,7 +678,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-01-13 15:01:24',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1391, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-13 15:01:24']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6341, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-13 15:01:24']]],
                 ],
             ],
             [
@@ -691,7 +691,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-01-20 10:52:20',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 1246, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-20 10:52:20']]],
+                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 3979, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-01-20 10:52:20']]],
                 ],
             ],
             [
@@ -704,7 +704,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-10-27 22:04:37',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1347, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-10-27 22:04:37']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6214, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-10-27 22:04:37']]],
                 ],
             ],
             [
@@ -717,7 +717,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-10-27 22:13:18',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1425, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-10-27 22:13:18']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6491, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-10-27 22:13:18']]],
                 ],
             ],
             [
@@ -730,7 +730,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-10-28 23:07:54',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1284, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-10-28 23:07:54']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5201, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-10-28 23:07:54']]],
                 ],
             ],
             [
@@ -743,7 +743,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-10-28 23:03:50',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1420, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-10-28 23:03:50']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6481, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-10-28 23:03:50']]],
                 ],
             ],
             [
@@ -756,7 +756,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2023-10-28 22:45:47',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1311, 'condition' => 'bagus', 'location_id' => 231, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-10-28 22:45:47']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5255, 'condition' => 'bagus', 'location_id' => 231, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2023-10-28 22:45:47']]],
                 ],
             ],
             [
@@ -769,7 +769,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2025-01-24 09:42:35',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1280, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2025-01-24 09:42:35']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5193, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2025-01-24 09:42:35']]],
                 ],
             ],
             [
@@ -782,7 +782,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2025-02-15 23:37:44',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1290, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2025-02-15 23:37:44']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5213, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2025-02-15 23:37:44']]],
                 ],
             ],
             [
@@ -795,7 +795,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2025-02-16 04:11:50',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1336, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2025-02-16 04:11:50']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6189, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2025-02-16 04:11:50']]],
                 ],
             ],
             [
@@ -808,7 +808,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2025-02-16 05:32:04',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1386, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2025-02-16 05:32:04']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6326, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2025-02-16 05:32:04']]],
                 ],
             ],
             [
@@ -821,7 +821,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-05-22 00:00:00',
                 'return_date' => '2025-02-21 10:05:26',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 136, 'reasoning' => null, 'assets' => [['asset_id' => 1561, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2025-02-21 10:05:26']]],
+                    ['type_id' => 51, 'model_id' => 136, 'reasoning' => null, 'assets' => [['asset_id' => 4117, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-05-22 00:00:00', 'return_at' => '2025-02-21 10:05:26']]],
                 ],
             ],
             [
@@ -834,7 +834,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-06-16 00:00:00',
                 'return_date' => '2021-02-09 05:51:21',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 118, 'reasoning' => null, 'assets' => [['asset_id' => 1703, 'condition' => 'bagus', 'location_id' => 224, 'assigned_at' => '2020-06-16 00:00:00', 'return_at' => '2021-02-09 05:51:21']]],
+                    ['type_id' => 51, 'model_id' => 118, 'reasoning' => null, 'assets' => [['asset_id' => 7574, 'condition' => 'bagus', 'location_id' => 224, 'assigned_at' => '2020-06-16 00:00:00', 'return_at' => '2021-02-09 05:51:21']]],
                 ],
             ],
             [
@@ -847,7 +847,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-09-24 00:00:00',
                 'return_date' => '2020-09-24 15:48:02',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 118, 'reasoning' => null, 'assets' => [['asset_id' => 1678, 'condition' => 'bagus', 'location_id' => 153, 'assigned_at' => '2020-09-24 00:00:00', 'return_at' => '2020-09-24 15:48:02']]],
+                    ['type_id' => 51, 'model_id' => 118, 'reasoning' => null, 'assets' => [['asset_id' => 6512, 'condition' => 'bagus', 'location_id' => 153, 'assigned_at' => '2020-09-24 00:00:00', 'return_at' => '2020-09-24 15:48:02']]],
                 ],
             ],
             [
@@ -860,7 +860,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-19 00:00:00',
                 'return_date' => '2020-10-19 13:22:33',
                 'items' => [
-                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3887, 'condition' => 'bagus', 'location_id' => 175, 'assigned_at' => '2020-10-19 00:00:00', 'return_at' => '2020-10-19 13:22:33']]],
+                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 1339, 'condition' => 'bagus', 'location_id' => 175, 'assigned_at' => '2020-10-19 00:00:00', 'return_at' => '2020-10-19 13:22:33']]],
                 ],
             ],
             [
@@ -873,7 +873,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-19 00:00:00',
                 'return_date' => '2020-10-19 09:44:38',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 295, 'reasoning' => null, 'assets' => [['asset_id' => 4656, 'condition' => 'bagus', 'location_id' => 192, 'assigned_at' => '2020-10-19 00:00:00', 'return_at' => '2020-10-19 09:44:38']]],
+                    ['type_id' => 2, 'model_id' => 295, 'reasoning' => null, 'assets' => [['asset_id' => 1053, 'condition' => 'bagus', 'location_id' => 192, 'assigned_at' => '2020-10-19 00:00:00', 'return_at' => '2020-10-19 09:44:38']]],
                 ],
             ],
             [
@@ -886,7 +886,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-19 00:00:00',
                 'return_date' => '2020-10-19 09:45:06',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 295, 'reasoning' => null, 'assets' => [['asset_id' => 4657, 'condition' => 'bagus', 'location_id' => 192, 'assigned_at' => '2020-10-19 00:00:00', 'return_at' => '2020-10-19 09:45:06']]],
+                    ['type_id' => 2, 'model_id' => 295, 'reasoning' => null, 'assets' => [['asset_id' => 1054, 'condition' => 'bagus', 'location_id' => 192, 'assigned_at' => '2020-10-19 00:00:00', 'return_at' => '2020-10-19 09:45:06']]],
                 ],
             ],
             [
@@ -899,7 +899,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-19 00:00:00',
                 'return_date' => '2020-10-19 09:28:34',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 295, 'reasoning' => null, 'assets' => [['asset_id' => 4651, 'condition' => 'bagus', 'location_id' => 192, 'assigned_at' => '2020-10-19 00:00:00', 'return_at' => '2020-10-19 09:28:34']]],
+                    ['type_id' => 2, 'model_id' => 295, 'reasoning' => null, 'assets' => [['asset_id' => 1048, 'condition' => 'bagus', 'location_id' => 192, 'assigned_at' => '2020-10-19 00:00:00', 'return_at' => '2020-10-19 09:28:34']]],
                 ],
             ],
             [
@@ -912,7 +912,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-22 00:00:00',
                 'return_date' => '2020-10-22 14:06:41',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 107, 'reasoning' => null, 'assets' => [['asset_id' => 1254, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2020-10-22 14:06:41']]],
+                    ['type_id' => 50, 'model_id' => 107, 'reasoning' => null, 'assets' => [['asset_id' => 4107, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2020-10-22 14:06:41']]],
                 ],
             ],
             [
@@ -925,7 +925,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-22 00:00:00',
                 'return_date' => '2020-10-22 14:08:49',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1420, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2020-10-22 14:08:49']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6481, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2020-10-22 14:08:49']]],
                 ],
             ],
             [
@@ -938,7 +938,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-22 00:00:00',
                 'return_date' => '2022-09-13 09:34:21',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 1650, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2022-09-13 09:34:21']]],
+                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 6395, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2022-09-13 09:34:21']]],
                 ],
             ],
             [
@@ -951,7 +951,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-22 00:00:00',
                 'return_date' => '2022-10-27 11:07:17',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1429, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2022-10-27 11:07:17']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6532, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2022-10-27 11:07:17']]],
                 ],
             ],
             [
@@ -964,7 +964,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-22 00:00:00',
                 'return_date' => '2023-01-12 10:03:43',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 98, 'reasoning' => null, 'assets' => [['asset_id' => 969, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2023-01-12 10:03:43']]],
+                    ['type_id' => 50, 'model_id' => 98, 'reasoning' => null, 'assets' => [['asset_id' => 3352, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2023-01-12 10:03:43']]],
                 ],
             ],
             [
@@ -977,7 +977,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-22 00:00:00',
                 'return_date' => '2023-01-13 14:59:54',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 1203, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2023-01-13 14:59:54']]],
+                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 3824, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2023-01-13 14:59:54']]],
                 ],
             ],
             [
@@ -990,7 +990,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-22 00:00:00',
                 'return_date' => '2023-01-13 14:59:06',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 1203, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2023-01-13 14:59:06']]],
+                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 3824, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2023-01-13 14:59:06']]],
                 ],
             ],
             [
@@ -1003,7 +1003,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-22 00:00:00',
                 'return_date' => '2023-01-13 14:59:11',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 1203, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2023-01-13 14:59:11']]],
+                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 3824, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2023-01-13 14:59:11']]],
                 ],
             ],
             [
@@ -1016,7 +1016,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-22 00:00:00',
                 'return_date' => '2023-01-13 14:59:38',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 1203, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2023-01-13 14:59:38']]],
+                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 3824, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2023-01-13 14:59:38']]],
                 ],
             ],
             [
@@ -1029,7 +1029,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-22 00:00:00',
                 'return_date' => '2023-10-28 22:45:50',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1311, 'condition' => 'bagus', 'location_id' => 231, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2023-10-28 22:45:50']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5255, 'condition' => 'bagus', 'location_id' => 231, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2023-10-28 22:45:50']]],
                 ],
             ],
             [
@@ -1042,7 +1042,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-22 00:00:00',
                 'return_date' => '2025-01-24 09:42:42',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1280, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2025-01-24 09:42:42']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5193, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2025-01-24 09:42:42']]],
                 ],
             ],
             [
@@ -1055,7 +1055,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-22 00:00:00',
                 'return_date' => '2025-01-24 09:42:45',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1280, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2025-01-24 09:42:45']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5193, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-10-22 00:00:00', 'return_at' => '2025-01-24 09:42:45']]],
                 ],
             ],
             [
@@ -1068,7 +1068,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-10-26 00:00:00',
                 'return_date' => '2020-10-26 10:53:54',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 174, 'reasoning' => null, 'assets' => [['asset_id' => 2096, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-10-26 00:00:00', 'return_at' => '2020-10-26 10:53:54']]],
+                    ['type_id' => 53, 'model_id' => 174, 'reasoning' => null, 'assets' => [['asset_id' => 3905, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2020-10-26 00:00:00', 'return_at' => '2020-10-26 10:53:54']]],
                 ],
             ],
             [
@@ -1081,7 +1081,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-11-09 00:00:00',
                 'return_date' => '2020-11-09 15:25:08',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1294, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2020-11-09 00:00:00', 'return_at' => '2020-11-09 15:25:08']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5221, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2020-11-09 00:00:00', 'return_at' => '2020-11-09 15:25:08']]],
                 ],
             ],
             [
@@ -1094,7 +1094,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-11-09 00:00:00',
                 'return_date' => '2023-01-12 16:47:39',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1301, 'condition' => 'bagus', 'location_id' => 245, 'assigned_at' => '2020-11-09 00:00:00', 'return_at' => '2023-01-12 16:47:39']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5235, 'condition' => 'bagus', 'location_id' => 245, 'assigned_at' => '2020-11-09 00:00:00', 'return_at' => '2023-01-12 16:47:39']]],
                 ],
             ],
             [
@@ -1107,7 +1107,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-11-09 00:00:00',
                 'return_date' => '2025-02-15 22:39:44',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => 'RTO 1 Lantai 2', 'assets' => [['asset_id' => 1329, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-11-09 00:00:00', 'return_at' => '2025-02-15 22:39:44']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => 'RTO 1 Lantai 2', 'assets' => [['asset_id' => 6175, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2020-11-09 00:00:00', 'return_at' => '2025-02-15 22:39:44']]],
                 ],
             ],
             [
@@ -1120,7 +1120,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-11-10 00:00:00',
                 'return_date' => '2020-11-10 11:03:49',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 90, 'reasoning' => null, 'assets' => [['asset_id' => 773, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-11-10 00:00:00', 'return_at' => '2020-11-10 11:03:49']]],
+                    ['type_id' => 50, 'model_id' => 90, 'reasoning' => null, 'assets' => [['asset_id' => 2816, 'condition' => 'rusak', 'location_id' => 77, 'assigned_at' => '2020-11-10 00:00:00', 'return_at' => '2020-11-10 11:03:49']]],
                 ],
             ],
             [
@@ -1133,7 +1133,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-11-10 00:00:00',
                 'return_date' => '2022-11-08 09:00:51',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1332, 'condition' => 'bagus', 'location_id' => 166, 'assigned_at' => '2020-11-10 00:00:00', 'return_at' => '2022-11-08 09:00:51']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6181, 'condition' => 'bagus', 'location_id' => 166, 'assigned_at' => '2020-11-10 00:00:00', 'return_at' => '2022-11-08 09:00:51']]],
                 ],
             ],
             [
@@ -1146,7 +1146,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-11-10 00:00:00',
                 'return_date' => '2023-01-12 10:16:50',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1346, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-11-10 00:00:00', 'return_at' => '2023-01-12 10:16:50']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6212, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-11-10 00:00:00', 'return_at' => '2023-01-12 10:16:50']]],
                 ],
             ],
             [
@@ -1159,7 +1159,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-11-10 00:00:00',
                 'return_date' => '2023-10-27 22:45:48',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1403, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-11-10 00:00:00', 'return_at' => '2023-10-27 22:45:48']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6405, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2020-11-10 00:00:00', 'return_at' => '2023-10-27 22:45:48']]],
                 ],
             ],
             [
@@ -1172,7 +1172,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-11-10 00:00:00',
                 'return_date' => '2025-01-21 09:25:54',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1355, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-11-10 00:00:00', 'return_at' => '2025-01-21 09:25:54']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6230, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-11-10 00:00:00', 'return_at' => '2025-01-21 09:25:54']]],
                 ],
             ],
             [
@@ -1185,7 +1185,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2020-11-16 00:00:00',
                 'return_date' => '2023-01-12 15:21:43',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1268, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-11-16 00:00:00', 'return_at' => '2023-01-12 15:21:43']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5162, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2020-11-16 00:00:00', 'return_at' => '2023-01-12 15:21:43']]],
                 ],
             ],
             [
@@ -1198,7 +1198,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2021-02-09 00:00:00',
                 'return_date' => '2021-02-09 06:39:40',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 1708, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2021-02-09 00:00:00', 'return_at' => '2021-02-09 06:39:40']]],
+                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 7579, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2021-02-09 00:00:00', 'return_at' => '2021-02-09 06:39:40']]],
                 ],
             ],
             [
@@ -1211,7 +1211,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2021-02-09 00:00:00',
                 'return_date' => '2021-02-09 06:49:43',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => 'Dipakai di rumah', 'assets' => [['asset_id' => 1712, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2021-02-09 00:00:00', 'return_at' => '2021-02-09 06:49:43']]],
+                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => 'Dipakai di rumah', 'assets' => [['asset_id' => 7583, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2021-02-09 00:00:00', 'return_at' => '2021-02-09 06:49:43']]],
                 ],
             ],
             [
@@ -1224,7 +1224,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2021-02-22 00:00:00',
                 'return_date' => '2021-02-22 14:52:20',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 1656, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2021-02-22 00:00:00', 'return_at' => '2021-02-22 14:52:20']]],
+                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 6421, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2021-02-22 00:00:00', 'return_at' => '2021-02-22 14:52:20']]],
                 ],
             ],
             [
@@ -1237,7 +1237,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-08-04 00:00:00',
                 'return_date' => '2022-08-04 15:40:00',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 1804, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2022-08-04 00:00:00', 'return_at' => '2022-08-04 15:40:00']]],
+                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 7891, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2022-08-04 00:00:00', 'return_at' => '2022-08-04 15:40:00']]],
                 ],
             ],
             [
@@ -1250,7 +1250,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-08-04 00:00:00',
                 'return_date' => '2026-05-25 13:29:12',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 1804, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2022-08-04 00:00:00', 'return_at' => '2026-05-25 13:29:12']]],
+                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 7891, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2022-08-04 00:00:00', 'return_at' => '2026-05-25 13:29:12']]],
                 ],
             ],
             [
@@ -1263,7 +1263,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-08-29 00:00:00',
                 'return_date' => '2022-08-29 15:23:28',
                 'items' => [
-                    ['type_id' => 57, 'model_id' => 449, 'reasoning' => null, 'assets' => [['asset_id' => 6254, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2022-08-29 00:00:00', 'return_at' => '2022-08-29 15:23:28']]],
+                    ['type_id' => 57, 'model_id' => 449, 'reasoning' => null, 'assets' => [['asset_id' => 6551, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2022-08-29 00:00:00', 'return_at' => '2022-08-29 15:23:28']]],
                 ],
             ],
             [
@@ -1276,7 +1276,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-08-29 00:00:00',
                 'return_date' => '2022-08-29 15:01:28',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 150, 'reasoning' => null, 'assets' => [['asset_id' => 1754, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2022-08-29 00:00:00', 'return_at' => '2022-08-29 15:01:28']]],
+                    ['type_id' => 51, 'model_id' => 150, 'reasoning' => null, 'assets' => [['asset_id' => 7839, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2022-08-29 00:00:00', 'return_at' => '2022-08-29 15:01:28']]],
                 ],
             ],
             [
@@ -1289,7 +1289,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-08-29 00:00:00',
                 'return_date' => '2022-08-29 14:43:38',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 150, 'reasoning' => null, 'assets' => [['asset_id' => 1755, 'condition' => 'bagus', 'location_id' => 115, 'assigned_at' => '2022-08-29 00:00:00', 'return_at' => '2022-08-29 14:43:38']]],
+                    ['type_id' => 51, 'model_id' => 150, 'reasoning' => null, 'assets' => [['asset_id' => 7840, 'condition' => 'bagus', 'location_id' => 115, 'assigned_at' => '2022-08-29 00:00:00', 'return_at' => '2022-08-29 14:43:38']]],
                 ],
             ],
             [
@@ -1302,7 +1302,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-08-29 00:00:00',
                 'return_date' => '2022-08-29 15:01:53',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 150, 'reasoning' => null, 'assets' => [['asset_id' => 1755, 'condition' => 'bagus', 'location_id' => 115, 'assigned_at' => '2022-08-29 00:00:00', 'return_at' => '2022-08-29 15:01:53']]],
+                    ['type_id' => 51, 'model_id' => 150, 'reasoning' => null, 'assets' => [['asset_id' => 7840, 'condition' => 'bagus', 'location_id' => 115, 'assigned_at' => '2022-08-29 00:00:00', 'return_at' => '2022-08-29 15:01:53']]],
                 ],
             ],
             [
@@ -1315,7 +1315,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-09-14 00:00:00',
                 'return_date' => '2023-01-13 11:43:37',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 1727, 'condition' => 'bagus', 'location_id' => 242, 'assigned_at' => '2022-09-14 00:00:00', 'return_at' => '2023-01-13 11:43:37']]],
+                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 7598, 'condition' => 'bagus', 'location_id' => 242, 'assigned_at' => '2022-09-14 00:00:00', 'return_at' => '2023-01-13 11:43:37']]],
                 ],
             ],
             [
@@ -1328,7 +1328,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-09-14 00:00:00',
                 'return_date' => '2023-01-13 11:47:24',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 152, 'reasoning' => null, 'assets' => [['asset_id' => 1797, 'condition' => 'bagus', 'location_id' => 242, 'assigned_at' => '2022-09-14 00:00:00', 'return_at' => '2023-01-13 11:47:24']]],
+                    ['type_id' => 51, 'model_id' => 152, 'reasoning' => null, 'assets' => [['asset_id' => 7883, 'condition' => 'bagus', 'location_id' => 242, 'assigned_at' => '2022-09-14 00:00:00', 'return_at' => '2023-01-13 11:47:24']]],
                 ],
             ],
             [
@@ -1341,7 +1341,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-09-14 00:00:00',
                 'return_date' => '2026-10-02 11:00:19',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 132, 'reasoning' => null, 'assets' => [['asset_id' => 1553, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2022-09-14 00:00:00', 'return_at' => '2026-10-02 11:00:19']]],
+                    ['type_id' => 51, 'model_id' => 132, 'reasoning' => null, 'assets' => [['asset_id' => 4106, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2022-09-14 00:00:00', 'return_at' => '2026-10-02 11:00:19']]],
                 ],
             ],
             [
@@ -1354,7 +1354,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-09-15 00:00:00',
                 'return_date' => '2023-01-13 09:54:11',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 1623, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2022-09-15 00:00:00', 'return_at' => '2023-01-13 09:54:11']]],
+                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 6265, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2022-09-15 00:00:00', 'return_at' => '2023-01-13 09:54:11']]],
                 ],
             ],
             [
@@ -1367,7 +1367,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-10-31 00:00:00',
                 'return_date' => '2024-04-16 13:39:25',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1303, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2022-10-31 00:00:00', 'return_at' => '2024-04-16 13:39:25']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5239, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2022-10-31 00:00:00', 'return_at' => '2024-04-16 13:39:25']]],
                 ],
             ],
             [
@@ -1380,7 +1380,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-11-02 00:00:00',
                 'return_date' => '2023-01-13 14:20:43',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 1775, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2022-11-02 00:00:00', 'return_at' => '2023-01-13 14:20:43']]],
+                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 7861, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2022-11-02 00:00:00', 'return_at' => '2023-01-13 14:20:43']]],
                 ],
             ],
             [
@@ -1393,7 +1393,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-11-08 00:00:00',
                 'return_date' => '2022-11-08 08:56:35',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1399, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2022-11-08 00:00:00', 'return_at' => '2022-11-08 08:56:35']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6397, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2022-11-08 00:00:00', 'return_at' => '2022-11-08 08:56:35']]],
                 ],
             ],
             [
@@ -1406,7 +1406,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-11-08 00:00:00',
                 'return_date' => '2023-01-13 14:42:47',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1332, 'condition' => 'bagus', 'location_id' => 166, 'assigned_at' => '2022-11-08 00:00:00', 'return_at' => '2023-01-13 14:42:47']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6181, 'condition' => 'bagus', 'location_id' => 166, 'assigned_at' => '2022-11-08 00:00:00', 'return_at' => '2023-01-13 14:42:47']]],
                 ],
             ],
             [
@@ -1419,7 +1419,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-11-18 00:00:00',
                 'return_date' => '2022-11-18 11:28:58',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1267, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2022-11-18 00:00:00', 'return_at' => '2022-11-18 11:28:58']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5160, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2022-11-18 00:00:00', 'return_at' => '2022-11-18 11:28:58']]],
                 ],
             ],
             [
@@ -1432,7 +1432,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-11-18 00:00:00',
                 'return_date' => '2022-11-18 11:21:40',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 1712, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2022-11-18 00:00:00', 'return_at' => '2022-11-18 11:21:40']]],
+                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 7583, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2022-11-18 00:00:00', 'return_at' => '2022-11-18 11:21:40']]],
                 ],
             ],
             [
@@ -1445,7 +1445,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-11-21 00:00:00',
                 'return_date' => '2022-11-21 16:12:38',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 118, 'reasoning' => null, 'assets' => [['asset_id' => 1680, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2022-11-21 00:00:00', 'return_at' => '2022-11-21 16:12:38']]],
+                    ['type_id' => 51, 'model_id' => 118, 'reasoning' => null, 'assets' => [['asset_id' => 6514, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2022-11-21 00:00:00', 'return_at' => '2022-11-21 16:12:38']]],
                 ],
             ],
             [
@@ -1458,7 +1458,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-11-21 00:00:00',
                 'return_date' => '2022-11-21 13:54:07',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 118, 'reasoning' => null, 'assets' => [['asset_id' => 1577, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2022-11-21 00:00:00', 'return_at' => '2022-11-21 13:54:07']]],
+                    ['type_id' => 51, 'model_id' => 118, 'reasoning' => null, 'assets' => [['asset_id' => 5152, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2022-11-21 00:00:00', 'return_at' => '2022-11-21 13:54:07']]],
                 ],
             ],
             [
@@ -1471,7 +1471,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-11-21 00:00:00',
                 'return_date' => '2022-12-09 13:32:35',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 1656, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2022-11-21 00:00:00', 'return_at' => '2022-12-09 13:32:35']]],
+                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 6421, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2022-11-21 00:00:00', 'return_at' => '2022-12-09 13:32:35']]],
                 ],
             ],
             [
@@ -1484,7 +1484,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-11-21 00:00:00',
                 'return_date' => '2023-01-13 13:31:21',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1267, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2022-11-21 00:00:00', 'return_at' => '2023-01-13 13:31:21']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5160, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2022-11-21 00:00:00', 'return_at' => '2023-01-13 13:31:21']]],
                 ],
             ],
             [
@@ -1497,7 +1497,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-11-21 00:00:00',
                 'return_date' => '2023-01-13 13:44:47',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 1671, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2022-11-21 00:00:00', 'return_at' => '2023-01-13 13:44:47']]],
+                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 6475, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2022-11-21 00:00:00', 'return_at' => '2023-01-13 13:44:47']]],
                 ],
             ],
             [
@@ -1510,7 +1510,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-11-22 00:00:00',
                 'return_date' => '2023-01-13 11:39:07',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 1542, 'condition' => 'bagus', 'location_id' => 115, 'assigned_at' => '2022-11-22 00:00:00', 'return_at' => '2023-01-13 11:39:07']]],
+                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 4094, 'condition' => 'bagus', 'location_id' => 115, 'assigned_at' => '2022-11-22 00:00:00', 'return_at' => '2023-01-13 11:39:07']]],
                 ],
             ],
             [
@@ -1523,7 +1523,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2022-11-29 00:00:00',
                 'return_date' => '2023-01-13 15:41:33',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 1544, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2022-11-29 00:00:00', 'return_at' => '2023-01-13 15:41:33']]],
+                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 4096, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2022-11-29 00:00:00', 'return_at' => '2023-01-13 15:41:33']]],
                 ],
             ],
             [
@@ -1536,7 +1536,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-01-13 00:00:00',
                 'return_date' => '2023-01-13 11:50:34',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 1727, 'condition' => 'bagus', 'location_id' => 242, 'assigned_at' => '2023-01-13 00:00:00', 'return_at' => '2023-01-13 11:50:34']]],
+                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 7598, 'condition' => 'bagus', 'location_id' => 242, 'assigned_at' => '2023-01-13 00:00:00', 'return_at' => '2023-01-13 11:50:34']]],
                 ],
             ],
             [
@@ -1549,7 +1549,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-01-13 00:00:00',
                 'return_date' => '2023-01-16 10:40:49',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 1808, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2023-01-13 00:00:00', 'return_at' => '2023-01-16 10:40:49']]],
+                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 7895, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2023-01-13 00:00:00', 'return_at' => '2023-01-16 10:40:49']]],
                 ],
             ],
             [
@@ -1562,7 +1562,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-01-13 00:00:00',
                 'return_date' => '2023-02-02 16:51:32',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 1784, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2023-01-13 00:00:00', 'return_at' => '2023-02-02 16:51:32']]],
+                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 7870, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2023-01-13 00:00:00', 'return_at' => '2023-02-02 16:51:32']]],
                 ],
             ],
             [
@@ -1575,7 +1575,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-01-13 00:00:00',
                 'return_date' => '2024-04-17 14:47:51',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 1686, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2023-01-13 00:00:00', 'return_at' => '2024-04-17 14:47:51']]],
+                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 6524, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2023-01-13 00:00:00', 'return_at' => '2024-04-17 14:47:51']]],
                 ],
             ],
             [
@@ -1588,7 +1588,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-01-13 00:00:00',
                 'return_date' => '2025-07-21 08:51:16',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 152, 'reasoning' => null, 'assets' => [['asset_id' => 1788, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2023-01-13 00:00:00', 'return_at' => '2025-07-21 08:51:16']]],
+                    ['type_id' => 51, 'model_id' => 152, 'reasoning' => null, 'assets' => [['asset_id' => 7874, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2023-01-13 00:00:00', 'return_at' => '2025-07-21 08:51:16']]],
                 ],
             ],
             [
@@ -1601,7 +1601,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-01-20 00:00:00',
                 'return_date' => '2023-01-20 10:32:26',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 157, 'reasoning' => null, 'assets' => [['asset_id' => 1840, 'condition' => 'bagus', 'location_id' => 243, 'assigned_at' => '2023-01-20 00:00:00', 'return_at' => '2023-01-20 10:32:26']]],
+                    ['type_id' => 51, 'model_id' => 157, 'reasoning' => null, 'assets' => [['asset_id' => 7939, 'condition' => 'bagus', 'location_id' => 243, 'assigned_at' => '2023-01-20 00:00:00', 'return_at' => '2023-01-20 10:32:26']]],
                 ],
             ],
             [
@@ -1614,8 +1614,8 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-06-21 00:00:00',
                 'return_date' => '2023-06-21 17:23:05',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 158, 'reasoning' => null, 'assets' => [['asset_id' => 1850, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2023-06-21 00:00:00', 'return_at' => '2023-06-21 15:39:59']]],
-                    ['type_id' => 69, 'model_id' => 485, 'reasoning' => null, 'assets' => [['asset_id' => 6309, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2023-06-21 00:00:00', 'return_at' => '2023-06-21 17:23:05']]],
+                    ['type_id' => 51, 'model_id' => 158, 'reasoning' => null, 'assets' => [['asset_id' => 8046, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2023-06-21 00:00:00', 'return_at' => '2023-06-21 15:39:59']]],
+                    ['type_id' => 69, 'model_id' => 485, 'reasoning' => null, 'assets' => [['asset_id' => 8047, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2023-06-21 00:00:00', 'return_at' => '2023-06-21 17:23:05']]],
                 ],
             ],
             [
@@ -1628,7 +1628,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-06-23 00:00:00',
                 'return_date' => '2023-06-23 14:32:03',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 158, 'reasoning' => null, 'assets' => [['asset_id' => 1854, 'condition' => 'bagus', 'location_id' => 245, 'assigned_at' => '2023-06-23 00:00:00', 'return_at' => '2023-06-23 14:32:03']]],
+                    ['type_id' => 51, 'model_id' => 158, 'reasoning' => null, 'assets' => [['asset_id' => 8052, 'condition' => 'bagus', 'location_id' => 245, 'assigned_at' => '2023-06-23 00:00:00', 'return_at' => '2023-06-23 14:32:03']]],
                 ],
             ],
             [
@@ -1641,7 +1641,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-06-23 00:00:00',
                 'return_date' => '2023-06-23 15:23:22',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 157, 'reasoning' => null, 'assets' => [['asset_id' => 1866, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2023-06-23 00:00:00', 'return_at' => '2023-06-23 15:23:22']]],
+                    ['type_id' => 51, 'model_id' => 157, 'reasoning' => null, 'assets' => [['asset_id' => 8064, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2023-06-23 00:00:00', 'return_at' => '2023-06-23 15:23:22']]],
                 ],
             ],
             [
@@ -1654,7 +1654,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-09-08 00:00:00',
                 'return_date' => '2023-09-08 11:08:09',
                 'items' => [
-                    ['type_id' => 69, 'model_id' => 487, 'reasoning' => null, 'assets' => [['asset_id' => 6311, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2023-09-08 00:00:00', 'return_at' => '2023-09-08 11:08:09']]],
+                    ['type_id' => 69, 'model_id' => 487, 'reasoning' => null, 'assets' => [['asset_id' => 8073, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2023-09-08 00:00:00', 'return_at' => '2023-09-08 11:08:09']]],
                 ],
             ],
             [
@@ -1667,7 +1667,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-10-02 00:00:00',
                 'return_date' => '2024-04-16 13:58:18',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 1542, 'condition' => 'bagus', 'location_id' => 115, 'assigned_at' => '2023-10-02 00:00:00', 'return_at' => '2024-04-16 13:58:18']]],
+                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 4094, 'condition' => 'bagus', 'location_id' => 115, 'assigned_at' => '2023-10-02 00:00:00', 'return_at' => '2024-04-16 13:58:18']]],
                 ],
             ],
             [
@@ -1680,7 +1680,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-10-04 00:00:00',
                 'return_date' => '2023-10-04 17:57:11',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 89, 'reasoning' => null, 'assets' => [['asset_id' => 1437, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2023-10-04 00:00:00', 'return_at' => '2023-10-04 17:57:11']]],
+                    ['type_id' => 50, 'model_id' => 89, 'reasoning' => null, 'assets' => [['asset_id' => 8080, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2023-10-04 00:00:00', 'return_at' => '2023-10-04 17:57:11']]],
                 ],
             ],
             [
@@ -1693,7 +1693,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-10-06 00:00:00',
                 'return_date' => '2023-10-06 09:07:05',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 1644, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2023-10-06 00:00:00', 'return_at' => '2023-10-06 09:07:05']]],
+                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 6389, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2023-10-06 00:00:00', 'return_at' => '2023-10-06 09:07:05']]],
                 ],
             ],
             [
@@ -1706,7 +1706,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-10-27 00:00:00',
                 'return_date' => '2023-10-27 17:06:26',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 1613, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2023-10-27 00:00:00', 'return_at' => '2023-10-27 17:06:26']]],
+                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 6255, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2023-10-27 00:00:00', 'return_at' => '2023-10-27 17:06:26']]],
                 ],
             ],
             [
@@ -1719,7 +1719,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-11-06 00:00:00',
                 'return_date' => '2024-04-25 11:29:07',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1400, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2023-11-06 00:00:00', 'return_at' => '2024-04-25 11:29:07']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6399, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2023-11-06 00:00:00', 'return_at' => '2024-04-25 11:29:07']]],
                 ],
             ],
             [
@@ -1732,7 +1732,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2023-11-06 00:00:00',
                 'return_date' => '2024-12-10 15:29:42',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 1549, 'condition' => 'bagus', 'location_id' => 115, 'assigned_at' => '2023-11-06 00:00:00', 'return_at' => '2024-12-10 15:29:42']]],
+                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 4101, 'condition' => 'bagus', 'location_id' => 115, 'assigned_at' => '2023-11-06 00:00:00', 'return_at' => '2024-12-10 15:29:42']]],
                 ],
             ],
             [
@@ -1745,7 +1745,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-22 00:00:00',
                 'return_date' => '2024-03-12 08:34:37',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 1568, 'condition' => 'bagus', 'location_id' => 138, 'assigned_at' => '2024-01-22 00:00:00', 'return_at' => '2024-03-12 08:34:37']]],
+                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 4124, 'condition' => 'bagus', 'location_id' => 138, 'assigned_at' => '2024-01-22 00:00:00', 'return_at' => '2024-03-12 08:34:37']]],
                 ],
             ],
             [
@@ -1758,7 +1758,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-22 00:00:00',
                 'return_date' => '2024-03-12 09:49:25',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1389, 'condition' => 'bagus', 'location_id' => 165, 'assigned_at' => '2024-01-22 00:00:00', 'return_at' => '2024-03-12 09:49:25']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6337, 'condition' => 'bagus', 'location_id' => 165, 'assigned_at' => '2024-01-22 00:00:00', 'return_at' => '2024-03-12 09:49:25']]],
                 ],
             ],
             [
@@ -1771,7 +1771,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-22 00:00:00',
                 'return_date' => '2024-03-12 08:37:23',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 107, 'reasoning' => null, 'assets' => [['asset_id' => 1258, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2024-01-22 00:00:00', 'return_at' => '2024-03-12 08:37:23']]],
+                    ['type_id' => 50, 'model_id' => 107, 'reasoning' => null, 'assets' => [['asset_id' => 4134, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2024-01-22 00:00:00', 'return_at' => '2024-03-12 08:37:23']]],
                 ],
             ],
             [
@@ -1784,7 +1784,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-22 00:00:00',
                 'return_date' => '2024-03-12 08:37:29',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 107, 'reasoning' => null, 'assets' => [['asset_id' => 1258, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2024-01-22 00:00:00', 'return_at' => '2024-03-12 08:37:29']]],
+                    ['type_id' => 50, 'model_id' => 107, 'reasoning' => null, 'assets' => [['asset_id' => 4134, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2024-01-22 00:00:00', 'return_at' => '2024-03-12 08:37:29']]],
                 ],
             ],
             [
@@ -1797,8 +1797,8 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-22 00:00:00',
                 'return_date' => '2024-03-12 09:24:31',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 1241, 'condition' => 'rusak', 'location_id' => 139, 'assigned_at' => '2024-01-22 00:00:00', 'return_at' => '2024-03-12 08:26:10']]],
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => 'dm', 'assets' => [['asset_id' => 1367, 'condition' => 'bagus', 'location_id' => 245, 'assigned_at' => '2024-01-22 00:00:00', 'return_at' => '2024-03-12 09:24:31']]],
+                    ['type_id' => 50, 'model_id' => 111, 'reasoning' => null, 'assets' => [['asset_id' => 3967, 'condition' => 'rusak', 'location_id' => 139, 'assigned_at' => '2024-01-22 00:00:00', 'return_at' => '2024-03-12 08:26:10']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => 'dm', 'assets' => [['asset_id' => 6285, 'condition' => 'bagus', 'location_id' => 245, 'assigned_at' => '2024-01-22 00:00:00', 'return_at' => '2024-03-12 09:24:31']]],
                 ],
             ],
             [
@@ -1811,7 +1811,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-22 00:00:00',
                 'return_date' => '2024-03-12 09:46:15',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2107, 'condition' => 'bagus', 'location_id' => 139, 'assigned_at' => '2024-01-22 00:00:00', 'return_at' => '2024-03-12 09:46:15']]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 6335, 'condition' => 'bagus', 'location_id' => 139, 'assigned_at' => '2024-01-22 00:00:00', 'return_at' => '2024-03-12 09:46:15']]],
                 ],
             ],
             [
@@ -1824,7 +1824,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-01-23 09:17:59',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 139, 'reasoning' => null, 'assets' => [['asset_id' => 1898, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-23 09:17:59']]],
+                    ['type_id' => 51, 'model_id' => 139, 'reasoning' => null, 'assets' => [['asset_id' => 8120, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-23 09:17:59']]],
                 ],
             ],
             [
@@ -1837,7 +1837,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-01-23 09:25:13',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1417, 'condition' => 'bagus', 'location_id' => 165, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-23 09:25:13']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6458, 'condition' => 'bagus', 'location_id' => 165, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-23 09:25:13']]],
                 ],
             ],
             [
@@ -1850,7 +1850,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-01-23 10:01:01',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1336, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-23 10:01:01']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6189, 'condition' => 'bagus', 'location_id' => 176, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-23 10:01:01']]],
                 ],
             ],
             [
@@ -1863,7 +1863,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-01-23 08:57:42',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1429, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-23 08:57:42']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6532, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-23 08:57:42']]],
                 ],
             ],
             [
@@ -1876,7 +1876,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-01-23 08:57:51',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1429, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-23 08:57:51']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6532, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-23 08:57:51']]],
                 ],
             ],
             [
@@ -1889,7 +1889,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-01-23 09:19:58',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 157, 'reasoning' => null, 'assets' => [['asset_id' => 1899, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-23 09:19:58']]],
+                    ['type_id' => 51, 'model_id' => 157, 'reasoning' => null, 'assets' => [['asset_id' => 8121, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-23 09:19:58']]],
                 ],
             ],
             [
@@ -1902,7 +1902,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-01-24 17:31:12',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 157, 'reasoning' => null, 'assets' => [['asset_id' => 1878, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-24 17:31:12']]],
+                    ['type_id' => 51, 'model_id' => 157, 'reasoning' => null, 'assets' => [['asset_id' => 8077, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-24 17:31:12']]],
                 ],
             ],
             [
@@ -1915,7 +1915,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-01-24 16:54:50',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 160, 'reasoning' => null, 'assets' => [['asset_id' => 1901, 'condition' => 'bagus', 'location_id' => 165, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-24 16:54:50']]],
+                    ['type_id' => 51, 'model_id' => 160, 'reasoning' => null, 'assets' => [['asset_id' => 8123, 'condition' => 'bagus', 'location_id' => 165, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-24 16:54:50']]],
                 ],
             ],
             [
@@ -1928,7 +1928,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-01-24 16:54:42',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 157, 'reasoning' => null, 'assets' => [['asset_id' => 1899, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-24 16:54:42']]],
+                    ['type_id' => 51, 'model_id' => 157, 'reasoning' => null, 'assets' => [['asset_id' => 8121, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-01-24 16:54:42']]],
                 ],
             ],
             [
@@ -1941,7 +1941,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-03-12 09:59:34',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 1740, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-03-12 09:59:34']]],
+                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 7825, 'condition' => 'bagus', 'location_id' => 232, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-03-12 09:59:34']]],
                 ],
             ],
             [
@@ -1954,7 +1954,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-03-12 09:53:49',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 1654, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-03-12 09:53:49']]],
+                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 6419, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-03-12 09:53:49']]],
                 ],
             ],
             [
@@ -1967,7 +1967,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-03-13 10:38:20',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 1620, 'condition' => 'bagus', 'location_id' => 222, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-03-13 10:38:20']]],
+                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 6262, 'condition' => 'bagus', 'location_id' => 222, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-03-13 10:38:20']]],
                 ],
             ],
             [
@@ -1980,8 +1980,8 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-03-25 11:28:30',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => 'DM', 'assets' => [['asset_id' => 1547, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-03-25 11:16:05']]],
-                    ['type_id' => 51, 'model_id' => 152, 'reasoning' => 'DM', 'assets' => [['asset_id' => 1797, 'condition' => 'bagus', 'location_id' => 242, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-03-25 11:28:30']]],
+                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => 'DM', 'assets' => [['asset_id' => 4099, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-03-25 11:16:05']]],
+                    ['type_id' => 51, 'model_id' => 152, 'reasoning' => 'DM', 'assets' => [['asset_id' => 7883, 'condition' => 'bagus', 'location_id' => 242, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-03-25 11:28:30']]],
                 ],
             ],
             [
@@ -1994,7 +1994,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-03-26 15:04:48',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 89, 'reasoning' => 'DM', 'assets' => [['asset_id' => 1438, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-03-26 15:04:48'], ['asset_id' => 1439, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-03-26 15:04:01']]],
+                    ['type_id' => 50, 'model_id' => 89, 'reasoning' => 'DM', 'assets' => [['asset_id' => 8081, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-03-26 15:04:48'], ['asset_id' => 8082, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-03-26 15:04:01']]],
                 ],
             ],
             [
@@ -2007,7 +2007,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-04-01 09:13:56',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => 'DM', 'assets' => [['asset_id' => 1783, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-04-01 09:13:56']]],
+                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => 'DM', 'assets' => [['asset_id' => 7869, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-04-01 09:13:56']]],
                 ],
             ],
             [
@@ -2020,7 +2020,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-04-24 08:56:08',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1417, 'condition' => 'bagus', 'location_id' => 165, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-04-24 08:56:08']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6458, 'condition' => 'bagus', 'location_id' => 165, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-04-24 08:56:08']]],
                 ],
             ],
             [
@@ -2033,7 +2033,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-05-08 08:34:25',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 1764, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-05-08 08:34:25']]],
+                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 7849, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-05-08 08:34:25']]],
                 ],
             ],
             [
@@ -2046,7 +2046,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2024-07-08 10:15:20',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 157, 'reasoning' => null, 'assets' => [['asset_id' => 1880, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-07-08 10:15:20']]],
+                    ['type_id' => 51, 'model_id' => 157, 'reasoning' => null, 'assets' => [['asset_id' => 8079, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2024-07-08 10:15:20']]],
                 ],
             ],
             [
@@ -2059,7 +2059,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2025-02-13 08:50:05',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 143, 'reasoning' => null, 'assets' => [['asset_id' => 1742, 'condition' => 'bagus', 'location_id' => 175, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2025-02-13 08:50:05']]],
+                    ['type_id' => 51, 'model_id' => 143, 'reasoning' => null, 'assets' => [['asset_id' => 7827, 'condition' => 'bagus', 'location_id' => 175, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2025-02-13 08:50:05']]],
                 ],
             ],
             [
@@ -2072,7 +2072,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2025-02-16 04:46:05',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 1801, 'condition' => 'bagus', 'location_id' => 229, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2025-02-16 04:46:05']]],
+                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 7887, 'condition' => 'bagus', 'location_id' => 229, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2025-02-16 04:46:05']]],
                 ],
             ],
             [
@@ -2085,7 +2085,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-01-23 00:00:00',
                 'return_date' => '2025-03-26 14:50:42',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => 'PC TRAINING', 'assets' => [['asset_id' => 1378, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2025-03-26 14:50:42']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => 'PC TRAINING', 'assets' => [['asset_id' => 6308, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2024-01-23 00:00:00', 'return_at' => '2025-03-26 14:50:42']]],
                 ],
             ],
             [
@@ -2098,7 +2098,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-03-12 00:00:00',
                 'return_date' => '2025-01-15 10:49:11',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2105, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2024-03-12 00:00:00', 'return_at' => '2025-01-15 10:49:11']]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 6310, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2024-03-12 00:00:00', 'return_at' => '2025-01-15 10:49:11']]],
                 ],
             ],
             [
@@ -2111,7 +2111,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-03-13 00:00:00',
                 'return_date' => '2024-11-13 13:33:29',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 1620, 'condition' => 'bagus', 'location_id' => 222, 'assigned_at' => '2024-03-13 00:00:00', 'return_at' => '2024-11-13 13:33:29']]],
+                    ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 6262, 'condition' => 'bagus', 'location_id' => 222, 'assigned_at' => '2024-03-13 00:00:00', 'return_at' => '2024-11-13 13:33:29']]],
                 ],
             ],
             [
@@ -2124,7 +2124,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-04-17 00:00:00',
                 'return_date' => '2024-04-25 11:12:32',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1278, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-04-17 00:00:00', 'return_at' => '2024-04-25 11:12:32']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5188, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2024-04-17 00:00:00', 'return_at' => '2024-04-25 11:12:32']]],
                 ],
             ],
             [
@@ -2137,7 +2137,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-05-08 00:00:00',
                 'return_date' => '2025-02-14 14:37:40',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 118, 'reasoning' => null, 'assets' => [['asset_id' => 1680, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2024-05-08 00:00:00', 'return_at' => '2025-02-14 14:37:40']]],
+                    ['type_id' => 51, 'model_id' => 118, 'reasoning' => null, 'assets' => [['asset_id' => 6514, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2024-05-08 00:00:00', 'return_at' => '2025-02-14 14:37:40']]],
                 ],
             ],
             [
@@ -2150,7 +2150,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-05-31 00:00:00',
                 'return_date' => '2024-06-03 08:12:28',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => 'PC TRAINING', 'assets' => [['asset_id' => 1418, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2024-05-31 00:00:00', 'return_at' => '2024-06-03 08:12:28']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => 'PC TRAINING', 'assets' => [['asset_id' => 6477, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2024-05-31 00:00:00', 'return_at' => '2024-06-03 08:12:28']]],
                 ],
             ],
             [
@@ -2163,7 +2163,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-06-03 00:00:00',
                 'return_date' => '2024-06-03 09:04:57',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1286, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2024-06-03 00:00:00', 'return_at' => '2024-06-03 09:04:57']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 5205, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2024-06-03 00:00:00', 'return_at' => '2024-06-03 09:04:57']]],
                 ],
             ],
             [
@@ -2176,7 +2176,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-06-03 00:00:00',
                 'return_date' => '2026-04-28 14:44:21',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1418, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2024-06-03 00:00:00', 'return_at' => '2026-04-28 14:44:21']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6477, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2024-06-03 00:00:00', 'return_at' => '2026-04-28 14:44:21']]],
                 ],
             ],
             [
@@ -2189,7 +2189,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-11-13 00:00:00',
                 'return_date' => '2024-12-13 13:53:14',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 156, 'reasoning' => null, 'assets' => [['asset_id' => 1941, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2024-11-13 00:00:00', 'return_at' => '2024-12-13 13:53:14']]],
+                    ['type_id' => 51, 'model_id' => 156, 'reasoning' => null, 'assets' => [['asset_id' => 10568, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2024-11-13 00:00:00', 'return_at' => '2024-12-13 13:53:14']]],
                 ],
             ],
             [
@@ -2202,7 +2202,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-12-04 00:00:00',
                 'return_date' => '2025-01-15 13:23:12',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 89, 'reasoning' => null, 'assets' => [['asset_id' => 1443, 'condition' => 'bagus', 'location_id' => 139, 'assigned_at' => '2024-12-04 00:00:00', 'return_at' => '2025-01-15 13:23:12']]],
+                    ['type_id' => 50, 'model_id' => 89, 'reasoning' => null, 'assets' => [['asset_id' => 10574, 'condition' => 'bagus', 'location_id' => 139, 'assigned_at' => '2024-12-04 00:00:00', 'return_at' => '2025-01-15 13:23:12']]],
                 ],
             ],
             [
@@ -2215,7 +2215,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-12-11 00:00:00',
                 'return_date' => '2024-12-11 08:09:04',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1408, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2024-12-11 00:00:00', 'return_at' => '2024-12-11 08:09:04']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6415, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2024-12-11 00:00:00', 'return_at' => '2024-12-11 08:09:04']]],
                 ],
             ],
             [
@@ -2228,7 +2228,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-12-11 00:00:00',
                 'return_date' => '2025-01-17 14:07:05',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 89, 'reasoning' => null, 'assets' => [['asset_id' => 1439, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2024-12-11 00:00:00', 'return_at' => '2025-01-17 14:07:05']]],
+                    ['type_id' => 50, 'model_id' => 89, 'reasoning' => null, 'assets' => [['asset_id' => 8082, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2024-12-11 00:00:00', 'return_at' => '2025-01-17 14:07:05']]],
                 ],
             ],
             [
@@ -2241,7 +2241,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-12-11 00:00:00',
                 'return_date' => '2025-02-15 23:26:56',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 150, 'reasoning' => null, 'assets' => [['asset_id' => 1827, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2024-12-11 00:00:00', 'return_at' => '2025-02-15 23:26:56']]],
+                    ['type_id' => 51, 'model_id' => 150, 'reasoning' => null, 'assets' => [['asset_id' => 7924, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2024-12-11 00:00:00', 'return_at' => '2025-02-15 23:26:56']]],
                 ],
             ],
             [
@@ -2254,7 +2254,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-12-13 00:00:00',
                 'return_date' => '2024-12-13 16:26:30',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 137, 'reasoning' => null, 'assets' => [['asset_id' => 1636, 'condition' => 'bagus', 'location_id' => 230, 'assigned_at' => '2024-12-13 00:00:00', 'return_at' => '2024-12-13 16:26:30']]],
+                    ['type_id' => 51, 'model_id' => 137, 'reasoning' => null, 'assets' => [['asset_id' => 6380, 'condition' => 'bagus', 'location_id' => 230, 'assigned_at' => '2024-12-13 00:00:00', 'return_at' => '2024-12-13 16:26:30']]],
                 ],
             ],
             [
@@ -2267,7 +2267,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-12-13 00:00:00',
                 'return_date' => '2024-12-13 17:18:50',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 137, 'reasoning' => null, 'assets' => [['asset_id' => 1592, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2024-12-13 00:00:00', 'return_at' => '2024-12-13 17:18:50'], ['asset_id' => 1636, 'condition' => 'bagus', 'location_id' => 230, 'assigned_at' => '2024-12-13 00:00:00', 'return_at' => '2024-12-13 16:26:34']]],
+                    ['type_id' => 51, 'model_id' => 137, 'reasoning' => null, 'assets' => [['asset_id' => 5284, 'condition' => 'bagus', 'location_id' => 114, 'assigned_at' => '2024-12-13 00:00:00', 'return_at' => '2024-12-13 17:18:50'], ['asset_id' => 6380, 'condition' => 'bagus', 'location_id' => 230, 'assigned_at' => '2024-12-13 00:00:00', 'return_at' => '2024-12-13 16:26:34']]],
                 ],
             ],
             [
@@ -2280,7 +2280,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-12-13 00:00:00',
                 'return_date' => '2025-02-16 07:35:49',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 156, 'reasoning' => null, 'assets' => [['asset_id' => 1822, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2024-12-13 00:00:00', 'return_at' => '2025-02-16 07:35:49']]],
+                    ['type_id' => 51, 'model_id' => 156, 'reasoning' => null, 'assets' => [['asset_id' => 7919, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2024-12-13 00:00:00', 'return_at' => '2025-02-16 07:35:49']]],
                 ],
             ],
             [
@@ -2293,7 +2293,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-12-27 00:00:00',
                 'return_date' => '2024-12-27 11:24:40',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 150, 'reasoning' => null, 'assets' => [['asset_id' => 1750, 'condition' => 'bagus', 'location_id' => 120, 'assigned_at' => '2024-12-27 00:00:00', 'return_at' => '2024-12-27 11:24:40']]],
+                    ['type_id' => 51, 'model_id' => 150, 'reasoning' => null, 'assets' => [['asset_id' => 7835, 'condition' => 'bagus', 'location_id' => 120, 'assigned_at' => '2024-12-27 00:00:00', 'return_at' => '2024-12-27 11:24:40']]],
                 ],
             ],
             [
@@ -2306,7 +2306,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-12-27 00:00:00',
                 'return_date' => '2024-12-27 16:13:29',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 1969, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2024-12-27 00:00:00', 'return_at' => '2024-12-27 16:13:29']]],
+                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 10603, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2024-12-27 00:00:00', 'return_at' => '2024-12-27 16:13:29']]],
                 ],
             ],
             [
@@ -2319,7 +2319,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-12-27 00:00:00',
                 'return_date' => '2025-02-15 22:48:23',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 137, 'reasoning' => null, 'assets' => [['asset_id' => 1636, 'condition' => 'bagus', 'location_id' => 230, 'assigned_at' => '2024-12-27 00:00:00', 'return_at' => '2025-02-15 22:48:23']]],
+                    ['type_id' => 51, 'model_id' => 137, 'reasoning' => null, 'assets' => [['asset_id' => 6380, 'condition' => 'bagus', 'location_id' => 230, 'assigned_at' => '2024-12-27 00:00:00', 'return_at' => '2025-02-15 22:48:23']]],
                 ],
             ],
             [
@@ -2332,7 +2332,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2024-12-27 00:00:00',
                 'return_date' => '2025-02-16 04:46:19',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 1801, 'condition' => 'bagus', 'location_id' => 229, 'assigned_at' => '2024-12-27 00:00:00', 'return_at' => '2025-02-16 04:46:19']]],
+                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 7887, 'condition' => 'bagus', 'location_id' => 229, 'assigned_at' => '2024-12-27 00:00:00', 'return_at' => '2025-02-16 04:46:19']]],
                 ],
             ],
             [
@@ -2345,7 +2345,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2025-01-24 00:00:00',
                 'return_date' => '2025-01-24 11:19:37',
                 'items' => [
-                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1429, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2025-01-24 00:00:00', 'return_at' => '2025-01-24 11:19:37']]],
+                    ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 6532, 'condition' => 'bagus', 'location_id' => 223, 'assigned_at' => '2025-01-24 00:00:00', 'return_at' => '2025-01-24 11:19:37']]],
                 ],
             ],
             [
@@ -2358,7 +2358,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2025-02-16 00:00:00',
                 'return_date' => '2026-05-04 14:34:39',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 136, 'reasoning' => null, 'assets' => [['asset_id' => 1560, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2025-02-16 00:00:00', 'return_at' => '2026-05-04 14:34:39']]],
+                    ['type_id' => 51, 'model_id' => 136, 'reasoning' => null, 'assets' => [['asset_id' => 4116, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2025-02-16 00:00:00', 'return_at' => '2026-05-04 14:34:39']]],
                 ],
             ],
             [
@@ -2371,7 +2371,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2025-02-28 00:00:00',
                 'return_date' => '2025-08-04 09:42:50',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 1772, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2025-02-28 00:00:00', 'return_at' => '2025-08-04 09:42:50']]],
+                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 7857, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2025-02-28 00:00:00', 'return_at' => '2025-08-04 09:42:50']]],
                 ],
             ],
             [
@@ -2384,7 +2384,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2025-03-18 00:00:00',
                 'return_date' => '2025-03-18 14:33:48',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 160, 'reasoning' => null, 'assets' => [['asset_id' => 1995, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2025-03-18 00:00:00', 'return_at' => '2025-03-18 14:33:48']]],
+                    ['type_id' => 51, 'model_id' => 160, 'reasoning' => null, 'assets' => [['asset_id' => 10717, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2025-03-18 00:00:00', 'return_at' => '2025-03-18 14:33:48']]],
                 ],
             ],
             [
@@ -2397,7 +2397,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2025-09-23 00:00:00',
                 'return_date' => '2025-09-23 17:41:52',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 1782, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2025-09-23 00:00:00', 'return_at' => '2025-09-23 17:41:52']]],
+                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 7868, 'condition' => 'bagus', 'location_id' => 221, 'assigned_at' => '2025-09-23 00:00:00', 'return_at' => '2025-09-23 17:41:52']]],
                 ],
             ],
             [
@@ -2410,7 +2410,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2026-02-20 00:00:00',
                 'return_date' => '2026-02-23 09:07:19',
                 'items' => [
-                    ['type_id' => 60, 'model_id' => 410, 'reasoning' => null, 'assets' => [['asset_id' => 6141, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2026-02-20 00:00:00', 'return_at' => '2026-02-23 09:07:19']]],
+                    ['type_id' => 60, 'model_id' => 410, 'reasoning' => null, 'assets' => [['asset_id' => 8105, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2026-02-20 00:00:00', 'return_at' => '2026-02-23 09:07:19']]],
                 ],
             ],
             [
@@ -2423,7 +2423,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2026-03-04 00:00:00',
                 'return_date' => '2026-03-13 11:23:28',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 158, 'reasoning' => null, 'assets' => [['asset_id' => 1853, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2026-03-04 00:00:00', 'return_at' => '2026-03-13 11:23:28']]],
+                    ['type_id' => 51, 'model_id' => 158, 'reasoning' => null, 'assets' => [['asset_id' => 8051, 'condition' => 'bagus', 'location_id' => 121, 'assigned_at' => '2026-03-04 00:00:00', 'return_at' => '2026-03-13 11:23:28']]],
                 ],
             ],
             [
@@ -2436,7 +2436,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2026-05-18 00:00:00',
                 'return_date' => '2026-05-18 16:35:20',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 1759, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2026-05-18 00:00:00', 'return_at' => '2026-05-18 16:35:20']]],
+                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 7844, 'condition' => 'bagus', 'location_id' => 140, 'assigned_at' => '2026-05-18 00:00:00', 'return_at' => '2026-05-18 16:35:20']]],
                 ],
             ],
             [
@@ -2449,7 +2449,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2026-05-25 00:00:00',
                 'return_date' => '2026-05-25 16:18:20',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 166, 'reasoning' => null, 'assets' => [['asset_id' => 2018, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2026-05-25 00:00:00', 'return_at' => '2026-05-25 16:18:20']]],
+                    ['type_id' => 51, 'model_id' => 166, 'reasoning' => null, 'assets' => [['asset_id' => 11951, 'condition' => 'bagus', 'location_id' => 117, 'assigned_at' => '2026-05-25 00:00:00', 'return_at' => '2026-05-25 16:18:20']]],
                 ],
             ],
             [
@@ -2462,7 +2462,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2026-05-25 00:00:00',
                 'return_date' => '2026-05-25 13:58:24',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 163, 'reasoning' => null, 'assets' => [['asset_id' => 2005, 'condition' => 'bagus', 'location_id' => 242, 'assigned_at' => '2026-05-25 00:00:00', 'return_at' => '2026-05-25 13:58:24']]],
+                    ['type_id' => 51, 'model_id' => 163, 'reasoning' => null, 'assets' => [['asset_id' => 10763, 'condition' => 'bagus', 'location_id' => 242, 'assigned_at' => '2026-05-25 00:00:00', 'return_at' => '2026-05-25 13:58:24']]],
                 ],
             ],
             [
@@ -2475,7 +2475,7 @@ class ActualHistoricalRequestSeeder extends Seeder
                 'start_date' => '2026-09-14 00:00:00',
                 'return_date' => '2026-09-18 17:38:39',
                 'items' => [
-                    ['type_id' => 51, 'model_id' => 139, 'reasoning' => null, 'assets' => [['asset_id' => 1863, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2026-09-14 00:00:00', 'return_at' => '2026-09-18 17:38:39']]],
+                    ['type_id' => 51, 'model_id' => 139, 'reasoning' => null, 'assets' => [['asset_id' => 8061, 'condition' => 'bagus', 'location_id' => 215, 'assigned_at' => '2026-09-14 00:00:00', 'return_at' => '2026-09-18 17:38:39']]],
                 ],
             ],
         ];

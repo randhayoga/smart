@@ -6,7 +6,8 @@ import ScanResult from '../ScanResult.vue';
 import ScanAssetDetailTab from '../ScanResult/ScanAssetDetailTab.vue';
 import ScanEditAssetTab from '../ScanResult/ScanEditAssetTab.vue';
 import ScanAssignmentTab from '../ScanResult/ScanAssignmentTab.vue';
-import ScanMaintenanceTab from '../ScanResult/ScanMaintenanceTab.vue';
+import ScanCorrectiveMaintenanceTab from '../ScanResult/ScanCorrectiveMaintenanceTab.vue';
+import { resetCorrectiveMaintenanceFormCache } from '@/composables/useCorrectiveMaintenanceForm';
 
 const { mockRouterPost, mockUseFormPost, mockUseFormTransform } = vi.hoisted(() => ({
   mockRouterPost: vi.fn(),
@@ -372,60 +373,82 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
     });
   });
 
-  describe('ScanMaintenanceTab.vue', () => {
-    it('renders all maintenance inputs including proof camera selector and submits properly', async () => {
-      const mockUsers = [
-        { id: 42, name: 'Budi Santoso' },
-        { id: 99, name: 'Siti Rahma' },
-      ];
+  describe('ScanCorrectiveMaintenanceTab.vue', () => {
+    it('renders corrective maintenance inputs without source/type dropdowns and submits properly', async () => {
+      resetCorrectiveMaintenanceFormCache();
 
-      const wrapper = mount(ScanMaintenanceTab, {
-        props: {
-          asset: mockAsset,
-          users: mockUsers,
-        },
-        global: {
-          plugins: [i18n],
-        },
-      });
-
-      // Verify inputs exist
-      expect(wrapper.text()).toContain('Sumber');
-      expect(wrapper.text()).toContain('Tipe Perawatan');
-      expect(wrapper.text()).toContain('User');
-      expect(wrapper.text()).toContain('Kondisi Setelah Perawatan');
-      expect(wrapper.text()).toContain('Tanggal');
-      expect(wrapper.text()).toContain('Biaya');
-      expect(wrapper.text()).toContain('Bukti Perawatan');
-      expect(wrapper.text()).toContain('Permasalahan');
-      expect(wrapper.text()).toContain('Solusi');
-
-      // Verify Proof input has camera button and upload button
-      expect(wrapper.text()).toContain('Pilih File');
-      expect(wrapper.text()).toContain('Ambil Foto');
-
-      // Fill in required fields
-      const textareas = wrapper.findAll('textarea');
-      await textareas[0].setValue('Keyboard tombol spasi macet');
-      await textareas[1].setValue('Dibersihkan dan diberi pelumas khusus');
-
-      // Trigger submit
-      const submitBtn = wrapper.findAll('button').find(b => b.text().includes('Simpan Perawatan') || b.text().includes('Save'));
-      expect(submitBtn).toBeDefined();
-      await submitBtn!.trigger('click');
-
-      expect(mockRouterPost).toHaveBeenCalledWith(
-        `/smart/stock-management/assets/${mockAsset.id}/maintenances`,
-        expect.objectContaining({
-          source: 'smart',
-          type: 'preventive',
-          user_id: 42,
-          problem: 'Keyboard tombol spasi macet',
-          solution: 'Dibersihkan dan diberi pelumas khusus',
-          condition: 'tidak_berubah',
+      const fetchSpy = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          users: [
+            { id: 42, name: 'Budi Santoso' },
+            { id: 99, name: 'Siti Rahma' },
+          ],
+          categories: [
+            {
+              id: 1,
+              name: 'Hardware',
+              details: [{ id: 8, category_id: 1, name: 'Troubleshoot dan Perbaikan Hardware' }],
+            },
+          ],
         }),
-        expect.anything()
-      );
+      });
+      vi.stubGlobal('fetch', fetchSpy);
+
+      try {
+        const mockUsers = [
+          { id: 42, name: 'Budi Santoso' },
+          { id: 99, name: 'Siti Rahma' },
+        ];
+
+        const wrapper = mount(ScanCorrectiveMaintenanceTab, {
+          props: {
+            asset: { ...mockAsset, lot_organizer: 'ICT' },
+            users: mockUsers,
+          },
+          global: {
+            plugins: [i18n],
+          },
+        });
+
+        await flushPromises();
+
+        expect(wrapper.text()).not.toContain('Tipe Perawatan');
+        expect(wrapper.text()).toContain('Kode / Referensi');
+        expect(wrapper.text()).toContain('Kategori');
+        expect(wrapper.text()).toContain('Detail Kategori');
+        expect(wrapper.text()).toContain('User');
+        expect(wrapper.text()).toContain('Kondisi Setelah Perawatan');
+        expect(wrapper.text()).toContain('Tanggal');
+        expect(wrapper.text()).toContain('Biaya');
+        expect(wrapper.text()).toContain('Lampiran Sebelum (Masalah)');
+        expect(wrapper.text()).toContain('Lampiran Setelah (Solusi)');
+        expect(wrapper.text()).toContain('Permasalahan');
+        expect(wrapper.text()).toContain('Solusi');
+        expect(wrapper.text()).toContain('Pilih File');
+        expect(wrapper.text()).toContain('Ambil Foto');
+
+        const textareas = wrapper.findAll('textarea');
+        await textareas[0].setValue('Keyboard tombol spasi macet');
+        await textareas[1].setValue('Dibersihkan dan diberi pelumas khusus');
+
+        const submitBtn = wrapper.findAll('button').find(b => b.text().includes('Simpan Perawatan') || b.text().includes('Save'));
+        expect(submitBtn).toBeDefined();
+        await submitBtn!.trigger('click');
+
+        expect(mockRouterPost).toHaveBeenCalledWith(
+          `/smart/stock-management/assets/${mockAsset.id}/corrective-maintenances`,
+          expect.objectContaining({
+            user_id: 42,
+            subject_problem: 'Keyboard tombol spasi macet',
+            action_solution: 'Dibersihkan dan diberi pelumas khusus',
+            condition: 'tidak_berubah',
+          }),
+          expect.anything()
+        );
+      } finally {
+        vi.unstubAllGlobals();
+      }
     });
   });
 

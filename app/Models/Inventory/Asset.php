@@ -604,11 +604,11 @@ class Asset extends Model
     }
 
     /**
-     * Maintenance history records for this asset.
+     * Corrective maintenance history records for this asset.
      */
-    public function maintenances(): HasMany
+    public function correctiveMaintenances(): HasMany
     {
-        return $this->hasMany(AssetMaintenance::class, 'asset_id')->orderByDesc('date')->orderByDesc('id');
+        return $this->hasMany(AssetCorrectiveMaintenance::class, 'asset_id')->orderByDesc('maintained_at')->orderByDesc('id');
     }
 
     /**

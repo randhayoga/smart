@@ -16,7 +16,7 @@ import ScanAssetDetailTab from './ScanResult/ScanAssetDetailTab.vue';
 const ScanEditAssetTab = defineAsyncComponent(() => import('./ScanResult/ScanEditAssetTab.vue'));
 const ScanOpnameTab = defineAsyncComponent(() => import('./ScanResult/ScanOpnameTab.vue'));
 const ScanAssignmentTab = defineAsyncComponent(() => import('./ScanResult/ScanAssignmentTab.vue'));
-const ScanMaintenanceTab = defineAsyncComponent(() => import('./ScanResult/ScanMaintenanceTab.vue'));
+const ScanCorrectiveMaintenanceTab = defineAsyncComponent(() => import('./ScanResult/ScanCorrectiveMaintenanceTab.vue'));
 
 interface Props {
   asset: any;
@@ -207,7 +207,7 @@ const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: str
         />
 
         <!-- Tab 5: Maintain -->
-        <ScanMaintenanceTab
+        <ScanCorrectiveMaintenanceTab
           v-else-if="activeTab === 'maintain' && canMaintain"
           :asset="props.asset"
           @cancel="activeTab = 'detail'"

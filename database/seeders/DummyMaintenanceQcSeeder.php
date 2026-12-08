@@ -2,23 +2,24 @@
 
 namespace Database\Seeders;
 
+use App\Enums\AssetCorrectiveMaintenanceSource;
 use App\Models\Inventory\Asset;
+use App\Models\Inventory\AssetCorrectiveMaintenance;
 use App\Models\Inventory\AssetLifecycle;
-use App\Models\Inventory\AssetMaintenance;
 use App\Models\Inventory\InventoryLog;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
 /**
- * Maintenance & QC Showcase Seeder
+ * Corrective Maintenance & QC Showcase Seeder
  *
- * Seeds realistic maintenance histories and Quality Control (QC) inspection states
- * for showcase across non-consumable assets.
+ * Seeds realistic SMART and pre-TiSu AMS corrective maintenance histories
+ * and Quality Control (QC) inspection states for showcase across non-consumable assets.
  */
 class DummyMaintenanceQcSeeder extends Seeder
 {
-    public const SHOWCASE_MAINT_REFS = [
+    public const SHOWCASE_MAINT_CODES = [
         'SHOWCASE-MAINT-001',
         'SHOWCASE-MAINT-002',
         'SHOWCASE-MAINT-003',
@@ -27,12 +28,14 @@ class DummyMaintenanceQcSeeder extends Seeder
     public function run(): void
     {
         $adminUser = User::where('employee_id', '255578')->first() ?? User::where('employee_id', '265656')->first() ?? User::first();
-        if (!$adminUser) {
+        if (! $adminUser) {
             return;
         }
 
         // 1. Safe Idempotent Cleanup of prior maintenance and QC records
-        AssetMaintenance::whereIn('reference', self::SHOWCASE_MAINT_REFS)->delete();
+        AssetCorrectiveMaintenance::withTrashed()
+            ->whereIn('code', self::SHOWCASE_MAINT_CODES)
+            ->forceDelete();
         InventoryLog::where('note', 'LIKE', '%QC%')->delete();
         InventoryLog::where('note', 'LIKE', '%SHOWCASE_QC%')->delete();
 
@@ -58,54 +61,56 @@ class DummyMaintenanceQcSeeder extends Seeder
             ->whereIn('asset_id', [$asset1->id, $asset2->id, $asset4->id])
             ->delete();
 
-        // 3. Seed Asset Maintenance Records
-        // Record 1: Routine Maintenance (Internal)
-        AssetMaintenance::create([
+        // 3. Seed Asset Corrective Maintenance Records (SMART & legacy pre-TiSu AMS)
+        AssetCorrectiveMaintenance::create([
             'asset_id' => $asset1->id,
-            'maintainer_id' => $adminUser->id,
+            'maintained_by' => $adminUser->id,
             'user_id' => null,
-            'type' => 'preventive',
-            'source' => 'smart',
-            'reference' => 'SHOWCASE-MAINT-001',
-            'problem' => 'Pembersihan debu saluran pendingin fan dan evaluasi suhu CPU',
-            'solution' => 'Pembersihan heatsink komprehensif dan penggantian thermal paste Arctic MX-4',
+            'category_id' => null,
+            'category_detail_id' => null,
+            'source' => AssetCorrectiveMaintenanceSource::SMART->value,
+            'code' => 'SHOWCASE-MAINT-001',
+            'subject_problem' => 'Kipas pendingin CPU berisik dan suhu prosesor cepat panas',
+            'action_solution' => 'Pembersihan heatsink komprehensif dan penggantian thermal paste Arctic MX-4',
             'cost' => 150000,
-            'date' => Carbon::create(2026, 11, 2),
-            'image_url' => null,
+            'maintained_at' => Carbon::create(2026, 11, 2),
+            'attachment_problem_url' => null,
+            'attachment_solution_url' => null,
         ]);
 
-        // Record 2: Corrective Repair (External Service Vendor)
-        AssetMaintenance::create([
+        AssetCorrectiveMaintenance::create([
             'asset_id' => $asset2->id,
-            'maintainer_id' => $adminUser->id,
+            'maintained_by' => null, // Nullable for legacy pre-TiSu AMS ETL records
             'user_id' => null,
-            'type' => 'corrective',
-            'source' => 'tisu',
-            'reference' => 'SHOWCASE-MAINT-002',
-            'problem' => 'Layar berkedip (flickering) dan muncul garis horizontal pada display',
-            'solution' => 'Penggantian modul display panel LCD baru melalui servis resmi vendor',
+            'category_id' => null,
+            'category_detail_id' => null,
+            'source' => AssetCorrectiveMaintenanceSource::AMS->value,
+            'code' => 'SHOWCASE-MAINT-002',
+            'subject_problem' => 'Layar berkedip (flickering) dan muncul garis horizontal pada display',
+            'action_solution' => 'Penggantian modul display panel LCD baru melalui servis resmi vendor',
             'cost' => 850000,
-            'date' => Carbon::create(2026, 10, 20),
-            'image_url' => null,
+            'maintained_at' => Carbon::create(2023, 10, 20),
+            'attachment_problem_url' => null,
+            'attachment_solution_url' => null,
         ]);
 
-        // Record 3: Hardware Replacement (External Service Vendor)
-        AssetMaintenance::create([
+        AssetCorrectiveMaintenance::create([
             'asset_id' => $asset3->id,
-            'maintainer_id' => $adminUser->id,
+            'maintained_by' => null,
             'user_id' => null,
-            'type' => 'corrective',
-            'source' => 'tisu',
-            'reference' => 'SHOWCASE-MAINT-003',
-            'problem' => 'Lampu proyektor telah mencapai batas umur pemakaian (hours limit) dan redup',
-            'solution' => 'Pemasangan unit lampu bohlam OEM baru serta kalibrasi fokus optik',
+            'category_id' => null,
+            'category_detail_id' => null,
+            'source' => AssetCorrectiveMaintenanceSource::AMS->value,
+            'code' => 'SHOWCASE-MAINT-003',
+            'subject_problem' => 'Lampu proyektor telah mencapai batas umur pemakaian (hours limit) dan redup',
+            'action_solution' => 'Pemasangan unit lampu bohlam OEM baru serta kalibrasi fokus optik',
             'cost' => 1450000,
-            'date' => Carbon::create(2026, 11, 7),
-            'image_url' => null,
+            'maintained_at' => Carbon::create(2023, 11, 7),
+            'attachment_problem_url' => null,
+            'attachment_solution_url' => null,
         ]);
 
         // 4. Seed Quality Control (QC) inspection states in asset_lifecycles (NOT in inventory_logs)
-        // Asset 1: QC Pass
         $qcDate1 = Carbon::create(2026, 11, 8, 10, 30, 0);
         Asset::withoutLifecycleLogging(function () use ($asset1, $qcDate1) {
             $asset1->update([
@@ -128,7 +133,6 @@ class DummyMaintenanceQcSeeder extends Seeder
             'new_state' => ['qc_pass' => true, 'last_qc' => $qcDate1->toISOString()],
         ]);
 
-        // Asset 2: QC Pass
         $qcDate2 = Carbon::create(2026, 11, 4, 9, 15, 0);
         Asset::withoutLifecycleLogging(function () use ($asset2, $qcDate2) {
             $asset2->update([
@@ -151,7 +155,6 @@ class DummyMaintenanceQcSeeder extends Seeder
             'new_state' => ['qc_pass' => true, 'last_qc' => $qcDate2->toISOString()],
         ]);
 
-        // Asset 4: QC Fail (Defective / Damaged)
         $qcDate3 = Carbon::create(2026, 11, 6, 14, 0, 0);
         Asset::withoutLifecycleLogging(function () use ($asset4, $qcDate3) {
             $asset4->update([

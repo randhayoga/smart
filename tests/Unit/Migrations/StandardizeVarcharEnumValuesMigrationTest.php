@@ -84,18 +84,6 @@ class StandardizeVarcharEnumValuesMigrationTest extends TestCase
             'start_date' => now(),
         ]);
 
-        $maintenanceId = DB::table('asset_maintenances')->insertGetId([
-            'asset_id' => $asset->id,
-            'maintainer_id' => $user->id,
-            'type' => 'Preventive',
-            'source' => 'TiSu',
-            'problem' => 'Checkup',
-            'solution' => 'OK',
-            'date' => now()->toDateString(),
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
-
         $opnameId = DB::table('asset_opnames')->insertGetId([
             'asset_id' => $asset->id,
             'auditor_id' => $user->id,
@@ -176,12 +164,6 @@ class StandardizeVarcharEnumValuesMigrationTest extends TestCase
             'action_type' => 'perubahan_garansi',
             'status' => 'verifikasi_ditolak',
             'condition' => 'rusak',
-        ]);
-
-        $this->assertDatabaseHas('asset_maintenances', [
-            'id' => $maintenanceId,
-            'type' => 'preventive',
-            'source' => 'tisu',
         ]);
 
         $this->assertDatabaseHas('asset_opnames', [

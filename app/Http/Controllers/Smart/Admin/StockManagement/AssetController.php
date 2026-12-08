@@ -16,6 +16,7 @@ use App\Models\Master\Vendor;
 use App\Models\Request\RequestFulfillment;
 use App\Models\TbProject;
 use App\Models\User;
+use App\Services\Inventory\AssetCorrectiveMaintenanceQueryService;
 use App\Services\Inventory\AssetNumberService;
 use App\Services\Inventory\StockInventoryQueryService;
 use Carbon\Carbon;
@@ -31,6 +32,9 @@ use Inertia\Response;
  */
 class AssetController extends Controller
 {
+    public function __construct(
+        protected AssetCorrectiveMaintenanceQueryService $correctiveMaintenanceQueryService
+    ) {}
 
     /**
      * Store a newly created asset unit in storage.
@@ -887,8 +891,8 @@ class AssetController extends Controller
                 ];
             })->values()->toArray(),
 
-            // Maintenance history count
-            'maintenances_count' => $asset->maintenances()->count(),
+            // Corrective maintenance history count (local SMART/AMS + live closed TiSu)
+            'corrective_maintenances_count' => $this->correctiveMaintenanceQueryService->countForAsset($asset),
         ];
     }
 }

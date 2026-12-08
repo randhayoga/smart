@@ -179,5 +179,6 @@ restore_db_if_needed() {
 restore_db_if_needed "RE_PORTALDB" "RE_PORTALDB*.bak"
 restore_db_if_needed "USER_HRIS" "USER_HRIS*.bak"
 restore_db_if_needed "new_portal" "new_portal*.bak"
+restore_db_if_needed "RE_TICKETING" "RE_TICKETING*.bak"
 
 echo "==> Database initialization and restore verification completed successfully!"

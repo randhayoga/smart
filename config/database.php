@@ -18,6 +18,8 @@ return [
 
     'default' => env('DB_CONNECTION', 'SMART'),
 
+    'ticketing_enabled' => filter_var(env('DB_TICKETING_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
+
     /*
     |--------------------------------------------------------------------------
     | Database Connections
@@ -86,6 +88,20 @@ return [
             'prefix_indexes' => true,
             // 'encrypt' => env('DB_USER_HRIS_ENCRYPT', 'yes'),
             'trust_server_certificate' => env('DB_USER_HRIS_TRUST_SERVER_CERTIFICATE', 'true'),
+        ],
+
+        // RE_TICKETING (TiSu) Database Connection (read-only federated queries)
+        'ticketing' => [
+            'driver' => 'sqlsrv',
+            'host' => env('DB_TICKETING_HOST', env('DB_SMART_HOST', '127.0.0.1')),
+            'port' => env('DB_TICKETING_PORT', env('DB_SMART_PORT', '1433')),
+            'database' => env('DB_TICKETING_DATABASE', 'RE_TICKETING'),
+            'username' => env('DB_TICKETING_USERNAME', env('DB_SMART_USERNAME', 'smart_user')),
+            'password' => env('DB_TICKETING_PASSWORD', env('MSSQL_SA_PASSWORD', env('DB_SMART_PASSWORD', ''))),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'trust_server_certificate' => env('DB_TICKETING_TRUST_SERVER_CERTIFICATE', env('DB_SMART_TRUST_SERVER_CERTIFICATE', 'true')),
         ],
 
     ],

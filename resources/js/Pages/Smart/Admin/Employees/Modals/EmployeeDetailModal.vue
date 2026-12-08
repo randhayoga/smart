@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Detail Karyawan Modal component displaying employee information,
- * active borrowed assets (Peminjaman Aktif), and historical loans (Peminjaman Historis).
+ * active borrowed assets (Peminjaman Aktif), and historical loans (Riwayat Peminjaman).
  * Adheres to Cruddy by Design, KISS, and DRY principles.
  */
 import { ref, computed, watch, onMounted, onUnmounted, h } from 'vue';
@@ -97,7 +97,7 @@ const activeConditionFilter = ref('');
 const activeLocationFilter = ref('');
 const activeRowsPerPage = ref('50');
 
-// --- Filters for Peminjaman Historis ---
+// --- Filters for Riwayat Peminjaman ---
 const historySearchQuery = ref('');
 const historyBrandFilter = ref('');
 const historyConditionFilter = ref('');
@@ -543,7 +543,7 @@ const activeColumns = computed<ColumnDef<LoanItem>[]>(() => [
   },
 ]);
 
-// --- Table Columns: Peminjaman Historis ---
+// --- Table Columns: Riwayat Peminjaman ---
 // Kode Aset | Nama | Merek | Kondisi | Lokasi | Waktu Mulai | Waktu Selesai | Aksi
 const historyColumns = computed<ColumnDef<LoanItem>[]>(() => [
   {
@@ -823,7 +823,7 @@ const activeAssignmentColumns = computed<ColumnDef<LoanItem>[]>(() =>
                 </div>
               </div>
 
-              <!-- Tab 2: Peminjaman Historis -->
+              <!-- Tab 2: Riwayat Peminjaman -->
               <div v-else-if="activeTab === 'history'" class="space-y-4">
                 <!-- Toolbar: Search + Filters & Rows per page (hidden if no entry) -->
                 <div v-if="historicalLoans.length > 0" class="flex items-center justify-between gap-4 flex-wrap">
@@ -913,7 +913,7 @@ const activeAssignmentColumns = computed<ColumnDef<LoanItem>[]>(() =>
                   </div>
                 </div>
 
-                <!-- DataTable Peminjaman Historis -->
+                <!-- DataTable Riwayat Peminjaman -->
                 <div class="pb-1">
                   <DataTable
                     :columns="historyColumns"

@@ -1,6 +1,9 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { mount, flushPromises } from '@vue/test-utils';
+import { ref } from 'vue';
 import DetailAssetModal from '../DetailAssetModal.vue';
+import CorrectiveMaintenanceHistoryTab from '../CorrectiveMaintenanceHistoryTab.vue';
+import { useCorrectiveMaintenanceForm, resetCorrectiveMaintenanceFormCache } from '@/composables/useCorrectiveMaintenanceForm';
 import { i18n, setI18nLanguage } from '@/locales';
 
 vi.mock('@inertiajs/vue3', async (importOriginal) => {
@@ -19,6 +22,21 @@ vi.mock('@inertiajs/vue3', async (importOriginal) => {
     }),
   };
 });
+
+vi.mock('../CorrectiveMaintenanceTab.vue', () => ({
+  __esModule: true,
+  default: { name: 'CorrectiveMaintenanceTab', template: '<div />' },
+}));
+
+vi.mock('../InvalidAssignmentFollowUpTab.vue', () => ({
+  __esModule: true,
+  default: { name: 'InvalidAssignmentFollowUpTab', template: '<div />' },
+}));
+
+vi.mock('../EditAsset/EditAssetForm.vue', () => ({
+  __esModule: true,
+  default: { name: 'EditAssetForm', template: '<div />' },
+}));
 
 vi.mock('@/composables/usePermissions', () => ({
   usePermissions: () => ({
@@ -692,6 +710,8 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
         expect(vm.detailActiveTab).toBe('Detail Aset');
         expect(wrapper.text()).toContain('AST-UPDATED-1');
         expect(wrapper.text()).toContain('Ruang Baru');
+        await flushPromises();
+        wrapper.unmount();
       } finally {
         vi.unstubAllGlobals();
       }
@@ -709,6 +729,8 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
         expect(wrapper.emitted('update:open')).toBeUndefined();
         expect(vm.detailActiveTab).toBe('Detail Aset');
         expect(wrapper.text()).toContain('Bagus');
+        await flushPromises();
+        wrapper.unmount();
       } finally {
         vi.unstubAllGlobals();
       }
@@ -726,6 +748,190 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
         expect(wrapper.emitted('update:open')).toBeUndefined();
         expect(vm.detailActiveTab).toBe('Detail Aset');
         expect(wrapper.text()).toContain('Tersedia');
+        await flushPromises();
+        wrapper.unmount();
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('renders CorrectiveMaintenanceHistoryTab with SMART, AMS, and TiSu records including categories and attachments', async () => {
+      const mockHistory = [
+        {
+          id: 1,
+          asset_id: 42,
+          source: 'smart',
+          code: 'SMART-01',
+          category: 'Hardware',
+          category_detail: 'Troubleshoot dan Perbaikan Hardware',
+          subject_problem: 'Kipas berisik',
+          action_solution: 'Ganti thermal paste',
+          cost: 150000,
+          maintained_at: '2026-12-01',
+          formatted_maintained_at: '01/12/2026',
+          maintainer_name: 'Admin ICT',
+          maintainer_employee_id: '306117',
+          user_name: 'User A',
+          user_employee_id: '245382',
+          problem_attachments: [{ name: 'before.jpg', url: '/media/inventory/maintenance/before.jpg' }],
+          solution_attachments: [{ name: 'after.jpg', url: '/media/inventory/maintenance/after.jpg' }],
+        },
+        {
+          id: 'tisu-3593',
+          asset_id: 42,
+          source: 'tisu',
+          code: '0089-1126',
+          category: 'Hardware',
+          category_detail: 'Maintenance Hardware',
+          subject_problem: 'Permintaan penggantian baterai',
+          action_solution: 'Penggantian baterai baru',
+          cost: 650000,
+          maintained_at: '2026-11-25',
+          formatted_maintained_at: '25/11/2026',
+          maintainer_name: 'Tech Closer',
+          maintainer_employee_id: '225164',
+          user_name: '-',
+          user_employee_id: '265668',
+          problem_attachments: [{ name: 'battery.png', url: 'https://tisu.example.com/storage/battery.png' }],
+          solution_attachments: [],
+        },
+        {
+          id: 2,
+          asset_id: 42,
+          source: 'ams',
+          code: 'AMS-2022',
+          category: null,
+          category_detail: null,
+          subject_problem: 'Layar berkedip',
+          action_solution: 'Ganti panel LCD',
+          cost: 850000,
+          maintained_at: '2022-08-15',
+          formatted_maintained_at: '15/08/2022',
+          maintainer_name: '-',
+          maintainer_employee_id: '-',
+          user_name: '-',
+          user_employee_id: '-',
+          problem_attachments: [],
+          solution_attachments: [],
+        },
+      ];
+
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ maintenances: mockHistory, users: [], categories: [] }),
+      }));
+
+      try {
+        const modalWrapper = mountModal({ id: 42, number: 'AST-042', status: 'tersedia', condition: 'bagus' });
+        const tabIds = (modalWrapper.vm as any).tabs.map((t: any) => t.id);
+        expect(tabIds).toContain('Riwayat Perawatan');
+
+        const histWrapper = mount(CorrectiveMaintenanceHistoryTab, {
+          props: { asset: { id: 42 }, refreshKey: 0 },
+          global: { plugins: [i18n] },
+        });
+        await flushPromises();
+
+        const text = histWrapper.text();
+        expect(text).toContain('SMART-01');
+        expect(text).toContain('0089-1126');
+        expect(text).toContain('AMS-2022');
+        expect(text).toContain('Permintaan penggantian baterai');
+        expect(text).toContain('Penggantian baterai baru');
+        expect(text).toContain('Hardware');
+        expect(text).toContain('before.jpg');
+        expect(text).toContain('after.jpg');
+        expect(text).toContain('battery.png');
+        expect(text).toContain('265668');
+        expect(text).toContain('Petugas/Admin & User');
+
+        const searchInput = histWrapper.find('input');
+        expect(searchInput.attributes('placeholder')).toContain('petugas/admin');
+        expect(searchInput.attributes('placeholder')).not.toContain('kategori');
+
+        // Plaintext source formatting (no badge pill classes)
+        expect(histWrapper.html()).not.toContain('bg-sky-50');
+        expect(histWrapper.html()).not.toContain('bg-amber-50');
+        expect(histWrapper.html()).not.toContain('bg-emerald-50');
+
+        // Code/Reference cell centered on X and Y axes
+        const codeCell = histWrapper.findAll('td').find((td) => td.text().trim() === 'SMART-01');
+        expect(codeCell).toBeDefined();
+        expect(codeCell!.classes()).toContain('text-center');
+        expect(codeCell!.classes()).toContain('align-middle');
+
+        // Search matches maintainer_name, but does NOT match category/category_detail
+        (histWrapper.vm as any).searchQuery = 'Tech Closer';
+        await flushPromises();
+        expect(histWrapper.text()).toContain('0089-1126');
+        expect(histWrapper.text()).not.toContain('SMART-01');
+
+        (histWrapper.vm as any).searchQuery = 'Troubleshoot dan Perbaikan Hardware';
+        await flushPromises();
+        expect(histWrapper.text()).not.toContain('SMART-01');
+
+        (histWrapper.vm as any).searchQuery = '';
+        await flushPromises();
+
+        // Filter by Category and Category Detail
+        (histWrapper.vm as any).categoryFilter = 'Hardware';
+        await flushPromises();
+        expect(histWrapper.text()).toContain('SMART-01');
+        expect(histWrapper.text()).toContain('0089-1126');
+        expect(histWrapper.text()).not.toContain('AMS-2022');
+
+        (histWrapper.vm as any).categoryDetailFilter = 'Maintenance Hardware';
+        await flushPromises();
+        expect(histWrapper.text()).toContain('0089-1126');
+        expect(histWrapper.text()).not.toContain('SMART-01');
+
+        // English locale header & placeholder check
+        setI18nLanguage('en');
+        await flushPromises();
+        expect(histWrapper.text()).toContain('Maintainer & User');
+        expect(histWrapper.find('input').attributes('placeholder')).toContain('maintainer');
+        expect(histWrapper.find('input').attributes('placeholder')).not.toContain('category');
+        setI18nLanguage('id');
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('auto-selects current borrower/assignee user_id when activeBorrowing resolves asynchronously', async () => {
+      resetCorrectiveMaintenanceFormCache();
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ users: [{ id: 42, name: 'Budi (245382)' }], categories: [] }),
+      }));
+
+      try {
+        const assetRef = ref<any>({ id: 99, status: 'di_assign_lt', lot_organizer: 'ICT' });
+        const activeBorrowingRef = ref<any>(undefined);
+
+        let composableApi: ReturnType<typeof useCorrectiveMaintenanceForm> | null = null;
+        const Harness = {
+          template: '<div />',
+          setup() {
+            composableApi = useCorrectiveMaintenanceForm(
+              () => assetRef.value,
+              () => [{ id: 42, name: 'Budi (245382)' }],
+              () => {},
+              undefined,
+              () => activeBorrowingRef.value
+            );
+            return {};
+          },
+        };
+
+        const wrapper = mount(Harness, { global: { plugins: [i18n] } });
+        expect(composableApi!.form.value.user_id).toBe('');
+
+        // Simulate async DetailAssetModal fetchAssetDetailsIfNeeded resolving active_borrowing
+        activeBorrowingRef.value = { user_id: 42, user_name: 'Budi' };
+        await flushPromises();
+
+        expect(composableApi!.form.value.user_id).toBe(42);
+        wrapper.unmount();
       } finally {
         vi.unstubAllGlobals();
       }

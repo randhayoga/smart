@@ -47,7 +47,7 @@ use App\Http\Controllers\Smart\Admin\Master\OrganizerController;
 use App\Http\Controllers\Smart\Admin\Master\VendorController;
 use App\Http\Controllers\Smart\Admin\Master\LocationController;
 use App\Http\Controllers\Smart\Admin\StockManagement\AssetController;
-use App\Http\Controllers\Smart\Admin\StockManagement\AssetMaintenanceController;
+use App\Http\Controllers\Smart\Admin\StockManagement\AssetCorrectiveMaintenanceController;
 use App\Http\Controllers\Smart\Admin\StockManagement\AssetOpnameController;
 use App\Http\Controllers\Smart\Admin\StockManagement\BulkAssetController;
 use App\Http\Controllers\Smart\Admin\StockManagement\AssetScanController;
@@ -196,10 +196,14 @@ Route::middleware(['auth'])->prefix('smart')->name('smart.')->group(function () 
             Route::post('new-stock', [NewStockController::class, 'store'])->name('new-stock.store');
         });
 
-        // Asset Maintenance History & Form
+        // Asset Corrective Maintenance History & Form
+        Route::middleware(['permission:inventory.view,inventory.maintenance'])->group(function () {
+            Route::get('assets/{asset}/corrective-maintenances', [AssetCorrectiveMaintenanceController::class, 'index'])
+                ->name('assets.corrective-maintenances.index');
+        });
         Route::middleware(['permission:inventory.maintenance'])->group(function () {
-            Route::get('assets/{asset}/maintenances', [AssetMaintenanceController::class, 'index'])->name('assets.maintenances.index');
-            Route::post('assets/{asset}/maintenances', [AssetMaintenanceController::class, 'store'])->name('assets.maintenances.store');
+            Route::post('assets/{asset}/corrective-maintenances', [AssetCorrectiveMaintenanceController::class, 'store'])
+                ->name('assets.corrective-maintenances.store');
         });
 
         // Asset Deletion Submissions

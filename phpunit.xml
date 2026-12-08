@@ -33,6 +33,8 @@
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PORTAL_SSO_ENABLED" value="false" force="true"/>
+        <env name="DB_TICKETING_ENABLED" value="false" force="true"/>
+        <server name="DB_TICKETING_ENABLED" value="false" force="true"/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>

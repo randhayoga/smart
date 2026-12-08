@@ -21,6 +21,7 @@
 /storage/pail
 /vendor
 /database/bak
+/docs
 Homestead.json
 Homestead.yaml
 Thumbs.db

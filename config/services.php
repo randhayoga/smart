@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'ticketing' => [
+        'url' => env('TISU_APP_URL'),
+    ],
+
 ];
