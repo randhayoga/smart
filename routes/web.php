@@ -140,6 +140,12 @@ Route::middleware(['auth'])->prefix('smart')->name('smart.')->group(function () 
     Route::prefix('master')->name('master.')->middleware(['permission:master.manage'])->group(function () {
         Route::resource('categories',    CategoryController::class)->only(['store', 'update', 'destroy']);
         Route::resource('types',         TypeController::class)->only(['store', 'update', 'destroy']);
+        Route::post('types/{type}/preventive-maintenance-schedules', [\App\Http\Controllers\Smart\Admin\Master\TypePreventiveMaintenanceScheduleController::class, 'store'])
+            ->name('types.preventive-maintenance-schedules.store');
+        Route::patch('preventive-maintenance-schedules/{schedule}', [\App\Http\Controllers\Smart\Admin\Master\TypePreventiveMaintenanceScheduleController::class, 'update'])
+            ->name('preventive-maintenance-schedules.update');
+        Route::delete('preventive-maintenance-schedules/{schedule}', [\App\Http\Controllers\Smart\Admin\Master\TypePreventiveMaintenanceScheduleController::class, 'destroy'])
+            ->name('preventive-maintenance-schedules.destroy');
         Route::resource('uoms',          UomController::class)->only(['store', 'update', 'destroy']);
         Route::resource('brands',        BrandController::class)->only(['store', 'update', 'destroy']);
         Route::resource('organizers',    OrganizerController::class)->only(['store', 'update', 'destroy']);
@@ -190,6 +196,12 @@ Route::middleware(['auth'])->prefix('smart')->name('smart.')->group(function () 
             Route::post('assets/bulk', [BulkAssetController::class, 'store'])->name('assets.bulk-store');
             Route::get('assets/edit-options', [AssetController::class, 'editOptions'])->name('assets.edit-options');
             Route::get('assets/by-code/{code}', [AssetController::class, 'showByCode'])->name('assets.by-code');
+            Route::post('assets/{asset}/preventive-maintenance-schedules', [\App\Http\Controllers\Smart\Admin\StockManagement\AssetPreventiveMaintenanceScheduleController::class, 'store'])
+                ->name('assets.preventive-maintenance-schedules.store');
+            Route::patch('asset-preventive-maintenance-schedules/{schedule}', [\App\Http\Controllers\Smart\Admin\StockManagement\AssetPreventiveMaintenanceScheduleController::class, 'update'])
+                ->name('asset-preventive-maintenance-schedules.update');
+            Route::delete('asset-preventive-maintenance-schedules/{schedule}', [\App\Http\Controllers\Smart\Admin\StockManagement\AssetPreventiveMaintenanceScheduleController::class, 'destroy'])
+                ->name('asset-preventive-maintenance-schedules.destroy');
             Route::resource('assets', AssetController::class)->only(['store', 'update', 'show']);
 
             // New Stock Unified Input
@@ -200,10 +212,14 @@ Route::middleware(['auth'])->prefix('smart')->name('smart.')->group(function () 
         Route::middleware(['permission:inventory.view,inventory.maintenance'])->group(function () {
             Route::get('assets/{asset}/corrective-maintenances', [AssetCorrectiveMaintenanceController::class, 'index'])
                 ->name('assets.corrective-maintenances.index');
+            Route::get('assets/{asset}/preventive-maintenances', [\App\Http\Controllers\Smart\Admin\PreventiveMaintenanceController::class, 'history'])
+                ->name('assets.preventive-maintenances.index');
         });
         Route::middleware(['permission:inventory.maintenance'])->group(function () {
             Route::post('assets/{asset}/corrective-maintenances', [AssetCorrectiveMaintenanceController::class, 'store'])
                 ->name('assets.corrective-maintenances.store');
+            Route::post('assets/{asset}/preventive-maintenances', [\App\Http\Controllers\Smart\Admin\PreventiveMaintenanceController::class, 'store'])
+                ->name('assets.preventive-maintenances.store');
         });
 
         // Asset Deletion Submissions
@@ -217,6 +233,11 @@ Route::middleware(['auth'])->prefix('smart')->name('smart.')->group(function () 
             ->middleware(['permission:inventory.view'])
             ->name('show');
     });
+
+    // Exclusive Preventive Maintenance Workspace
+    Route::get('/preventive-maintenance', [\App\Http\Controllers\Smart\Admin\PreventiveMaintenanceController::class, 'index'])
+        ->middleware(['permission:inventory.maintenance'])
+        ->name('preventive-maintenance.index');
 
     // Asset Deletion Decisions
     Route::middleware(['permission:inventory.status_approval.decide'])->group(function () {

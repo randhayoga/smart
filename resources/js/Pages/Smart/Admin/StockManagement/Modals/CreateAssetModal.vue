@@ -129,6 +129,7 @@ const errors = ref({
   specification: '',
   location_id: '',
   condition: '',
+  qc_pass: '',
   type: '',
   price: '',
   classification: '',
@@ -148,6 +149,7 @@ const resetErrors = () => {
     specification: '',
     location_id: '',
     condition: '',
+    qc_pass: '',
     type: '',
     price: '',
     classification: '',
@@ -167,6 +169,7 @@ const resetErrors = () => {
 watch(() => form.specification, v => { if (v && errors.value.specification) errors.value.specification = ''; });
 watch(() => form.location_id, v => { if (v && errors.value.location_id) errors.value.location_id = ''; });
 watch(() => form.condition, v => { if (v && errors.value.condition) errors.value.condition = ''; });
+watch(() => form.qc_pass, v => { if (v !== null && errors.value.qc_pass) errors.value.qc_pass = ''; });
 watch(() => form.type, v => { if (v && errors.value.type) errors.value.type = ''; });
 watch(() => form.classification, v => { if (v && errors.value.classification) errors.value.classification = ''; });
 watch(() => form.burden, v => {
@@ -305,8 +308,10 @@ const handleSubmit = () => {
   if (!form.type) { errors.value.type = t('inventory.typeRequired'); isValid = false; }
   if (!isSoft.value) {
     if (!form.condition) { errors.value.condition = t('inventory.conditionRequired'); isValid = false; }
+    if (form.qc_pass === null) { errors.value.qc_pass = t('inventory.qcRequired'); isValid = false; }
   } else {
     form.condition = '';
+    form.qc_pass = null;
     form.location_id = '';
   }
   if (!form.classification) { errors.value.classification = t('inventory.classificationRequired'); isValid = false; }
@@ -469,25 +474,25 @@ const handleSubmit = () => {
                   </Field>
 
                   <!-- Quality Control -->
-                  <Field v-if="!isSoft">
+                  <Field v-if="!isSoft" :data-invalid="!!errors.qc_pass || undefined">
                     <FieldLabel>
-                      <span>{{ t('inventory.qualityControl') }}</span>
+                      <span>{{ t('inventory.qualityControl') }}<span class="text-rose-500">*</span></span>
                     </FieldLabel>
                     <FieldContent>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="outline" :class="['w-full justify-between rounded-[14px] font-normal h-10 px-4', form.qc_pass === null ? 'text-muted-foreground' : (form.qc_pass ? 'text-emerald-600 dark:text-emerald-500 font-semibold' : 'text-rose-600 dark:text-rose-500 font-semibold')]">
+                          <Button variant="outline" :class="['w-full justify-between rounded-[14px] font-normal h-10 px-4', form.qc_pass === null ? 'text-muted-foreground' : (form.qc_pass ? 'text-emerald-600 dark:text-emerald-500 font-semibold' : 'text-rose-600 dark:text-rose-500 font-semibold'), errors.qc_pass ? 'border-destructive' : '']">
                             {{ form.qc_pass === null ? t('inventory.selectQualityControl') : (form.qc_pass ? t('inventory.qcPass') : t('inventory.qcFail')) }}
                             <ChevronDown class="w-4 h-4 opacity-50" />
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-                          <DropdownMenuItem @select="form.qc_pass = null">{{ t('inventory.selectQualityControl') }}</DropdownMenuItem>
                           <DropdownMenuItem class="text-emerald-600 dark:text-emerald-500 font-semibold" @select="form.qc_pass = true">{{ t('inventory.qcPass') }}</DropdownMenuItem>
                           <DropdownMenuItem class="text-rose-600 dark:text-rose-500 font-semibold" @select="form.qc_pass = false">{{ t('inventory.qcFail') }}</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </FieldContent>
+                    <FieldError v-if="errors.qc_pass">{{ errors.qc_pass }}</FieldError>
                   </Field>
 
                   <!-- Software License Expiration Date (with integrated License Type Dropdown) -->

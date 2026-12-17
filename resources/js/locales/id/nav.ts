@@ -25,6 +25,7 @@ export default {
     pendingActivation: 'Daftar Pending Aktivasi',
     pendingInactive: 'Daftar Pending Nonaktif',
     masterData: 'Master Data',
+    preventiveMaintenance: 'Perawatan Preventif',
     scanBarcode: 'Pindai Barcode',
     activeRequests: 'Permintaan Aktif',
     requestsList: 'Daftar Permintaan',

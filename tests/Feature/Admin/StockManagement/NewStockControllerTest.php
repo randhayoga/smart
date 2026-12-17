@@ -283,6 +283,7 @@ class NewStockControllerTest extends TestCase
             'price' => 15000000,
             'classification' => 'aset',
             'is_non_owned' => false,
+            'qc_pass' => true,
             'photo' => $photo,
         ]);
 
@@ -365,6 +366,7 @@ class NewStockControllerTest extends TestCase
             'location_id' => $this->location->id,
             'classification' => 'aset',
             'is_non_owned' => false,
+            'qc_pass' => true,
             'plate_number' => 'B 9999 XYZ',
         ]);
 
@@ -398,6 +400,7 @@ class NewStockControllerTest extends TestCase
             'price' => 12500000,
             'classification' => 'aset',
             'is_non_owned' => false,
+            'qc_pass' => true,
             'is_bulk' => true,
             'bulk_quantity' => 3,
         ]);
@@ -446,6 +449,7 @@ class NewStockControllerTest extends TestCase
             'location_id' => $this->location->id,
             'classification' => 'aset',
             'is_non_owned' => false,
+            'qc_pass' => true,
             'plate_number' => 'B 7777 ABC',
             'is_bulk' => true,
             'bulk_quantity' => 3,

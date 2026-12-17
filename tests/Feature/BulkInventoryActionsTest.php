@@ -195,6 +195,7 @@ class BulkInventoryActionsTest extends TestCase
             'use_lot_image' => '1',
             'bulk_quantity' => 3,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertRedirect();

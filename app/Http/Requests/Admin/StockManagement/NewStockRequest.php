@@ -167,7 +167,7 @@ class NewStockRequest extends FormRequest
                 $rules['classification'] = ['required', Rule::in(['aset', 'inventaris'])];
                 $rules['is_non_owned'] = ['required', 'boolean'];
                 $rules['photo'] = ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:1024'];
-                $rules['qc_pass'] = ['nullable', 'boolean'];
+                $rules['qc_pass'] = $isSoft ? ['nullable', 'boolean'] : ['required', 'boolean'];
                 $rules['serial_number'] = ['nullable', 'string', 'max:255'];
                 $rules['warranty_date'] = ['nullable', 'date'];
 

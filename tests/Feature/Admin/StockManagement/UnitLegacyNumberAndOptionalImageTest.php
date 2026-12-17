@@ -109,6 +109,7 @@ class UnitLegacyNumberAndOptionalImageTest extends TestCase
             'price' => 2000000,
             'use_lot_image' => false,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertRedirect();
@@ -134,6 +135,7 @@ class UnitLegacyNumberAndOptionalImageTest extends TestCase
             'bulk_quantity' => 3,
             'use_lot_image' => false,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertRedirect();

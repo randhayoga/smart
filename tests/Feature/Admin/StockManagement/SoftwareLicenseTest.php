@@ -190,6 +190,7 @@ class SoftwareLicenseTest extends TestCase
             'location_id' => $this->location->id,
             'classification' => 'aset',
             'is_non_owned' => false,
+            'qc_pass' => true,
             'price' => '15000000',
             'license_exp_date' => '2027-12-31',
             'renewal_reminder' => 30,

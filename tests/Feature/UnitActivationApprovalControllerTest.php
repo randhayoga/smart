@@ -167,6 +167,7 @@ class UnitActivationApprovalControllerTest extends TestCase
             'price' => 150000,
             'use_lot_image' => true,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertSessionHasNoErrors();
@@ -209,6 +210,7 @@ class UnitActivationApprovalControllerTest extends TestCase
             'price' => 150000,
             'use_lot_image' => true,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $unit = Unit::where('lot_id', $lot->id)->firstOrFail();
@@ -242,6 +244,7 @@ class UnitActivationApprovalControllerTest extends TestCase
             'price' => 150000,
             'use_lot_image' => true,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $unit = Unit::where('lot_id', $lot->id)->firstOrFail();
@@ -272,6 +275,7 @@ class UnitActivationApprovalControllerTest extends TestCase
             'price' => 100000,
             'use_lot_image' => true,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertSessionHasNoErrors();

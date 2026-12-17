@@ -56,6 +56,7 @@ class UnitTypeClassificationTest extends TestCase
             'price' => 7500000,
             'use_lot_image' => '1',
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertRedirect();
@@ -84,6 +85,7 @@ class UnitTypeClassificationTest extends TestCase
             'use_lot_image' => '1',
             'bulk_quantity' => 2,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertRedirect();
@@ -310,6 +312,7 @@ class UnitTypeClassificationTest extends TestCase
             'use_lot_image' => '1',
             'bulk_quantity' => 2,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertSessionHasErrors(['type', 'classification']);
@@ -329,6 +332,7 @@ class UnitTypeClassificationTest extends TestCase
             'use_lot_image' => '1',
             'bulk_quantity' => 2,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertRedirect();

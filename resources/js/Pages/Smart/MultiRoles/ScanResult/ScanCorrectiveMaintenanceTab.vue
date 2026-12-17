@@ -28,6 +28,7 @@ import {
 const props = defineProps<{
   asset: any;
   users?: UserOption[];
+  preventiveMaintenanceId?: number | null;
 }>();
 
 const emit = defineEmits<{
@@ -55,7 +56,10 @@ const {
 } = useCorrectiveMaintenanceForm(
   () => props.asset,
   () => props.users,
-  (payload) => emit('saved', payload)
+  (payload) => emit('saved', payload),
+  undefined,
+  undefined,
+  () => props.preventiveMaintenanceId
 );
 
 const handleFileUpload = async (kind: AttachmentKind, e: Event) => {

@@ -156,6 +156,7 @@ class StockInventoryQueryService
                 'l.burden as lot_burden',
                 'l.project_id as lot_project_id',
                 'm.id as model_id',
+                'm.type_id as model_type_id',
                 'm.number as model_number',
                 'm.name as model_name',
                 'm.specification as model_specification',
@@ -176,12 +177,15 @@ class StockInventoryQueryService
             $lotQuery->where('l.id', (int) $filters['lot_id']);
         }
 
+        [$scheduledTypeSet, $scheduledAssetSet] = $this->getActiveScheduleLookupSets();
+
         $lotsById = [];
         foreach ($lotQuery->get() as $lRow) {
             $catCode = strtoupper((string) ($lRow->category_code ?? ''));
             $catName = strtolower((string) ($lRow->category_name ?? ''));
             $lRow->is_comp_category = $catCode === 'COMP' || in_array($catName, ['computer', 'komputer'], true);
-            $lRow->is_sw_category = $catCode === 'SW' || $catName === 'software' || str_contains($catName, 'perangkat lunak');
+            $lRow->is_sw_category = $catCode === 'SW' || $catCode === 'SOFT' || $catName === 'software' || str_contains($catName, 'perangkat lunak');
+            $lRow->has_preventive_maintenance_schedules = !$lRow->is_sw_category && isset($scheduledTypeSet[(int) ($lRow->model_type_id ?? 0)]);
             $lRow->formatted_grant_date = $lRow->lot_purchase_grant_date ? substr((string) $lRow->lot_purchase_grant_date, 0, 10) : null;
             $lotsById[(int) $lRow->lot_id] = $lRow;
         }
@@ -295,7 +299,7 @@ class StockInventoryQueryService
 
         $rows = $query->get();
 
-        return $rows->map(function ($row) use ($lotsById, $vendorsById, $latestDaByAsset, $approvedDaByAsset, $locationHierarchyMap, $projectNoMap) {
+        return $rows->map(function ($row) use ($lotsById, $vendorsById, $latestDaByAsset, $approvedDaByAsset, $locationHierarchyMap, $projectNoMap, $scheduledAssetSet) {
             $aid = (int) $row->id;
             $lotInfo = isset($lotsById[(int) $row->lot_id]) ? $lotsById[(int) $row->lot_id] : null;
             $locId = $row->location_id ? (int) $row->location_id : null;
@@ -382,6 +386,7 @@ class StockInventoryQueryService
                 'lot_id' => $row->lot_id ? (int) $row->lot_id : null,
                 'lot_number' => $lotInfo?->lot_number ?? '-',
                 'lot_po_number' => $lotInfo?->lot_po_number ?? '-',
+                'has_preventive_maintenance_schedules' => !$isSwCategory && (bool) ($lotInfo?->has_preventive_maintenance_schedules || isset($scheduledAssetSet[$aid])),
             ];
 
             // Only attach optional/sparse fields when non-null to keep JSON payload compact across 6,500+ rows
@@ -460,6 +465,7 @@ class StockInventoryQueryService
                 'l.burden as lot_burden',
                 'l.project_id as lot_project_id',
                 'm.id as model_id',
+                'm.type_id as model_type_id',
                 'm.number as model_number',
                 'm.name as model_name',
                 'm.specification as model_specification',
@@ -480,6 +486,8 @@ class StockInventoryQueryService
             $lotQuery->where('l.id', (int) $filters['lot_id']);
         }
 
+        [$scheduledTypeSet, $scheduledAssetSet] = $this->getActiveScheduleLookupSets();
+
         $lotsDict = [];
         $referencedProjectIds = [];
         foreach ($lotQuery->get() as $lRow) {
@@ -488,6 +496,7 @@ class StockInventoryQueryService
             $catName = strtolower((string) ($lRow->category_name ?? ''));
             $isComp = $catCode === 'COMP' || in_array($catName, ['computer', 'komputer'], true);
             $isSw = $catCode === 'SW' || $catCode === 'SOFT' || $catName === 'software' || str_contains($catName, 'perangkat lunak');
+            $hasPreventiveSchedules = !$isSw && isset($scheduledTypeSet[(int) ($lRow->model_type_id ?? 0)]);
             $lotPid = $lRow->lot_project_id ? (int) $lRow->lot_project_id : null;
             if ($lotPid) {
                 $referencedProjectIds[$lotPid] = true;
@@ -519,6 +528,7 @@ class StockInventoryQueryService
                 'barang_uom' => $lRow->uom_name ?? '-',
                 'is_comp' => $isComp,
                 'is_sw' => $isSw,
+                'hprev' => $hasPreventiveSchedules ? 1 : 0,
             ];
         }
 
@@ -718,6 +728,10 @@ class StockInventoryQueryService
             if ($r[27] !== null) {
                 $sparse['lpic'] = (int) $r[27];
             }
+            $lotIdForAsset = $r[3] ? (int) $r[3] : 0;
+            if (!($lotsDict[$lotIdForAsset]['is_sw'] ?? false) && isset($scheduledAssetSet[(int) $r[0]])) {
+                $sparse['hprev'] = 1;
+            }
 
             $tuple = [
                 (int) $r[0],
@@ -769,6 +783,32 @@ class StockInventoryQueryService
             'da' => $daDict,
             'rows' => $compactRows,
         ];
+    }
+
+    /**
+     * Load active preventive maintenance schedule lookup sets keyed by type_id and asset_id.
+     *
+     * @return array{0: array<int, int>, 1: array<int, int>}
+     */
+    private function getActiveScheduleLookupSets(): array
+    {
+        $rows = DB::table('preventive_maintenance_schedules')
+            ->where('is_active', true)
+            ->get(['type_id', 'asset_id']);
+
+        $typeSet = [];
+        $assetSet = [];
+
+        foreach ($rows as $row) {
+            if ($row->type_id !== null) {
+                $typeSet[(int) $row->type_id] = 1;
+            }
+            if ($row->asset_id !== null) {
+                $assetSet[(int) $row->asset_id] = 1;
+            }
+        }
+
+        return [$typeSet, $assetSet];
     }
 
     /**

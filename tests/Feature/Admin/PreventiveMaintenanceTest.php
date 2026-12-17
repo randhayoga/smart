@@ -1,0 +1,315 @@
+<?php
+
+namespace Tests\Feature\Admin;
+
+use App\Notifications\AppNotification;
+use App\Mail\DMAssetDeletionRequest;
+use App\Models\Auth\Permission;
+use App\Models\Auth\Role;
+use App\Models\Inventory\Asset;
+use App\Models\Inventory\AssetCorrectiveMaintenance;
+use App\Models\Inventory\AssetLifecycle;
+use App\Models\Inventory\AssetPreventiveMaintenance;
+use App\Models\Inventory\AssetPreventiveMaintenanceStatus;
+use App\Models\Inventory\Lot;
+use App\Models\Inventory\Model as InventoryModel;
+use App\Models\Inventory\PreventiveMaintenanceChecklistItem;
+use App\Models\Inventory\PreventiveMaintenanceSchedule;
+use App\Models\Master\Brand;
+use App\Models\Master\Category;
+use App\Models\Master\Organizer;
+use App\Models\Master\Type;
+use App\Models\Master\Uom;
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class PreventiveMaintenanceTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private User $organizerUser;
+    private User $adminUser;
+    private User $regularUser;
+    private Type $pdgrType;
+    private Type $plainType;
+    private Asset $pdgrAsset;
+    private Asset $plainAsset;
+    private PreventiveMaintenanceSchedule $monthlySchedule;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $maintainPerm = Permission::firstOrCreate(
+            ['name' => 'inventory.maintenance'],
+            ['label' => 'Record and Manage Asset Maintenance History', 'group' => 'inventory']
+        );
+        $viewPerm = Permission::firstOrCreate(
+            ['name' => 'inventory.view'],
+            ['label' => 'View Inventory', 'group' => 'inventory']
+        );
+
+        $orgRole = Role::firstOrCreate(['name' => 'organizer_cfs'], ['label' => 'Organizer CFS']);
+        $orgRole->permissions()->syncWithoutDetaching([$maintainPerm->id, $viewPerm->id]);
+
+        $adminRole = Role::firstOrCreate(['name' => 'admin_cfs'], ['label' => 'Admin CFS']);
+        $adminRole->permissions()->syncWithoutDetaching([$maintainPerm->id, $viewPerm->id]);
+
+        $this->organizerUser = User::factory()->create(['employee_id' => '400001', 'employee_name' => 'Org CFS']);
+        $this->organizerUser->assignRole('organizer_cfs');
+
+        $this->adminUser = User::factory()->create(['employee_id' => '400002', 'employee_name' => 'Admin CFS']);
+        $this->adminUser->assignRole('admin_cfs');
+
+        $this->regularUser = User::factory()->create(['employee_id' => '400003', 'employee_name' => 'Regular User']);
+        $userRole = Role::firstOrCreate(['name' => 'user'], ['label' => 'User']);
+        $this->regularUser->assignRole($userRole);
+
+        $cfs = Organizer::firstOrCreate(['name' => 'CFS']);
+        $category = Category::firstOrCreate(['code' => 'ELEC'], ['name' => 'Electronic']);
+        $brand = Brand::firstOrCreate(['name' => 'Siemens']);
+        $uom = Uom::firstOrCreate(['name' => 'Unit']);
+
+        $this->pdgrType = Type::create([
+            'category_id' => $category->id,
+            'code' => 'ELEC-PDGR',
+            'name' => 'PDGR',
+            'is_consumable' => false,
+        ]);
+        $this->plainType = Type::create([
+            'category_id' => $category->id,
+            'code' => 'ELEC-CHR',
+            'name' => 'Chair',
+            'is_consumable' => false,
+        ]);
+
+        $this->monthlySchedule = PreventiveMaintenanceSchedule::create([
+            'type_id' => $this->pdgrType->id,
+            'interval_unit' => 'month',
+            'interval_value' => 1,
+            'due_day' => 15,
+            'instruction' => 'Cek suhu dan voltase.',
+            'reminder_days_before' => 3,
+            'is_active' => true,
+        ]);
+
+        $pdgrModel = InventoryModel::create([
+            'number' => 'MDL-PM-01',
+            'name' => 'PDGR Pro',
+            'type_id' => $this->pdgrType->id,
+            'brand_id' => $brand->id,
+            'uom_id' => $uom->id,
+        ]);
+        $plainModel = InventoryModel::create([
+            'number' => 'MDL-PM-02',
+            'name' => 'Office Chair',
+            'type_id' => $this->plainType->id,
+            'brand_id' => $brand->id,
+            'uom_id' => $uom->id,
+        ]);
+
+        $pdgrLot = Lot::create(['number' => 'LOT-PM-01', 'model_id' => $pdgrModel->id, 'organizer_id' => $cfs->id, 'purchase_grant_date' => now()]);
+        $plainLot = Lot::create(['number' => 'LOT-PM-02', 'model_id' => $plainModel->id, 'organizer_id' => $cfs->id, 'purchase_grant_date' => now()]);
+
+        $this->pdgrAsset = Asset::create([
+            'number' => 'AST-PM-001',
+            'lot_id' => $pdgrLot->id,
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+        ]);
+        $this->plainAsset = Asset::create([
+            'number' => 'AST-PM-002',
+            'lot_id' => $plainLot->id,
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+        ]);
+    }
+
+    public function test_only_authorized_users_can_access_exclusive_page_and_submit(): void
+    {
+        $this->actingAs($this->regularUser)
+            ->get('/smart/preventive-maintenance')
+            ->assertForbidden();
+
+        $this->actingAs($this->organizerUser)
+            ->getJson('/smart/preventive-maintenance')
+            ->assertOk()
+            ->assertJsonStructure(['rows', 'pagination', 'kpis']);
+
+        $this->actingAs($this->adminUser)
+            ->getJson('/smart/preventive-maintenance')
+            ->assertOk();
+    }
+
+    public function test_records_note_only_preventive_maintenance_preserves_anchor_day_and_logs_lifecycle(): void
+    {
+        Storage::fake('public');
+        Carbon::setTestNow(Carbon::create(2026, 12, 13, 10, 0, 0));
+
+        // Seed status due on Dec 15 (Dec 13 is inside the 3-day reminder window)
+        AssetPreventiveMaintenanceStatus::where('asset_id', $this->pdgrAsset->id)
+            ->where('schedule_id', $this->monthlySchedule->id)
+            ->update(['next_due_at' => Carbon::create(2026, 12, 15, 0, 0, 0)]);
+
+        $response = $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/preventive-maintenances",
+            [
+                'schedule_id' => $this->monthlySchedule->id,
+                'result' => 'ok',
+                'note' => 'Temperatur normal: 23 derajat celcius',
+                'attachment' => UploadedFile::fake()->image('proof.jpg'),
+            ]
+        );
+
+        $response->assertCreated();
+        $response->assertJsonPath('prompt_corrective_maintenance', false);
+
+        $status = AssetPreventiveMaintenanceStatus::where('asset_id', $this->pdgrAsset->id)
+            ->where('schedule_id', $this->monthlySchedule->id)
+            ->firstOrFail();
+
+        $this->assertEquals('ok', $status->last_result);
+        // Should advance to Jan 15 (preserving due_day=15), NOT Jan 13!
+        $this->assertEquals('2027-01-15', $status->next_due_at->format('Y-m-d'));
+
+        $this->assertDatabaseHas('asset_lifecycles', [
+            'asset_id' => $this->pdgrAsset->id,
+            'action_type' => 'perawatan_preventif',
+        ]);
+
+        Carbon::setTestNow();
+    }
+
+    public function test_standardized_checklist_items_auto_derive_not_ok_updates_condition_and_links_corrective(): void
+    {
+        $item1 = PreventiveMaintenanceChecklistItem::create([
+            'schedule_id' => $this->monthlySchedule->id,
+            'label' => 'Voltase (DC 24 V)',
+            'sort_order' => 0,
+            'is_active' => true,
+        ]);
+        $item2 = PreventiveMaintenanceChecklistItem::create([
+            'schedule_id' => $this->monthlySchedule->id,
+            'label' => 'Frekuensi (50-60 Hz)',
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+
+        $pmResp = $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/preventive-maintenances",
+            [
+                'schedule_id' => $this->monthlySchedule->id,
+                'items' => [
+                    ['checklist_item_id' => $item1->id, 'result' => 'ok', 'note' => '24V'],
+                    ['checklist_item_id' => $item2->id, 'result' => 'not_ok', 'note' => 'Mati'],
+                ],
+                'condition' => 'rusak',
+            ]
+        );
+
+        $pmResp->assertCreated();
+        $pmResp->assertJsonPath('preventive_maintenance.result', 'not_ok');
+        $pmResp->assertJsonPath('asset_condition', 'rusak');
+        $pmResp->assertJsonPath('prompt_corrective_maintenance', true);
+
+        $pmId = $pmResp->json('preventive_maintenance.id');
+
+        $this->pdgrAsset->refresh();
+        $this->assertEquals('rusak', $this->pdgrAsset->condition);
+
+        // Optional Corrective Maintenance created afterward links back to preventive_maintenance_id
+        $cmResp = $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/corrective-maintenances",
+            [
+                'maintained_at' => now()->format('Y-m-d'),
+                'cost' => 150000,
+                'subject_problem' => 'Frekuensi mati saat PM bulanan',
+                'action_solution' => 'Ganti modul frekuensi dan uji ulang',
+                'condition' => 'bagus',
+                'preventive_maintenance_id' => $pmId,
+            ]
+        );
+        $cmResp->assertCreated();
+
+        $cmRecord = AssetCorrectiveMaintenance::where('asset_id', $this->pdgrAsset->id)->latest('id')->firstOrFail();
+        $pmRecord = AssetPreventiveMaintenance::findOrFail($pmId);
+        $this->assertEquals($cmRecord->id, $pmRecord->corrective_maintenance_id);
+    }
+
+    public function test_not_ok_ditandai_rusak_total_by_organizer_notifies_admin(): void
+    {
+        Notification::fake();
+        $adminCfs = User::factory()->create(['employee_id' => User::ADMIN_CFS_EMPLOYEE_IDS[0], 'email' => 'admin-cfs@example.com']);
+
+        $resp = $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/preventive-maintenances",
+            [
+                'schedule_id' => $this->monthlySchedule->id,
+                'result' => 'not_ok',
+                'note' => 'Unit terbakar total',
+                'condition' => 'ditandai_rusak_total',
+            ]
+        );
+
+        $resp->assertCreated();
+        $resp->assertJsonPath('asset_condition', 'ditandai_rusak_total');
+        $resp->assertJsonPath('prompt_corrective_maintenance', false);
+        Notification::assertSentTo($adminCfs, AppNotification::class);
+    }
+
+    public function test_scanner_hides_preventive_maintenance_summary_when_type_has_no_schedules(): void
+    {
+        $plainClean = preg_replace('/[^a-zA-Z0-9]/', '', $this->plainAsset->number);
+        $pdgrClean = preg_replace('/[^a-zA-Z0-9]/', '', $this->pdgrAsset->number);
+
+        $this->actingAs($this->organizerUser)
+            ->get("/smart/scan/{$plainClean}")
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('asset.has_preventive_maintenance_schedules', false)
+                ->where('asset.preventive_maintenance_schedules_summary', [])
+            );
+
+        $this->actingAs($this->organizerUser)
+            ->get("/smart/scan/{$pdgrClean}")
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('asset.has_preventive_maintenance_schedules', true)
+                ->has('asset.preventive_maintenance_schedules_summary', 1)
+            );
+    }
+
+    public function test_exclusive_preventive_maintenance_page_renders_inertia_with_type_and_asset_schedules(): void
+    {
+        $assetSchedule = PreventiveMaintenanceSchedule::create([
+            'asset_id' => $this->pdgrAsset->id,
+            'interval_unit' => 'day',
+            'interval_value' => 1,
+            'reminder_days_before' => 0,
+            'is_active' => true,
+        ]);
+
+        AssetPreventiveMaintenanceStatus::create([
+            'asset_id' => $this->pdgrAsset->id,
+            'schedule_id' => $assetSchedule->id,
+            'next_due_at' => now()->addDay(),
+        ]);
+
+        $this->actingAs($this->organizerUser)
+            ->get('/smart/preventive-maintenance')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Smart/Admin/PreventiveMaintenance/PreventiveMaintenance')
+                ->has('initialData.rows', 2)
+                ->has('filterOptions.schedules', 2)
+            );
+    }
+}

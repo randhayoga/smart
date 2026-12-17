@@ -86,6 +86,7 @@ class UnitNumberSerializationTest extends TestCase
             'use_lot_image' => '1',
             'price' => 250000,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response1->assertRedirect();
@@ -108,6 +109,7 @@ class UnitNumberSerializationTest extends TestCase
             'use_lot_image' => '1',
             'price' => 500000,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response2->assertRedirect();
@@ -148,6 +150,7 @@ class UnitNumberSerializationTest extends TestCase
             'use_lot_image' => '1',
             'price' => 500000,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertRedirect();
@@ -186,6 +189,7 @@ class UnitNumberSerializationTest extends TestCase
             'use_lot_image' => '1',
             'bulk_quantity' => 3,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertRedirect();

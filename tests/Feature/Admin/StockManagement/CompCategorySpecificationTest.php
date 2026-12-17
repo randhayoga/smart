@@ -267,6 +267,7 @@ class CompCategorySpecificationTest extends TestCase
             'type' => 'lt',
             'classification' => 'aset',
             'is_non_owned' => false,
+            'qc_pass' => true,
             'specification' => 'Core i7-1185G7, 32GB RAM, 512GB SSD',
         ]);
 
@@ -317,6 +318,7 @@ class CompCategorySpecificationTest extends TestCase
             'type' => 'lt',
             'classification' => 'aset',
             'is_non_owned' => false,
+            'qc_pass' => true,
             'specification' => '55-inch 4K UHD Wall Mount',
         ]);
 
@@ -333,6 +335,7 @@ class CompCategorySpecificationTest extends TestCase
             'type' => 'lt',
             'classification' => 'aset',
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $emptySpecResponse->assertSessionHasNoErrors();
@@ -365,6 +368,7 @@ class CompCategorySpecificationTest extends TestCase
             'type' => 'lt',
             'classification' => 'aset',
             'is_non_owned' => false,
+            'qc_pass' => true,
             'specification' => 'Core i5-1135G7, 8GB RAM, 256GB SSD',
         ]);
 

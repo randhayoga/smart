@@ -16,3 +16,4 @@ Artisan::command('inspire', function () {
 
 Schedule::command('licenses:check-expirations')->dailyAt('08:00');
 Schedule::command('borrowings:check-deadlines')->dailyAt('08:00');
+Schedule::command('preventive-maintenance:send-digest')->dailyAt('07:30');

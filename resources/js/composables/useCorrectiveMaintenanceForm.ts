@@ -42,7 +42,8 @@ export function useCorrectiveMaintenanceForm(
   getPropUsers: () => UserOption[] | undefined,
   onSaved: (payload: { maintenance: any; assetCondition: string }) => void,
   onSubmitting?: (isSubmitting: boolean) => void,
-  getActiveBorrowing?: () => any
+  getActiveBorrowing?: () => any,
+  getPreventiveMaintenanceId?: () => number | null | undefined
 ) {
   const { t } = useI18n();
 
@@ -323,6 +324,10 @@ export function useCorrectiveMaintenanceForm(
     }
     if (form.value.attachment_solution) {
       payload.attachment_solution = form.value.attachment_solution;
+    }
+    const preventiveId = getPreventiveMaintenanceId?.();
+    if (preventiveId) {
+      payload.preventive_maintenance_id = preventiveId;
     }
 
     router.post(`/smart/stock-management/assets/${asset.id}/corrective-maintenances`, payload, {

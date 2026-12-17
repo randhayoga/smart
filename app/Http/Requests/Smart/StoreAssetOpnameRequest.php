@@ -30,7 +30,6 @@ class StoreAssetOpnameRequest extends FormRequest
                 },
             ],
             'condition' => ['required', 'string', 'in:bagus,rusak,ditandai_rusak_total'],
-            'qc_pass' => ['nullable', 'boolean'],
             'image_url' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:1024'],
             'delete_image' => ['nullable', 'boolean'],
             'vehicle_registration' => ['nullable', 'string', 'max:15'],

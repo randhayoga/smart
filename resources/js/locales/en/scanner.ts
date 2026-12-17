@@ -98,4 +98,5 @@ export default {
   memoRequired: 'Official Report / Memo is required',
   lostDocRequired: 'Certificate of Loss is required',
   fillRequiredFields: 'Please complete all required fields.',
+  tabPreventiveMaintenance: 'Preventive Maintenance',
 };

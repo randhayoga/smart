@@ -411,7 +411,7 @@ const columns = computed<ColumnDef<IndexedCorrectiveMaintenanceItem>[]>(() => [
           <Button
             variant="outline"
             :class="[
-              'w-[200px] justify-between rounded-[14px] font-normal bg-white',
+              'w-[240px] justify-between rounded-[14px] font-normal bg-white',
               categoryDetailFilter === 'all' ? 'text-muted-foreground' : 'text-foreground',
             ]"
           >

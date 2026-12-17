@@ -23,6 +23,7 @@ import LocationCombobox from '@/Components/LocationCombobox.vue';
 import Combobox from '@/Components/Combobox.vue';
 import { useModalLock } from '@/composables/useModalLock';
 import VendorContactPersonsSection from './Components/VendorContactPersonsSection.vue';
+import TypePreventiveMaintenanceSchedulesSection from './Components/TypePreventiveMaintenanceSchedulesSection.vue';
 
 export type MasterDataTabKey = 'categories' | 'subcategories' | 'uoms' | 'brands' | 'organizers' | 'vendors' | 'locations';
 
@@ -249,7 +250,10 @@ const generateVendorCode = () => {
   }
 };
 
+const isScheduleEditorOpen = ref(false);
+
 const populateForm = () => {
+  isScheduleEditorOpen.value = false;
   resetFormErrors();
   form.reset();
 
@@ -309,6 +313,7 @@ watch([() => props.open, () => props.item, () => props.mode, () => props.activeT
 }, { immediate: true });
 
 const closeModal = () => {
+  isScheduleEditorOpen.value = false;
   emit('update:open', false);
   emit('close');
   resetFormErrors();
@@ -730,6 +735,13 @@ onUnmounted(() => {
                   />
                 </FieldContent>
               </Field>
+
+              <TypePreventiveMaintenanceSchedulesSection
+                v-if="mode === 'edit' && props.item?.id && !props.item?.is_consumable && props.item?.category?.code !== 'SOFT'"
+                :type-id="props.item.id"
+                :schedules="props.item.preventive_maintenance_schedules || []"
+                @editor-open-change="isScheduleEditorOpen = $event"
+              />
             </div>
 
             <!-- Locations -->
@@ -822,6 +834,13 @@ onUnmounted(() => {
                   />
                 </FieldContent>
               </Field>
+
+              <TypePreventiveMaintenanceSchedulesSection
+                v-if="mode === 'edit' && props.item?.id && !props.item?.is_consumable && props.item?.category?.code !== 'SOFT'"
+                :type-id="props.item.id"
+                :schedules="props.item.preventive_maintenance_schedules || []"
+                @editor-open-change="isScheduleEditorOpen = $event"
+              />
             </div>
 
             <!-- Vendors -->
@@ -959,7 +978,7 @@ onUnmounted(() => {
               <Button
                 type="button"
                 @click.stop="submit"
-                :disabled="form.processing"
+                :disabled="form.processing || isScheduleEditorOpen"
                 variant="primary"
                 size="xl"
                 class="relative"

@@ -36,7 +36,10 @@ class MasterController extends Controller
                 'org_code' => $d->org_code,
             ]);
 
-        $types = Type::with('category')->orderBy('code')->get();
+        $types = Type::with([
+            'category',
+            'preventiveMaintenanceSchedules.checklistItems',
+        ])->orderBy('code')->get();
 
         return Inertia::render('Smart/Admin/MasterData/MasterData', [
             'user'          => $request->user(),

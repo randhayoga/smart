@@ -21,6 +21,7 @@ enum AssetLifecycleAction: string
     case PENGEMBALIAN = 'pengembalian';
     case PENGEMBALIAN_ASSIGNMENT = 'pengembalian_assignment';
     case PERAWATAN = 'perawatan';
+    case PERAWATAN_PREVENTIF = 'perawatan_preventif';
     case APPROVAL = 'approval';
     case PERSETUJUAN = 'persetujuan';
     case PENOLAKAN = 'penolakan';

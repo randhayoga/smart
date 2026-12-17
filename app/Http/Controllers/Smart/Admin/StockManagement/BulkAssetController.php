@@ -53,7 +53,7 @@ class BulkAssetController extends Controller
             'bulk_quantity' => 'required|integer|min:1|max:999',
             'burden' => 'nullable|string|in:corporate,project',
             'project_id' => 'required_if:burden,project|nullable|integer',
-            'qc_pass' => 'nullable|boolean',
+            'qc_pass' => 'required|boolean',
             'serial_number' => 'nullable|string|max:255',
             'warranty_date' => 'nullable|date',
         ];
@@ -64,6 +64,7 @@ class BulkAssetController extends Controller
             $rules['renewal_reminder'] = 'nullable|integer|min:0';
             $rules['location_id'] = 'nullable|exists:locations,id';
             $rules['condition'] = 'nullable|string|max:255';
+            $rules['qc_pass'] = 'nullable|boolean';
         }
         $isVehicle = false;
         if ($lot->model && $lot->model->type && $lot->model->type->category) {
@@ -633,11 +634,6 @@ class BulkAssetController extends Controller
         }
         if ($request->has('is_non_owned') && $request->input('is_non_owned') !== null && $request->input('is_non_owned') !== '') {
             $updateData['is_non_owned'] = $request->boolean('is_non_owned');
-        }
-
-        if ($request->has('qc_pass') && $request->input('qc_pass') !== null && $request->input('qc_pass') !== '' && $request->input('qc_pass') !== 'unchanged') {
-            $updateData['qc_pass'] = $request->boolean('qc_pass');
-            $updateData['last_qc'] = now();
         }
 
         if ($request->has('is_assigned_to_location') && $request->input('is_assigned_to_location') !== null) {

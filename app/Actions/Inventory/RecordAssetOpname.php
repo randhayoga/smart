@@ -366,15 +366,6 @@ class RecordAssetOpname
         $attributes = [];
         $labels = [];
 
-        if (array_key_exists('qc_pass', $data) && $data['qc_pass'] !== null && $data['qc_pass'] !== '') {
-            $newQc = filter_var($data['qc_pass'], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
-            if ($newQc !== null) {
-                $attributes['qc_pass'] = $newQc;
-                $attributes['last_qc'] = $now;
-                $labels['quality control'] = true;
-            }
-        }
-
         if (!empty($data['delete_image'])) {
             $this->deleteUnsharedAssetImage($asset);
             $attributes['image_url'] = null;

@@ -407,8 +407,10 @@ const handleSubmit = () => {
       if (!form.borrowing_type) { errors.value.borrowing_type = t('inventory.borrowingTypeRequired'); isValid = false; }
       if (!isSoft.value) {
         if (!form.condition) { errors.value.condition = t('inventory.conditionRequired'); isValid = false; }
+        if (form.qc_pass === null) { errors.value.qc_pass = t('inventory.qcRequired'); isValid = false; }
       } else {
         form.condition = null;
+        form.qc_pass = null;
         form.location_id = null;
   form.is_non_owned = false;
       }

@@ -133,6 +133,7 @@ const errors = ref<Record<string, string>>({
   asset_specification: '',
   borrowing_type: '',
   condition: '',
+  qc_pass: '',
   classification: '',
   bulk_quantity: '',
   plate_number: '',
@@ -158,6 +159,7 @@ const resetErrors = () => {
     asset_specification: '',
     borrowing_type: '',
     condition: '',
+    qc_pass: '',
     classification: '',
     bulk_quantity: '',
     plate_number: '',
@@ -462,6 +464,9 @@ const handleSubmit = () => {
         lotForm.license_exp_date = null;
         lotForm.renewal_reminder = null;
       }
+    } else if (lotForm.qc_pass === null) {
+      errors.value.qc_pass = t('inventory.qcRequired');
+      isValid = false;
     }
   }
 

@@ -225,7 +225,6 @@ export function useEditAssetForm(options: UseEditAssetFormOptions) {
     is_assigned_to_location: null as boolean | null,
     location_pic_id: null as number | null,
     condition: '',
-    qc_pass: null as boolean | string | null,
     type: '',
     classification: '',
     is_non_owned: null as boolean | null,
@@ -433,7 +432,6 @@ export function useEditAssetForm(options: UseEditAssetFormOptions) {
       form.is_assigned_to_location = Boolean(item.is_assigned_to_location);
       form.location_pic_id = item.location_pic_id ? Number(item.location_pic_id) : null;
       form.condition = item.condition || '';
-      form.qc_pass = null;
       form.type = item.type || item.borrowing_type || '';
       form.classification = item.classification || '';
       form.is_non_owned = Boolean(item.is_non_owned);
@@ -474,7 +472,6 @@ export function useEditAssetForm(options: UseEditAssetFormOptions) {
       form.is_assigned_to_location = null;
       form.location_pic_id = null;
       form.condition = '';
-      form.qc_pass = null;
       form.type = '';
       form.classification = '';
       form.is_non_owned = null;
@@ -729,9 +726,6 @@ export function useEditAssetForm(options: UseEditAssetFormOptions) {
             serial_number: data.serial_number || null,
             warranty_date: data.warranty_date || null,
           };
-          if (!isSoft.value && data.qc_pass !== null && data.qc_pass !== 'unchanged') {
-            fd.qc_pass = data.qc_pass;
-          }
           if (canShowAssignToLocation.value && data.is_assigned_to_location !== null) {
             fd.is_assigned_to_location = data.is_assigned_to_location;
             fd.location_pic_id =
@@ -802,7 +796,6 @@ export function useEditAssetForm(options: UseEditAssetFormOptions) {
       const hasField = !!(
         (form.status && !isStatusDisabled.value) ||
         (form.condition && !isKondisiDisabled.value) ||
-        (!isSoft.value && form.qc_pass !== 'unchanged' && form.qc_pass !== null) ||
         (canShowAssignToLocation.value && form.is_assigned_to_location !== null) ||
         form.type ||
         form.classification ||
@@ -845,9 +838,6 @@ export function useEditAssetForm(options: UseEditAssetFormOptions) {
         payload.condition = null;
       } else if (form.condition && !isKondisiDisabled.value) {
         payload.condition = form.condition;
-      }
-      if (!isSoft.value && form.qc_pass !== 'unchanged' && form.qc_pass !== null) {
-        payload.qc_pass = form.qc_pass;
       }
       if (form.type) {
         payload.type = form.type;

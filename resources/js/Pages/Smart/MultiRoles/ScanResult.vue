@@ -6,7 +6,7 @@
  */
 import { ref, computed, defineAsyncComponent } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Info, SquarePen, ClipboardCheck, UserPlus, Wrench } from 'lucide-vue-next';
+import { Info, SquarePen, ClipboardCheck, UserPlus, Wrench, ShieldCheck } from 'lucide-vue-next';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from '@/Components/ui/breadcrumb';
 import { usePermissions } from '@/composables/usePermissions';
@@ -16,6 +16,7 @@ import ScanAssetDetailTab from './ScanResult/ScanAssetDetailTab.vue';
 const ScanEditAssetTab = defineAsyncComponent(() => import('./ScanResult/ScanEditAssetTab.vue'));
 const ScanOpnameTab = defineAsyncComponent(() => import('./ScanResult/ScanOpnameTab.vue'));
 const ScanAssignmentTab = defineAsyncComponent(() => import('./ScanResult/ScanAssignmentTab.vue'));
+const ScanPreventiveMaintenanceTab = defineAsyncComponent(() => import('./ScanResult/ScanPreventiveMaintenanceTab.vue'));
 const ScanCorrectiveMaintenanceTab = defineAsyncComponent(() => import('./ScanResult/ScanCorrectiveMaintenanceTab.vue'));
 
 interface Props {
@@ -32,7 +33,8 @@ const props = defineProps<Props>();
 const { t } = useI18n();
 const { can } = usePermissions();
 
-const activeTab = ref<'detail' | 'edit' | 'opname' | 'assignment' | 'maintain'>('detail');
+const activeTab = ref<'detail' | 'edit' | 'opname' | 'assignment' | 'preventive' | 'maintain'>('detail');
+const linkedPreventiveMaintenanceId = ref<number | null>(null);
 
 const canEdit = computed(() => {
   return can('inventory.manage');
@@ -56,10 +58,29 @@ const canMaintain = computed(() => {
   return can('inventory.maintenance') && isMaintenanceAllowed.value;
 });
 
+const canPreventiveMaintain = computed(() => {
+  return canMaintain.value && (props.asset?.preventive_maintenance_schedules_summary?.length ?? 0) > 0;
+});
+
+const handlePreventiveSaved = (payload: { summary: any[]; assetCondition: string | null }) => {
+  if (props.asset) {
+    props.asset.preventive_maintenance_schedules_summary = payload.summary;
+    if (payload.assetCondition) {
+      props.asset.condition = payload.assetCondition;
+    }
+  }
+};
+
+const handleOpenCorrectiveFromPreventive = (preventiveMaintenanceId: number) => {
+  linkedPreventiveMaintenanceId.value = preventiveMaintenanceId;
+  activeTab.value = 'maintain';
+};
+
 const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: string }) => {
   if (payload.assetCondition && props.asset) {
     props.asset.condition = payload.assetCondition;
   }
+  linkedPreventiveMaintenanceId.value = null;
   activeTab.value = 'detail';
 };
 </script>
@@ -145,7 +166,23 @@ const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: str
             <UserPlus class="w-4 h-4 shrink-0" />
           </button>
 
-          <!-- 5. Maintain Tab -->
+          <!-- 5. Preventive Maintenance Tab -->
+          <button
+            v-if="canPreventiveMaintain"
+            type="button"
+            role="tab"
+            data-testid="scan-tab-preventive"
+            :aria-selected="activeTab === 'preventive'"
+            @click="activeTab = 'preventive'"
+            class="flex-1 py-2 rounded-lg text-center transition-all duration-200 cursor-pointer flex items-center justify-center"
+            :class="activeTab === 'preventive' ? 'bg-card text-primary shadow-sm border border-primary' : 'text-muted-foreground hover:text-foreground'"
+            :title="t('scanner.tabPreventiveMaintenance')"
+            :aria-label="t('scanner.tabPreventiveMaintenance')"
+          >
+            <ShieldCheck class="w-4 h-4 shrink-0" />
+          </button>
+
+          <!-- 6. Maintain Tab -->
           <button
             v-if="canMaintain"
             type="button"
@@ -206,11 +243,21 @@ const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: str
           @success="activeTab = 'detail'"
         />
 
-        <!-- Tab 5: Maintain -->
+        <!-- Tab 5: Preventive Maintenance -->
+        <ScanPreventiveMaintenanceTab
+          v-else-if="activeTab === 'preventive' && canPreventiveMaintain"
+          :asset="props.asset"
+          @cancel="activeTab = 'detail'"
+          @saved="handlePreventiveSaved"
+          @open-corrective="handleOpenCorrectiveFromPreventive"
+        />
+
+        <!-- Tab 6: Maintain -->
         <ScanCorrectiveMaintenanceTab
           v-else-if="activeTab === 'maintain' && canMaintain"
           :asset="props.asset"
-          @cancel="activeTab = 'detail'"
+          :preventive-maintenance-id="linkedPreventiveMaintenanceId"
+          @cancel="linkedPreventiveMaintenanceId = null; activeTab = 'detail'"
           @saved="handleMaintenanceSaved"
         />
       </div>

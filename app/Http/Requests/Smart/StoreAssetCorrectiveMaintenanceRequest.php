@@ -35,6 +35,7 @@ class StoreAssetCorrectiveMaintenanceRequest extends FormRequest
             'condition' => 'required|string|in:tidak_berubah,bagus,rusak,ditandai_rusak_total',
             'attachment_problem' => 'nullable|file|mimes:jpeg,jpg,png,webp,pdf|max:2048',
             'attachment_solution' => 'nullable|file|mimes:jpeg,jpg,png,webp,pdf|max:2048',
+            'preventive_maintenance_id' => 'nullable|integer|exists:asset_preventive_maintenances,id',
         ];
     }
 

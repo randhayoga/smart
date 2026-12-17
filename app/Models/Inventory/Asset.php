@@ -2,6 +2,7 @@
 
 namespace App\Models\Inventory;
 
+use App\Actions\Inventory\SyncTypePreventiveMaintenanceStatusesAction;
 use App\Models\Master\Location;
 use App\Models\User;
 use App\Services\NotificationService;
@@ -78,6 +79,8 @@ class Asset extends Model
                     'new_state' => $newState,
                 ]);
             }
+
+            app(SyncTypePreventiveMaintenanceStatusesAction::class)->syncForAsset($asset);
         });
 
         // 2. Log when an Asset is updated
@@ -337,7 +340,25 @@ class Asset extends Model
             }
         });
 
-        // 3. Close lifecycle and active location assignment on delete
+        // 3. Clean up asset-scoped preventive maintenance schedules before deleting the asset
+        static::deleting(function (Asset $asset) {
+            $assetScheduleIds = PreventiveMaintenanceSchedule::where('asset_id', $asset->id)->pluck('id');
+
+            if ($assetScheduleIds->isNotEmpty()) {
+                AssetPreventiveMaintenanceStatus::where('asset_id', $asset->id)
+                    ->whereIn('schedule_id', $assetScheduleIds)
+                    ->delete();
+
+                AssetPreventiveMaintenance::withTrashed()
+                    ->where('asset_id', $asset->id)
+                    ->whereIn('schedule_id', $assetScheduleIds)
+                    ->forceDelete();
+
+                PreventiveMaintenanceSchedule::whereIn('id', $assetScheduleIds)->delete();
+            }
+        });
+
+        // 4. Close lifecycle and active location assignment on delete
         static::deleted(function (Asset $asset) {
             $now = now();
             AssetLifecycle::where('asset_id', $asset->id)
@@ -377,6 +398,27 @@ class Asset extends Model
             if (in_array($disallowed, $statuses, true)) {
                 return false;
             }
+        }
+
+        return true;
+    }
+
+    /**
+     * Determine if preventive maintenance can be performed on this asset (physical hardware only).
+     */
+    public function allowsPreventiveMaintenance(): bool
+    {
+        if (!$this->allowsMaintenance()) {
+            return false;
+        }
+
+        $this->loadMissing('lot.model.type.category');
+        if ($this->is_software) {
+            return false;
+        }
+
+        if ($this->lot?->model?->type?->is_consumable) {
+            return false;
         }
 
         return true;
@@ -609,6 +651,43 @@ class Asset extends Model
     public function correctiveMaintenances(): HasMany
     {
         return $this->hasMany(AssetCorrectiveMaintenance::class, 'asset_id')->orderByDesc('maintained_at')->orderByDesc('id');
+    }
+
+    /**
+     * Preventive maintenance execution history records for this asset.
+     */
+    public function preventiveMaintenances(): HasMany
+    {
+        return $this->hasMany(AssetPreventiveMaintenance::class, 'asset_id')->orderByDesc('performed_at')->orderByDesc('id');
+    }
+
+    /**
+     * Precomputed preventive maintenance status rows per configured schedule.
+     */
+    public function preventiveMaintenanceStatuses(): HasMany
+    {
+        return $this->hasMany(AssetPreventiveMaintenanceStatus::class, 'asset_id');
+    }
+
+    /**
+     * Preventive maintenance schedules explicitly assigned to this individual asset.
+     */
+    public function preventiveMaintenanceSchedules(): HasMany
+    {
+        return $this->hasMany(PreventiveMaintenanceSchedule::class, 'asset_id')
+            ->orderBy('interval_unit')
+            ->orderBy('interval_value');
+    }
+
+    /**
+     * Active preventive maintenance schedules explicitly assigned to this individual asset.
+     */
+    public function activePreventiveMaintenanceSchedules(): HasMany
+    {
+        return $this->hasMany(PreventiveMaintenanceSchedule::class, 'asset_id')
+            ->where('is_active', true)
+            ->orderBy('interval_unit')
+            ->orderBy('interval_value');
     }
 
     /**

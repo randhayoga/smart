@@ -89,7 +89,7 @@ class AssetQualityControlTest extends TestCase
         $this->assertTrue($log->new_state['qc_pass']);
     }
 
-    public function test_can_create_asset_without_qc_pass_leaves_nullable_and_standard_log(): void
+    public function test_creating_physical_asset_without_qc_pass_fails_validation(): void
     {
         $response = $this->actingAs($this->admin)->post('/smart/stock-management/assets', [
             'lot_id' => $this->lot->id,
@@ -102,67 +102,15 @@ class AssetQualityControlTest extends TestCase
             'burden' => 'corporate',
         ]);
 
-        $response->assertRedirect();
-
-        $asset = Asset::where('lot_id', $this->lot->id)->first();
-        $this->assertNotNull($asset);
-        $this->assertNull($asset->qc_pass);
-        $this->assertNull($asset->last_qc);
-
-        $log = AssetLifecycle::where('asset_id', $asset->id)->first();
-        $this->assertNotNull($log);
-        $this->assertEquals('registrasi', $log->action_type);
-        $this->assertEquals('Aset berhasil diregistrasi ke dalam sistem.', $log->note);
+        $response->assertSessionHasErrors('qc_pass');
+        $this->assertEquals(0, Asset::where('lot_id', $this->lot->id)->count());
     }
 
-    public function test_can_update_asset_qc_pass_from_null_to_fail_logs_lifecycle(): void
-    {
-        $asset = Asset::create([
-            'number' => 'AST-QC-0001',
-            'lot_id' => $this->lot->id,
-            'location_id' => $this->location->id,
-            'active_status' => 'aktif', 'status' => 'tersedia',
-            'condition' => 'bagus',
-            'classification' => 'aset',
-            'borrowing_type' => 'lt',
-            'burden' => 'corporate',
-            'qc_pass' => null,
-            'last_qc' => null,
-        ]);
-
-        $response = $this->actingAs($this->admin)->put(route('smart.inventory.assets.update', $asset->id), [
-            'number' => $asset->number,
-            'lot_id' => $this->lot->id,
-            'location_id' => $this->location->id,
-            'status' => 'tersedia',
-            'condition' => 'bagus',
-            'borrowing_type' => 'lt',
-            'classification' => 'aset',
-            'burden' => 'corporate',
-            'qc_pass' => false,
-        ]);
-
-        $response->assertRedirect();
-
-        $asset->refresh();
-        $this->assertFalse($asset->qc_pass);
-        $this->assertNotNull($asset->last_qc);
-        $this->assertEquals(now()->format('Y-m-d'), $asset->last_qc->format('Y-m-d'));
-
-        $qcLog = AssetLifecycle::where('asset_id', $asset->id)
-            ->where('action_type', 'quality_control')
-            ->first();
-        $this->assertNotNull($qcLog);
-        $this->assertEquals('QC Dilakukan, hasil: QC Fail', $qcLog->note);
-        $this->assertNull($qcLog->previous_state['qc_pass']);
-        $this->assertFalse($qcLog->new_state['qc_pass']);
-    }
-
-    public function test_can_re_qc_asset_with_same_status_updates_last_qc_and_logs(): void
+    public function test_updating_asset_ignores_qc_pass_and_preserves_initial_qc(): void
     {
         $yesterday = Carbon::yesterday()->startOfDay();
         $asset = Asset::create([
-            'number' => 'AST-QC-0002',
+            'number' => 'AST-QC-0001',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
             'active_status' => 'aktif', 'status' => 'tersedia',
@@ -174,49 +122,6 @@ class AssetQualityControlTest extends TestCase
             'last_qc' => $yesterday,
         ]);
 
-        // Submit another QC Pass (same status as before)
-        $response = $this->actingAs($this->admin)->put(route('smart.inventory.assets.update', $asset->id), [
-            'number' => $asset->number,
-            'lot_id' => $this->lot->id,
-            'location_id' => $this->location->id,
-            'status' => 'tersedia',
-            'condition' => 'bagus',
-            'borrowing_type' => 'lt',
-            'classification' => 'aset',
-            'burden' => 'corporate',
-            'qc_pass' => true,
-        ]);
-
-        $response->assertRedirect();
-
-        $asset->refresh();
-        $this->assertTrue($asset->qc_pass);
-        $this->assertEquals(now()->format('Y-m-d'), $asset->last_qc->format('Y-m-d'));
-
-        $qcLog = AssetLifecycle::where('asset_id', $asset->id)
-            ->where('action_type', 'quality_control')
-            ->first();
-        $this->assertNotNull($qcLog);
-        $this->assertEquals('QC Dilakukan, sebelum: QC Pass, sesudah: QC Pass', $qcLog->note);
-        $this->assertTrue($qcLog->previous_state['qc_pass']);
-        $this->assertTrue($qcLog->new_state['qc_pass']);
-    }
-
-    public function test_can_update_qc_status_from_pass_to_fail_logs_lifecycle(): void
-    {
-        $asset = Asset::create([
-            'number' => 'AST-QC-0003',
-            'lot_id' => $this->lot->id,
-            'location_id' => $this->location->id,
-            'active_status' => 'aktif', 'status' => 'tersedia',
-            'condition' => 'bagus',
-            'classification' => 'aset',
-            'borrowing_type' => 'lt',
-            'burden' => 'corporate',
-            'qc_pass' => true,
-            'last_qc' => Carbon::yesterday(),
-        ]);
-
         $response = $this->actingAs($this->admin)->put(route('smart.inventory.assets.update', $asset->id), [
             'number' => $asset->number,
             'lot_id' => $this->lot->id,
@@ -232,15 +137,9 @@ class AssetQualityControlTest extends TestCase
         $response->assertRedirect();
 
         $asset->refresh();
-        $this->assertFalse($asset->qc_pass);
-
-        $qcLog = AssetLifecycle::where('asset_id', $asset->id)
-            ->where('action_type', 'quality_control')
-            ->first();
-        $this->assertNotNull($qcLog);
-        $this->assertEquals('QC Dilakukan, sebelum: QC Pass, sesudah: QC Fail', $qcLog->note);
-        $this->assertTrue($qcLog->previous_state['qc_pass']);
-        $this->assertFalse($qcLog->new_state['qc_pass']);
+        $this->assertTrue($asset->qc_pass);
+        $this->assertEquals($yesterday->format('Y-m-d H:i:s'), $asset->last_qc->format('Y-m-d H:i:s'));
+        $this->assertEquals(0, AssetLifecycle::where('asset_id', $asset->id)->where('action_type', 'quality_control')->count());
     }
 
     public function test_updating_asset_without_touching_qc_preserves_existing_qc_and_does_not_log_qc(): void
@@ -259,7 +158,6 @@ class AssetQualityControlTest extends TestCase
             'last_qc' => $yesterday,
         ]);
 
-        // Submit update without qc_pass (omitted as Unchanged / null)
         $response = $this->actingAs($this->admin)->put(route('smart.inventory.assets.update', $asset->id), [
             'number' => $asset->number,
             'lot_id' => $this->lot->id,
@@ -277,7 +175,6 @@ class AssetQualityControlTest extends TestCase
         $this->assertTrue($asset->qc_pass);
         $this->assertEquals($yesterday->format('Y-m-d H:i:s'), $asset->last_qc->format('Y-m-d H:i:s'));
 
-        // Only condition change was logged, zero QC lifecycles
         $this->assertEquals(0, AssetLifecycle::where('asset_id', $asset->id)->where('action_type', 'quality_control')->count());
         $condLog = AssetLifecycle::where('asset_id', $asset->id)->where('action_type', 'perubahan_kondisi')->first();
         $this->assertNotNull($condLog);
@@ -308,7 +205,7 @@ class AssetQualityControlTest extends TestCase
         ]);
     }
 
-    public function test_bulk_update_assets_updates_qc_pass_and_logs_lifecycle(): void
+    public function test_bulk_update_assets_does_not_mutate_qc_pass(): void
     {
         $asset1 = Asset::create([
             'number' => 'AST-QC-0006',
@@ -338,6 +235,7 @@ class AssetQualityControlTest extends TestCase
 
         $response = $this->actingAs($this->admin)->post('/smart/stock-management/assets/bulk-update', [
             'ids' => [$asset1->id, $asset2->id],
+            'condition' => 'rusak',
             'qc_pass' => false,
         ]);
 
@@ -346,18 +244,9 @@ class AssetQualityControlTest extends TestCase
         $asset1->refresh();
         $asset2->refresh();
 
-        $this->assertFalse($asset1->qc_pass);
-        $this->assertNotNull($asset1->last_qc);
-        $this->assertFalse($asset2->qc_pass);
-        $this->assertNotNull($asset2->last_qc);
-
-        // Verify lifecycle logs
-        $log1 = AssetLifecycle::where('asset_id', $asset1->id)->where('action_type', 'quality_control')->first();
-        $this->assertNotNull($log1);
-        $this->assertEquals('QC Dilakukan, hasil: QC Fail', $log1->note);
-
-        $log2 = AssetLifecycle::where('asset_id', $asset2->id)->where('action_type', 'quality_control')->first();
-        $this->assertNotNull($log2);
-        $this->assertEquals('QC Dilakukan, sebelum: QC Pass, sesudah: QC Fail', $log2->note);
+        $this->assertNull($asset1->qc_pass);
+        $this->assertNull($asset1->last_qc);
+        $this->assertTrue($asset2->qc_pass);
+        $this->assertEquals(0, AssetLifecycle::whereIn('asset_id', [$asset1->id, $asset2->id])->where('action_type', 'quality_control')->count());
     }
 }

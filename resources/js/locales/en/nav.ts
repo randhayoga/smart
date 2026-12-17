@@ -25,6 +25,7 @@ export default {
     pendingActivation: 'Activation Pending List',
     pendingInactive: 'Deletion Pending List',
     masterData: 'Master Data',
+    preventiveMaintenance: 'Preventive Maintenance',
     scanBarcode: 'Scan Barcode',
     activeRequests: 'Active Requests',
     requestsList: 'Request List',

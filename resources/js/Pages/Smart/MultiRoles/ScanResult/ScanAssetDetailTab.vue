@@ -9,6 +9,7 @@ import { ChevronDown } from 'lucide-vue-next';
 import StatusBadge from '@/Components/StatusBadge.vue';
 import { formatDate, formatItemDisplayName, formatLocation } from '@/lib/utils';
 import { formatQcStatus, getQcColorClass } from '@/lib/qualityControl';
+import { formatPreventiveMaintenanceFrequency, getPreventiveMaintenanceResultClass } from '@/lib/preventiveMaintenance';
 import { isWarrantyActive, getWarrantyColorClass, formatWarrantyDate } from '@/lib/warranty';
 
 interface Props {
@@ -255,6 +256,38 @@ const activeUserName = computed(() => {
           <span class="text-foreground font-semibold text-right">
             {{ props.asset?.latest_opname?.audited_at || t('inventory.opname.neverOpnamed') }}
           </span>
+        </div>
+
+        <!-- 4c. Preventive Maintenance Summary (only when configured for Type) -->
+        <div v-if="!isSoft && (props.asset?.preventive_maintenance_schedules_summary?.length ?? 0) > 0" class="pt-1 border-t border-border/60 space-y-1.5">
+          <span class="text-muted-foreground font-medium block text-xs">{{ t('inventory.preventiveMaintenance.tabTitle') }}</span>
+          <div
+            v-for="pmItem in props.asset.preventive_maintenance_schedules_summary"
+            :key="pmItem.schedule_id"
+            class="flex justify-between items-center gap-2 text-xs"
+          >
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-foreground font-medium truncate">
+                {{ formatPreventiveMaintenanceFrequency(pmItem, locale, false) }}
+              </span>
+              <span
+                v-if="pmItem.is_asset_specific"
+                class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 shrink-0"
+              >
+                {{ t('inventory.preventiveMaintenance.scopeAssetBadge') }}
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-muted-foreground">{{ pmItem.last_performed_at_formatted || '-' }}</span>
+              <span
+                v-if="pmItem.last_result"
+                class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold"
+                :class="getPreventiveMaintenanceResultClass(pmItem.last_result)"
+              >
+                {{ pmItem.last_result === 'ok' ? t('inventory.preventiveMaintenance.resultOk') : t('inventory.preventiveMaintenance.resultNotOk') }}
+              </span>
+            </div>
+          </div>
         </div>
 
         <!-- 5. Location (non-software) -->

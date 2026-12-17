@@ -98,4 +98,5 @@ export default {
   memoRequired: 'Berita Acara / Memo belum dipilih',
   lostDocRequired: 'Surat Keterangan Kehilangan belum dipilih',
   fillRequiredFields: 'Harap lengkapi semua input yang wajib diisi.',
+  tabPreventiveMaintenance: 'Perawatan Preventif',
 };

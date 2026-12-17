@@ -19,6 +19,7 @@ import AssetLifecycleTab from '@/Pages/Smart/MultiRoles/Tabs/AssetLifecycleTab.v
 
 const CorrectiveMaintenanceTab = defineAsyncComponent(() => import('./CorrectiveMaintenanceTab.vue'));
 const CorrectiveMaintenanceHistoryTab = defineAsyncComponent(() => import('./CorrectiveMaintenanceHistoryTab.vue'));
+const AssetPreventiveMaintenanceTab = defineAsyncComponent(() => import('./AssetPreventiveMaintenanceTab.vue'));
 const InvalidAssignmentFollowUpTab = defineAsyncComponent(() => import('./InvalidAssignmentFollowUpTab.vue'));
 const EditAssetForm = defineAsyncComponent(() => import('./EditAsset/EditAssetForm.vue'));
 
@@ -275,6 +276,10 @@ const tabs = computed(() => {
 
   if (isInvalidAssignmentStatus.value && can('inventory.opname.perform')) {
     list.push({ id: 'Tindak Lanjut', label: t('inventory.opname.followUpTab') });
+  }
+
+  if ((effectiveAsset.value?.has_preventive_maintenance_schedules && (can('inventory.view') || can('inventory.maintenance'))) || (can('inventory.manage') && !isSoft.value && !effectiveAsset.value?.is_software)) {
+    list.push({ id: 'Preventive Maintenance', label: t('inventory.preventiveMaintenance.tabTitle') });
   }
 
   if (can('inventory.maintenance') && isMaintenanceAllowed(effectiveAsset.value?.status, effectiveAsset.value?.approval_status, effectiveAsset.value?.active_status)) {
@@ -930,6 +935,16 @@ const isAssetLocationActive = computed(() => {
                 v-if="detailActiveTab === 'Riwayat Perawatan'"
                 :asset="effectiveAsset"
                 :refresh-key="maintenanceRefreshKey"
+              />
+
+              <!-- ── TAB 2c: PREVENTIVE MAINTENANCE ── -->
+              <AssetPreventiveMaintenanceTab
+                v-if="detailActiveTab === 'Preventive Maintenance'"
+                :asset="effectiveAsset"
+                @schedules-updated="(hasActive) => {
+                  fetchedAssetPatch = { ...(fetchedAssetPatch || {}), has_preventive_maintenance_schedules: hasActive };
+                  if (props.asset) props.asset.has_preventive_maintenance_schedules = hasActive;
+                }"
               />
 
               <!-- ── TAB 3: JEJAK AUDIT ── -->

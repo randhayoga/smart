@@ -99,6 +99,7 @@ class BulkAssetCreationPerformanceTest extends TestCase
             'price' => 15000000,
             'specification' => 'Core i5-1235U, 16GB RAM, 512GB SSD',
             'bulk_quantity' => 50,
+            'qc_pass' => true,
         ]);
 
         $executionDuration = microtime(true) - $startTime;

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Inventory\Asset;
 use App\Models\Master\Location;
 use App\Models\TbProject;
+use App\Services\Inventory\PreventiveMaintenanceQueryService;
 use App\Services\Inventory\StockInventoryQueryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -18,7 +19,8 @@ use Inertia\Response;
 class AssetScanController extends Controller
 {
     public function __construct(
-        private readonly StockInventoryQueryService $queryService
+        private readonly StockInventoryQueryService $queryService,
+        private readonly PreventiveMaintenanceQueryService $preventiveMaintenanceQueryService
     ) {}
 
     /**
@@ -85,6 +87,7 @@ class AssetScanController extends Controller
             : null;
         $latestDisapproval = $asset->deletionApprovals->whereNotNull('bod_boc_disapproval_url')->sortByDesc('id')->first();
         $model = $asset->lot->model ?? null;
+        $preventiveMaintenanceSummary = $this->preventiveMaintenanceQueryService->getAssetPreventiveMaintenanceSummary($asset);
 
         $mappedAsset = [
             'id' => $asset->id,
@@ -198,6 +201,9 @@ class AssetScanController extends Controller
             'barang_category_code' => $model->type->category->code ?? null,
             'barang_subcategory' => $model->type->name ?? '-',
             'barang_uom' => $model->uom->name ?? '-',
+            'allows_preventive_maintenance' => $asset->allowsPreventiveMaintenance(),
+            'has_preventive_maintenance_schedules' => !empty($preventiveMaintenanceSummary),
+            'preventive_maintenance_schedules_summary' => $preventiveMaintenanceSummary,
         ];
 
         $locations = Location::allWithFullName();

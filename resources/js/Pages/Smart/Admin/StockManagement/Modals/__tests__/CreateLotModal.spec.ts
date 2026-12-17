@@ -189,6 +189,7 @@ describe('CreateLotModal.vue', () => {
     vm.lotForm.asset_specification = '16GB RAM';
     vm.lotForm.borrowing_type = 'lt';
     vm.lotForm.condition = 'bagus';
+    vm.lotForm.qc_pass = true;
     vm.lotForm.location_id = 1;
     vm.lotForm.classification = 'aset';
     vm.lotForm.burden = 'corporate';

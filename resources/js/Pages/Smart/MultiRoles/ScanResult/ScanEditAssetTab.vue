@@ -25,7 +25,6 @@ import StatusBadge from '@/Components/StatusBadge.vue';
 import AssetDocumentsSection from '@/Pages/Smart/Admin/StockManagement/Modals/EditAsset/AssetDocumentsSection.vue';
 import { usePermissions } from '@/composables/usePermissions';
 import { useEditAssetForm, type EditAssetProjectOption } from '@/composables/useEditAssetForm';
-import { getQcEditTitle } from '@/lib/qualityControl';
 
 interface Props {
   asset: any;
@@ -127,11 +126,6 @@ const licenseType = computed({
     }
   },
 });
-
-const qcLabel = computed(() => {
-  const lastQc = selectedItem.value?.last_qc ?? selectedItem.value?.lq;
-  return getQcEditTitle(lastQc, t);
-});
 </script>
 
 <template>
@@ -232,39 +226,6 @@ const qcLabel = computed(() => {
             </DropdownMenu>
           </FieldContent>
           <FieldError v-if="errors.condition">{{ errors.condition }}</FieldError>
-        </Field>
-
-        <!-- 5. Quality Control (Non-software) -->
-        <Field v-if="!isSoft">
-          <FieldLabel>{{ qcLabel }}</FieldLabel>
-          <FieldContent>
-            <DropdownMenu>
-              <DropdownMenuTrigger as-child>
-                <Button
-                  type="button"
-                  variant="outline"
-                  :class="[
-                    'w-full justify-between rounded-xl font-normal h-10 px-4',
-                    form.qc_pass === null || form.qc_pass === 'unchanged'
-                      ? 'text-muted-foreground'
-                      : (form.qc_pass ? 'text-emerald-600 dark:text-emerald-500 font-semibold' : 'text-rose-600 dark:text-rose-500 font-semibold')
-                  ]"
-                >
-                  {{
-                    form.qc_pass === null || form.qc_pass === 'unchanged'
-                      ? t('inventory.unchanged')
-                      : (form.qc_pass ? t('inventory.qcPass') : t('inventory.qcFail'))
-                  }}
-                  <ChevronDown class="w-4 h-4 opacity-50" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-xl z-[1001]">
-                <DropdownMenuItem @select="form.qc_pass = null">{{ t('inventory.unchanged') }}</DropdownMenuItem>
-                <DropdownMenuItem class="text-emerald-600 dark:text-emerald-500 font-semibold" @select="form.qc_pass = true">{{ t('inventory.qcPass') }}</DropdownMenuItem>
-                <DropdownMenuItem class="text-rose-600 dark:text-rose-500 font-semibold" @select="form.qc_pass = false">{{ t('inventory.qcFail') }}</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </FieldContent>
         </Field>
 
         <!-- 5b. Software License Expiration & Renewal Reminder -->

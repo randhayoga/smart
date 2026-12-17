@@ -57,6 +57,7 @@ class AssetBorrowingTypeTest extends TestCase
             'price' => 7500000,
             'use_lot_image' => '1',
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertRedirect();
@@ -85,6 +86,7 @@ class AssetBorrowingTypeTest extends TestCase
             'use_lot_image' => '1',
             'bulk_quantity' => 2,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertRedirect();
@@ -196,6 +198,7 @@ class AssetBorrowingTypeTest extends TestCase
             'burden' => 'project',
             'project_id' => 42,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertRedirect();
@@ -215,6 +218,7 @@ class AssetBorrowingTypeTest extends TestCase
             'burden' => 'corporate',
             'bulk_quantity' => 2,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $bulkResponse->assertRedirect();

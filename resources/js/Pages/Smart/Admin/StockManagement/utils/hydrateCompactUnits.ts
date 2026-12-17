@@ -27,6 +27,7 @@ export interface CompactLotEntry {
   barang_uom: string;
   is_comp: boolean;
   is_sw: boolean;
+  hprev?: number | boolean;
 }
 
 export interface CompactLocationEntry {
@@ -69,6 +70,7 @@ export interface CompactUnitSparse {
   qp?: boolean;
   lq?: string;
   lpic?: number;
+  hprev?: number | boolean;
 }
 
 export type CompactUnitTuple = [
@@ -300,6 +302,7 @@ export function prepareUnitsBundle(
         lot_po_number: lotInfo?.po_number || '-',
         qc_pass: sparse?.qp ?? null,
         last_qc: sparse?.lq ?? null,
+        has_preventive_maintenance_schedules: Boolean(lotInfo?.hprev || sparse?.hprev),
       };
 
       if (daEntry) {

@@ -160,6 +160,7 @@ class AssetDeletionApprovalControllerTest extends TestCase
             'use_lot_image' => false,
             'memo_file' => \Illuminate\Http\UploadedFile::fake()->create('memo.pdf', 100),
             'is_non_owned' => false,
+            'qc_pass' => false,
         ]);
 
         $response->assertSessionHasNoErrors();

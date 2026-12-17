@@ -9,7 +9,7 @@ class ActualAssetSeeder extends Seeder
 {
     /**
      * Run the actual Asset database seeds.
-     * Total records: 6564
+     * Total records: 6566
      */
     public function run(): void
     {
@@ -6578,6 +6578,8 @@ class ActualAssetSeeder extends Seeder
             ['id' => 12103, 'number' => '04920-FUR-LC-CFS-PTRE-26', 'legacy_number' => '04920-FUR-LC-CFS-PTRE-26', 'lot_id' => 271, 'legacy_vendor_id' => 1, 'location_id' => 215, 'active_status' => 'aktif', 'status' => 'tersedia', 'condition' => 'bagus', 'specification' => null, 'borrowing_type' => 'lt', 'classification' => 'inventaris', 'is_non_owned' => false, 'price' => 0, 'image_url' => null, 'vehicle_registration' => null, 'burden' => 'corporate', 'project_id' => null, 'created_at' => '2026-12-01 13:41:14', 'updated_at' => '2026-12-01 13:41:14'],
             ['id' => 12104, 'number' => '04921-FUR-MK-CFS-PTRE-26', 'legacy_number' => '04921-FUR-MK -CFS-PTRE-26', 'lot_id' => 296, 'legacy_vendor_id' => 1, 'location_id' => 221, 'active_status' => 'aktif', 'status' => 'tersedia', 'condition' => 'bagus', 'specification' => null, 'borrowing_type' => 'lt', 'classification' => 'inventaris', 'is_non_owned' => false, 'price' => 0, 'image_url' => null, 'vehicle_registration' => null, 'burden' => 'corporate', 'project_id' => null, 'created_at' => '2026-12-02 08:59:28', 'updated_at' => '2026-12-02 08:59:28'],
             ['id' => 12105, 'number' => '02514-COMP-NB-ICT-PTRE-26', 'legacy_number' => '2514-COMP-NB-ICT-PTRE-26', 'lot_id' => 145, 'legacy_vendor_id' => 95, 'location_id' => 138, 'active_status' => 'aktif', 'status' => 'di_assign_lt', 'condition' => 'bagus', 'specification' => 'Intel 5 13420H 16GB DDR5 SSD 512GB 14" FHD IPS PO Zainal', 'borrowing_type' => 'lt', 'classification' => 'aset', 'is_non_owned' => false, 'price' => 14000000, 'image_url' => null, 'vehicle_registration' => null, 'burden' => 'corporate', 'project_id' => null, 'created_at' => '2026-12-02 14:33:13', 'updated_at' => '2026-12-02 14:33:13'],
+            ['id' => 12106, 'number' => '02515-COMP-NB-ICT-PTRE-26', 'legacy_number' => '2515-COMP-NB-ICT-PTRE-26', 'lot_id' => 145, 'legacy_vendor_id' => 110, 'location_id' => 225, 'active_status' => 'aktif', 'status' => 'di_assign_lt', 'condition' => 'bagus', 'specification' => 'Intel 5 13420H 16GB DDR5 SSD 512GB 14" FHD IPS', 'borrowing_type' => 'lt', 'classification' => 'aset', 'is_non_owned' => false, 'price' => 14000000, 'image_url' => null, 'vehicle_registration' => null, 'burden' => 'project', 'project_id' => 11470, 'created_at' => '2026-12-07 09:28:46', 'updated_at' => '2026-12-07 09:28:46'],
+            ['id' => 12107, 'number' => '02516-COMP-NB-ICT-PTRE-26', 'legacy_number' => '2516-COMP-NB-ICT-PTRE-26', 'lot_id' => 145, 'legacy_vendor_id' => 1, 'location_id' => 115, 'active_status' => 'aktif', 'status' => 'di_assign_lt', 'condition' => 'bagus', 'specification' => 'Ryzen AI 5 330 16GB SSD 512GB 14" WUXGA OLED', 'borrowing_type' => 'lt', 'classification' => 'aset', 'is_non_owned' => false, 'price' => 16000000, 'image_url' => null, 'vehicle_registration' => null, 'burden' => 'corporate', 'project_id' => null, 'created_at' => '2026-12-10 08:50:56', 'updated_at' => '2026-12-10 08:50:56'],
         ];
 
         $isSqlsrv = DB::connection()->getDriverName() === 'sqlsrv';

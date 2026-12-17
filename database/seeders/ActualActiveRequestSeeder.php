@@ -10,7 +10,7 @@ class ActualActiveRequestSeeder extends Seeder
 {
     /**
      * Run the migrated active Assignment (LT) and Borrowing (ST) request seeds from AMS.
-     * Total requests: 613 (742 active assets)
+     * Total requests: 615 (744 active assets)
      */
     public function run(): void
     {
@@ -6823,6 +6823,28 @@ class ActualActiveRequestSeeder extends Seeder
                 'start_date' => '2026-12-02 00:00:00',
                 'items' => [
                     ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 12105, 'condition' => 'bagus', 'location_id' => 138]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-12-0003',
+                'user_npk' => '235292',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-12-07 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 12106, 'condition' => 'bagus', 'location_id' => 225]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-12-0004',
+                'user_npk' => '302417',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-12-10 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 12107, 'condition' => 'bagus', 'location_id' => 115]]],
                 ],
             ],
         ];

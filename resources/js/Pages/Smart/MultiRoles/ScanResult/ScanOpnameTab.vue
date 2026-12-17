@@ -23,7 +23,7 @@ import LocationCombobox from '@/Components/LocationCombobox.vue';
 import StatusBadge from '@/Components/StatusBadge.vue';
 import { getConditionLabel } from '@/lib/assetStatus';
 import { formatDate, formatLocation } from '@/lib/utils';
-import { getQcColorClass, getQcEditTitle } from '@/lib/qualityControl';
+import { getQcColorClass } from '@/lib/qualityControl';
 import { compressImageIfNeeded } from '@/utils/imageCompressor';
 
 interface Props {
@@ -76,11 +76,6 @@ const qcFormattedDate = computed(() => {
   return formatted && formatted !== '-' ? formatted : null;
 });
 
-const qcLabel = computed(() => {
-  const lastQc = props.asset?.last_qc ?? props.asset?.lq;
-  return getQcEditTitle(lastQc, t);
-});
-
 const currentHolderName = computed(() => {
   if (props.asset?.active_borrowing?.user_name) {
     return props.asset.active_borrowing.user_name;
@@ -118,7 +113,6 @@ const form = useForm({
   asset_id: props.asset?.id || null,
   location_id: props.asset?.location_id || null,
   condition: props.asset?.condition || 'bagus',
-  qc_pass: null as boolean | null,
   image_url: null as File | null,
   image_url_name: props.asset?.image_url ? props.asset.image_url.split('/').pop() || '' : '',
   delete_image: false,
@@ -133,7 +127,6 @@ watch(() => props.asset, (next) => {
   form.asset_id = next.id;
   form.location_id = next.location_id || null;
   form.condition = next.condition || 'bagus';
-  form.qc_pass = null;
   form.image_url = null;
   form.image_url_name = next.image_url ? next.image_url.split('/').pop() || '' : '';
   form.delete_image = false;
@@ -302,7 +295,6 @@ const handleSubmit = () => {
     .transform((data) => {
       const payload: Record<string, any> = {
         ...data,
-        qc_pass: data.qc_pass === null ? '' : (data.qc_pass ? '1' : '0'),
         delete_image: data.delete_image ? '1' : '0',
       };
       if (!data.image_url) {
@@ -454,43 +446,7 @@ const handleSubmit = () => {
           <FieldError v-if="form.errors.condition">{{ form.errors.condition }}</FieldError>
         </Field>
 
-        <!-- 2. Quality Control -->
-        <Field :data-invalid="!!form.errors.qc_pass || undefined">
-          <FieldLabel>{{ qcLabel }}</FieldLabel>
-          <FieldContent>
-            <DropdownMenu>
-              <DropdownMenuTrigger as-child>
-                <Button
-                  variant="outline"
-                  type="button"
-                  :class="[
-                    'w-full justify-between rounded-xl font-normal h-10 px-4',
-                    form.qc_pass === null
-                      ? 'text-muted-foreground'
-                      : (form.qc_pass ? 'text-emerald-600 font-semibold' : 'text-rose-600 font-semibold')
-                  ]"
-                >
-                  <span>
-                    {{
-                      form.qc_pass === null
-                        ? t('inventory.unchanged')
-                        : (form.qc_pass ? t('inventory.qcPass') : t('inventory.qcFail'))
-                    }}
-                  </span>
-                  <ChevronDown class="w-4 h-4 opacity-50" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-xl z-[1001]">
-                <DropdownMenuItem @select="form.qc_pass = null">{{ t('inventory.unchanged') }}</DropdownMenuItem>
-                <DropdownMenuItem class="text-emerald-600 font-semibold" @select="form.qc_pass = true">{{ t('inventory.qcPass') }}</DropdownMenuItem>
-                <DropdownMenuItem class="text-rose-600 font-semibold" @select="form.qc_pass = false">{{ t('inventory.qcFail') }}</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </FieldContent>
-          <FieldError v-if="form.errors.qc_pass">{{ form.errors.qc_pass }}</FieldError>
-        </Field>
-
-        <!-- 3. Location (disabled when assigned to location unless transferred/returned) -->
+        <!-- 2. Location (disabled when assigned to location unless transferred/returned) -->
         <Field :data-invalid="!!form.errors.location_id || undefined" :data-disabled="isLocationDisabled || undefined">
           <FieldLabel>{{ t('scanner.location') }}</FieldLabel>
           <FieldContent>

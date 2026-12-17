@@ -120,6 +120,14 @@ export const mainNavigation: NavSection[] = [
                 permission: 'master.view',
             },
             {
+                id: 'preventive_maintenance',
+                title: 'Preventive Maintenance',
+                titleKey: 'nav.items.preventiveMaintenance',
+                href: '/smart/preventive-maintenance',
+                icon: ShieldCheck,
+                permission: 'inventory.maintenance',
+            },
+            {
                 id: 'scan_barcode',
                 title: 'Pindai Barcode',
                 titleKey: 'nav.items.scanBarcode',

@@ -84,6 +84,7 @@ export default {
     peminjaman: 'Borrowing',
     pengembalian: 'Return',
     perawatan: 'Maintenance',
+    preventiveMaintenance: 'Preventive Maintenance',
     approval: 'Approval',
     penghapusan: 'Deletion',
     deaktivasi: 'Deletion',

@@ -98,7 +98,7 @@ class LotController extends Controller
                 'photo' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:1024'],
                 'burden' => ['required', Rule::in(['corporate', 'project'])],
                 'project_id' => ['required_if:burden,project', 'nullable', Rule::exists(TbProject::class, 'id_project')],
-                'qc_pass' => ['nullable', 'boolean'],
+                'qc_pass' => $isSoft ? ['nullable', 'boolean'] : ['required', 'boolean'],
                 'serial_number' => ['nullable', 'string', 'max:255'],
                 'warranty_date' => ['nullable', 'date'],
             ];

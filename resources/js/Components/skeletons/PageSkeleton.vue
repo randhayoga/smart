@@ -92,7 +92,7 @@ const skeletonType = computed<SkeletonType>(() => {
   }
 
   // 11. Inventory List Views (Multi-combobox filters)
-  if (cleanPath.includes('/inventory') || cleanPath.includes('/stock-management')) {
+  if (cleanPath.includes('/inventory') || cleanPath.includes('/stock-management') || cleanPath.includes('/preventive-maintenance')) {
     return 'inventory-table';
   }
 

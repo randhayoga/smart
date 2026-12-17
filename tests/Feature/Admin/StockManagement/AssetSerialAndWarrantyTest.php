@@ -78,6 +78,7 @@ class AssetSerialAndWarrantyTest extends TestCase
             'classification' => 'aset',
             'is_non_owned' => false,
             'burden' => 'corporate',
+            'qc_pass' => true,
             'serial_number' => 'SN-DELL-12345',
             'warranty_date' => '2028-12-31',
         ]);
@@ -101,6 +102,7 @@ class AssetSerialAndWarrantyTest extends TestCase
             'is_non_owned' => false,
             'burden' => 'corporate',
             'bulk_quantity' => 2,
+            'qc_pass' => true,
             'serial_number' => 'SHOULD-BE-NULL',
             'warranty_date' => '2027-06-15',
         ])->assertRedirect();
@@ -122,6 +124,7 @@ class AssetSerialAndWarrantyTest extends TestCase
             'is_non_owned' => false,
             'burden' => 'corporate',
             'bulk_quantity' => 1,
+            'qc_pass' => true,
             'serial_number' => 'SN-SINGLE-BULK',
             'warranty_date' => '2029-01-01',
         ])->assertRedirect();
@@ -150,6 +153,7 @@ class AssetSerialAndWarrantyTest extends TestCase
             'classification' => 'aset',
             'is_bulk' => false,
             'is_non_owned' => true,
+            'qc_pass' => true,
             'serial_number' => 'SN-NEW-STOCK-1',
             'warranty_date' => '2028-05-20',
         ])->assertRedirect();
@@ -268,6 +272,7 @@ class AssetSerialAndWarrantyTest extends TestCase
             'classification' => 'aset',
             'is_non_owned' => false,
             'burden' => 'corporate',
+            'qc_pass' => true,
             'serial_number' => 'SN-NO-LOC-1',
         ])->assertSessionHasNoErrors()->assertRedirect();
 
@@ -282,6 +287,7 @@ class AssetSerialAndWarrantyTest extends TestCase
             'classification' => 'aset',
             'is_non_owned' => false,
             'burden' => 'corporate',
+            'qc_pass' => true,
             'bulk_quantity' => 2,
         ])->assertSessionHasNoErrors()->assertRedirect();
 
@@ -347,6 +353,7 @@ class AssetSerialAndWarrantyTest extends TestCase
             'classification' => 'aset',
             'is_non_owned' => true,
             'burden' => 'corporate',
+            'qc_pass' => true,
             'serial_number' => 'SN-MANAGED-1',
         ])->assertSessionHasNoErrors();
 

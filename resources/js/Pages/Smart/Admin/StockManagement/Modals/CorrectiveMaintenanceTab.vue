@@ -27,6 +27,7 @@ const props = defineProps<{
   asset: any;
   users?: UserOption[];
   activeBorrowing?: any;
+  preventiveMaintenanceId?: number | null;
 }>();
 
 const emit = defineEmits<{
@@ -55,7 +56,8 @@ const {
   () => props.users,
   (payload) => emit('saved', payload),
   (submitting) => emit('submitting', submitting),
-  () => props.activeBorrowing
+  () => props.activeBorrowing,
+  () => props.preventiveMaintenanceId
 );
 
 const resetForm = () => {

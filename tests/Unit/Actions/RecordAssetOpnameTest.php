@@ -150,7 +150,6 @@ class RecordAssetOpnameTest extends TestCase
         $opname = $this->action->execute($asset, [
             'location_id' => $this->floor3->id,
             'condition' => 'ditandai_rusak_total',
-            'qc_pass' => true,
             'assignment_action' => 'match',
             'note' => 'Roda patah parah',
         ], $this->auditor);
@@ -163,12 +162,12 @@ class RecordAssetOpnameTest extends TestCase
         $latestLifecycle = AssetLifecycle::where('asset_id', $asset->id)->latest('id')->first();
         $this->assertNotNull($latestLifecycle);
         $this->assertEquals('stock_opname', $latestLifecycle->action_type);
-        $this->assertEquals('Hasil opname: perbedaan kondisi, quality control, lokasi.', $latestLifecycle->note);
+        $this->assertEquals('Hasil opname: perbedaan kondisi, lokasi.', $latestLifecycle->note);
 
         // Verify detailed Asset::updating logs are unsuppressed
         $actionTypes = AssetLifecycle::where('asset_id', $asset->id)->pluck('action_type')->all();
         $this->assertContains('perubahan_kondisi', $actionTypes);
-        $this->assertContains('quality_control', $actionTypes);
+        $this->assertNotContains('quality_control', $actionTypes);
         $this->assertContains('pemindahan', $actionTypes);
     }
 
@@ -391,7 +390,7 @@ class RecordAssetOpnameTest extends TestCase
         );
     }
 
-    public function test_assigns_tersedia_asset_to_location_and_updates_qc_during_opname(): void
+    public function test_assigns_tersedia_asset_to_location_and_ignores_qc_during_opname(): void
     {
         $asset = $this->createAsset(true, 'tersedia');
 
@@ -408,8 +407,8 @@ class RecordAssetOpnameTest extends TestCase
         $this->assertTrue((bool) $asset->is_assigned_to_location);
         $this->assertEquals($this->userA->id, $asset->location_pic_id);
         $this->assertEquals($this->floor3->id, $asset->location_id);
-        $this->assertTrue((bool) $asset->qc_pass);
-        $this->assertNotNull($asset->last_qc);
+        $this->assertNull($asset->qc_pass);
+        $this->assertNull($asset->last_qc);
         $this->assertEquals('di_assign_lt', $opname->observed_status);
         $this->assertEquals(AssetOpname::RESOLUTION_DONE, $opname->resolution_status);
     }

@@ -284,9 +284,9 @@ const getClassificationLabel = (cls: string) => {
           </Field>
 
           <!-- Quality Control -->
-          <Field v-if="!isSoft">
+          <Field v-if="!isSoft" :data-invalid="!!errors.qc_pass || undefined">
             <FieldLabel>
-              <span>{{ t('inventory.qualityControl') }}</span>
+              <span>{{ t('inventory.qualityControl') }}<span class="text-rose-500">*</span></span>
             </FieldLabel>
             <FieldContent>
               <DropdownMenu>
@@ -294,19 +294,19 @@ const getClassificationLabel = (cls: string) => {
                   <Button
                     variant="outline"
                     class="w-full justify-between rounded-[14px] font-normal h-10 px-4"
-                    :class="[form.qc_pass === null ? 'text-muted-foreground' : (form.qc_pass ? 'text-emerald-600 dark:text-emerald-500 font-semibold' : 'text-rose-600 dark:text-rose-500 font-semibold')]"
+                    :class="[form.qc_pass === null ? 'text-muted-foreground' : (form.qc_pass ? 'text-emerald-600 dark:text-emerald-500 font-semibold' : 'text-rose-600 dark:text-rose-500 font-semibold'), errors.qc_pass ? 'border-destructive' : '']"
                   >
                     {{ form.qc_pass === null ? t('inventory.selectQualityControl') : (form.qc_pass ? t('inventory.qcPass') : t('inventory.qcFail')) }}
                     <ChevronDown class="w-4 h-4 opacity-50" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-                  <DropdownMenuItem @select="form.qc_pass = null">{{ t('inventory.selectQualityControl') }}</DropdownMenuItem>
-                  <DropdownMenuItem class="text-emerald-600 dark:text-emerald-500 font-semibold" @select="form.qc_pass = true">{{ t('inventory.qcPass') }}</DropdownMenuItem>
-                  <DropdownMenuItem class="text-rose-600 dark:text-rose-500 font-semibold" @select="form.qc_pass = false">{{ t('inventory.qcFail') }}</DropdownMenuItem>
+                  <DropdownMenuItem class="text-emerald-600 dark:text-emerald-500 font-semibold" @select="form.qc_pass = true; delete errors.qc_pass;">{{ t('inventory.qcPass') }}</DropdownMenuItem>
+                  <DropdownMenuItem class="text-rose-600 dark:text-rose-500 font-semibold" @select="form.qc_pass = false; delete errors.qc_pass;">{{ t('inventory.qcFail') }}</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </FieldContent>
+            <FieldError v-if="errors.qc_pass">{{ errors.qc_pass }}</FieldError>
           </Field>
 
           <!-- Software License Expiration Date (with integrated License Type Dropdown) -->

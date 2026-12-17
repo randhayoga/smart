@@ -74,6 +74,7 @@ class LotControllerTest extends TestCase
             'price' => 60000,
             'bulk_quantity' => 3,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
         $bulkResponse->assertRedirect();
 
@@ -519,6 +520,7 @@ class LotControllerTest extends TestCase
             'is_bulk' => true,
             'bulk_quantity' => 2,
             'is_non_owned' => false,
+            'qc_pass' => true,
         ]);
 
         $response->assertSessionHasNoErrors();

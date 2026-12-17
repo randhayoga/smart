@@ -18,6 +18,7 @@ use App\Models\TbProject;
 use App\Models\User;
 use App\Services\Inventory\AssetCorrectiveMaintenanceQueryService;
 use App\Services\Inventory\AssetNumberService;
+use App\Services\Inventory\PreventiveMaintenanceQueryService;
 use App\Services\Inventory\StockInventoryQueryService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -33,7 +34,8 @@ use Inertia\Response;
 class AssetController extends Controller
 {
     public function __construct(
-        protected AssetCorrectiveMaintenanceQueryService $correctiveMaintenanceQueryService
+        protected AssetCorrectiveMaintenanceQueryService $correctiveMaintenanceQueryService,
+        protected PreventiveMaintenanceQueryService $preventiveMaintenanceQueryService
     ) {}
 
     /**
@@ -67,7 +69,7 @@ class AssetController extends Controller
             'use_lot_image' => 'nullable',
             'burden' => 'nullable|string|in:corporate,project',
             'project_id' => 'required_if:burden,project|nullable|integer',
-            'qc_pass' => 'nullable|boolean',
+            'qc_pass' => 'required|boolean',
             'serial_number' => 'nullable|string|max:255',
             'warranty_date' => 'nullable|date',
         ];
@@ -78,6 +80,7 @@ class AssetController extends Controller
             $rules['renewal_reminder'] = 'nullable|integer|min:0';
             $rules['location_id'] = 'nullable|exists:locations,id';
             $rules['condition'] = 'nullable|string|max:255';
+            $rules['qc_pass'] = 'nullable|boolean';
         }
 
         $isVehicle = false;
@@ -394,7 +397,6 @@ class AssetController extends Controller
             'project_id' => 'required_if:burden,project|nullable|integer',
             'is_assigned_to_location' => 'nullable|boolean',
             'location_pic_id' => ['nullable'],
-            'qc_pass' => 'nullable|boolean',
             'serial_number' => 'nullable|string|max:255',
             'warranty_date' => 'nullable|date',
         ];
@@ -647,11 +649,6 @@ class AssetController extends Controller
             $validated['is_non_owned'] = $request->boolean('is_non_owned');
         }
 
-        if ($request->has('qc_pass') && $request->input('qc_pass') !== null && $request->input('qc_pass') !== '') {
-            $validated['qc_pass'] = $request->boolean('qc_pass');
-            $validated['last_qc'] = now();
-        }
-
         $asset->update($validated);
 
         if ($needApproval) {
@@ -893,6 +890,7 @@ class AssetController extends Controller
 
             // Corrective maintenance history count (local SMART/AMS + live closed TiSu)
             'corrective_maintenances_count' => $this->correctiveMaintenanceQueryService->countForAsset($asset),
+            'has_preventive_maintenance_schedules' => !empty($this->preventiveMaintenanceQueryService->getAssetPreventiveMaintenanceSummary($asset)),
         ];
     }
 }

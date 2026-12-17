@@ -10,6 +10,7 @@ use App\Http\Requests\Smart\StoreAssetCorrectiveMaintenanceRequest;
 use App\Models\Inventory\Asset;
 use App\Models\Inventory\AssetCorrectiveMaintenance;
 use App\Models\Inventory\AssetLifecycle;
+use App\Models\Inventory\AssetPreventiveMaintenance;
 use App\Services\ImageUploadService;
 use App\Services\Inventory\AssetCorrectiveMaintenanceQueryService;
 use App\Services\Inventory\StockInventoryQueryService;
@@ -101,6 +102,13 @@ class AssetCorrectiveMaintenanceController extends Controller
                 'attachment_problem_url' => $problemAttachmentUrl,
                 'attachment_solution_url' => $solutionAttachmentUrl,
             ]);
+
+            if (!empty($validated['preventive_maintenance_id'])) {
+                AssetPreventiveMaintenance::where('id', (int) $validated['preventive_maintenance_id'])
+                    ->where('asset_id', $asset->id)
+                    ->whereNull('corrective_maintenance_id')
+                    ->update(['corrective_maintenance_id' => $maintenance->id]);
+            }
 
             // 2. Handle Condition Change:
             // "if the condition after maintenance is the same as the condition before it

@@ -103,6 +103,7 @@ class RoleAndPermissionSeeder extends Seeder
             ['name' => 'inventory.status_approval.decide', 'label' => 'Approve or Reject Unit Status Changes', 'group' => 'inventory'],
             ['name' => 'inventory.opname.perform', 'label' => 'Perform Asset Opname Verification and Follow-Ups', 'group' => 'inventory'],
             ['name' => 'inventory.maintenance', 'label' => 'Record and Manage Asset Maintenance History', 'group' => 'inventory'],
+            ['name' => 'inventory.preventive_maintenance.notify', 'label' => 'Receive Preventive Maintenance Digest Reminders', 'group' => 'inventory'],
 
             // Requests / Requisitions
             ['name' => 'requests.create', 'label' => 'Create and Submit Requisitions (Cart)', 'group' => 'requests'],
@@ -158,10 +159,13 @@ class RoleAndPermissionSeeder extends Seeder
             // Superadmin gets all permissions (including access.manage)
             $roles['superadmin']->permissions()->sync($allPermissionIds);
 
-            // Admin CFS & Admin ICT get all permissions EXCEPT access management (exclusive to superadmin)
-            // and manager approval decisions (exclusive to IFS Manager / superadmin)
+            // Admin CFS & Admin ICT get all permissions EXCEPT access management (exclusive to superadmin),
+            // manager approval decisions (exclusive to IFS Manager / superadmin),
+            // and preventive maintenance digest notifications (exclusive to organizer_* by default).
             $adminPermissionIds = collect($permissions)
-                ->filter(fn($p) => $p->group !== 'access' && $p->name !== 'inventory.status_approval.decide')
+                ->filter(fn($p) => $p->group !== 'access'
+                    && $p->name !== 'inventory.status_approval.decide'
+                    && $p->name !== 'inventory.preventive_maintenance.notify')
                 ->pluck('id')
                 ->all();
             $roles['admin_cfs']->permissions()->sync($adminPermissionIds);
@@ -265,6 +269,13 @@ class RoleAndPermissionSeeder extends Seeder
                 $roles['superadmin']->permissions()->syncWithoutDetaching([$permissions['inventory.opname.perform']->id]);
                 $roles['admin_cfs']->permissions()->syncWithoutDetaching([$permissions['inventory.opname.perform']->id]);
                 $roles['admin_ict']->permissions()->syncWithoutDetaching([$permissions['inventory.opname.perform']->id]);
+            }
+
+            // Safely attach newly introduced Preventive Maintenance digest notification permission to organizer roles
+            if ($permissions['inventory.preventive_maintenance.notify']->wasRecentlyCreated) {
+                $roles['superadmin']->permissions()->syncWithoutDetaching([$permissions['inventory.preventive_maintenance.notify']->id]);
+                $roles['organizer_cfs']->permissions()->syncWithoutDetaching([$permissions['inventory.preventive_maintenance.notify']->id]);
+                $roles['organizer_ict']->permissions()->syncWithoutDetaching([$permissions['inventory.preventive_maintenance.notify']->id]);
             }
 
             $this->command?->warn('RoleAndPermissionSeeder: Default permission sync skipped to protect active permissions. (Use FORCE_ROLE_SEED=true to override).');

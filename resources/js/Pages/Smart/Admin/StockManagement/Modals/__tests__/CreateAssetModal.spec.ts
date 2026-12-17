@@ -238,7 +238,7 @@ describe('CreateAssetModal.vue', () => {
     expect(vm.form.renewal_reminder).toBeNull();
   });
 
-  it('hides and clears serial_number when bulk creation > 1, keeps warranty_date visible, and allows unselecting QC to null', async () => {
+  it('hides and clears serial_number when bulk creation > 1, keeps warranty_date visible, and requires QC for hardware', async () => {
     setI18nLanguage('en');
     const wrapper = mountModal();
     const vm = wrapper.vm as any;
@@ -246,13 +246,14 @@ describe('CreateAssetModal.vue', () => {
     expect(wrapper.find('#create-asset-serial-number').exists()).toBe(true);
     expect(wrapper.find('#create-asset-warranty-date').exists()).toBe(true);
 
-    // QC dropdown includes "Select Quality Control" placeholder option to reset qc_pass to null
-    vm.form.qc_pass = true;
+    // QC is mandatory for hardware and does not allow resetting back to null
+    vm.form.qc_pass = null;
+    vm.handleSubmit();
     await wrapper.vm.$nextTick();
-    const qcNullOption = wrapper.findAll('[role="menuitem"], .dropdown-item, div').find(el => el.text() === 'Select Quality Control');
-    expect(qcNullOption).toBeDefined();
-    await qcNullOption!.trigger('click');
-    expect(vm.form.qc_pass).toBeNull();
+    expect(vm.errors.qc_pass).toBeTruthy();
+
+    const qcNullOption = wrapper.findAll('[role="menuitem"], .dropdown-item').find(el => el.text() === 'Select Quality Control');
+    expect(qcNullOption).toBeUndefined();
 
     // Enter serial number & bulk quantity = 1 -> still visible
     vm.form.serial_number = 'SN-TEST-001';

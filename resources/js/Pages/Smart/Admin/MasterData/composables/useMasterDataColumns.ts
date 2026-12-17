@@ -5,6 +5,7 @@ import { ArrowUpDown, ChevronDown, ChevronRight, Pencil, Trash2 } from 'lucide-v
 import { Button } from '@/Components/ui/button';
 import Switch from '@/Components/ui/switch/Switch.vue';
 import { usePermissions } from '@/composables/usePermissions';
+import { formatPreventiveMaintenanceFrequency } from '@/lib/preventiveMaintenance';
 import type { LocationItem, MasterDataTabKey, VendorItem } from '../Modals/MasterDataModal.vue';
 
 export interface LocationRow extends LocationItem {
@@ -337,6 +338,26 @@ export function useMasterDataColumns(options: {
         filterFn: (row, _id, value) => {
           if (!value) return true;
           return row.original.parentCode === value;
+        },
+      });
+
+      cols.push({
+        id: 'preventive_maintenance',
+        header: () =>
+          h('div', { class: 'pl-2 py-1 font-semibold text-foreground leading-tight' }, t('masterData.columns.preventiveMaintenance')),
+        cell: ({ row }) => {
+          const item = row.original;
+          const isSoft = item.category?.code === 'SOFT' || String(item.category?.name || '').toLowerCase() === 'software';
+          if (item.is_consumable || isSoft) {
+            return h('div', { class: 'pl-2 text-muted-foreground' }, '-');
+          }
+          const activeSchedules = (item.preventive_maintenance_schedules || []).filter((s: any) => s.is_active);
+          if (activeSchedules.length === 0) {
+            return h('div', { class: 'pl-2 text-muted-foreground' }, '-');
+          }
+          const locale = typeof document !== 'undefined' ? (document.documentElement.lang || 'id') : 'id';
+          const summary = activeSchedules.map((s: any) => formatPreventiveMaintenanceFrequency(s, locale, false)).join(', ');
+          return h('div', { class: 'pl-2 text-muted-foreground truncate', title: summary }, summary);
         },
       });
     }
