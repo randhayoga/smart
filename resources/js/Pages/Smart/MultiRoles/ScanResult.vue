@@ -6,7 +6,8 @@
  */
 import { ref, computed, defineAsyncComponent } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Info, SquarePen, ClipboardCheck, UserPlus, Wrench, ShieldCheck } from 'lucide-vue-next';
+import { Info, SquarePen, ClipboardCheck, UserPlus, Wrench } from 'lucide-vue-next';
+import { ShieldCogCorner } from '@lucide/vue';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from '@/Components/ui/breadcrumb';
 import { usePermissions } from '@/composables/usePermissions';
@@ -36,6 +37,12 @@ const { can } = usePermissions();
 const activeTab = ref<'detail' | 'edit' | 'opname' | 'assignment' | 'preventive' | 'maintain'>('detail');
 const linkedPreventiveMaintenanceId = ref<number | null>(null);
 const linkedPreventivePrefill = ref<{ problemNote: string; attachment: File | null } | null>(null);
+const isAwaitingPreventiveCorrectivePrompt = ref(false);
+
+const selectTab = (tab: 'detail' | 'edit' | 'opname' | 'assignment' | 'preventive' | 'maintain') => {
+  if (isAwaitingPreventiveCorrectivePrompt.value) return;
+  activeTab.value = tab;
+};
 
 const canEdit = computed(() => {
   return can('inventory.manage');
@@ -60,6 +67,9 @@ const canMaintain = computed(() => {
 });
 
 const canPreventiveMaintain = computed(() => {
+  if (isAwaitingPreventiveCorrectivePrompt.value) {
+    return true;
+  }
   return (
     canMaintain.value &&
     props.asset?.allows_preventive_maintenance !== false &&
@@ -69,7 +79,14 @@ const canPreventiveMaintain = computed(() => {
   );
 });
 
-const handlePreventiveSaved = (payload: { summary: any[]; assetCondition: string | null }) => {
+const handlePreventiveSaved = (payload: {
+  summary: any[];
+  assetCondition: string | null;
+  promptCorrectiveMaintenance?: boolean;
+}) => {
+  if (payload.promptCorrectiveMaintenance) {
+    isAwaitingPreventiveCorrectivePrompt.value = true;
+  }
   if (props.asset) {
     props.asset.preventive_maintenance_schedules_summary = payload.summary;
     if (payload.assetCondition) {
@@ -78,7 +95,13 @@ const handlePreventiveSaved = (payload: { summary: any[]; assetCondition: string
   }
 };
 
+const handleCancelPreventive = () => {
+  isAwaitingPreventiveCorrectivePrompt.value = false;
+  activeTab.value = 'detail';
+};
+
 const handleOpenCorrectiveFromPreventive = (payload: { id: number; problemNote: string; attachment: File | null }) => {
+  isAwaitingPreventiveCorrectivePrompt.value = false;
   linkedPreventiveMaintenanceId.value = payload.id;
   linkedPreventivePrefill.value = {
     problemNote: payload.problemNote,
@@ -121,8 +144,9 @@ const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: str
             role="tab"
             data-testid="scan-tab-detail"
             :aria-selected="activeTab === 'detail'"
-            @click="activeTab = 'detail'"
-            class="flex-1 py-2 rounded-lg text-center transition-all duration-200 cursor-pointer flex items-center justify-center"
+            :disabled="isAwaitingPreventiveCorrectivePrompt"
+            @click="selectTab('detail')"
+            class="flex-1 py-2 rounded-lg text-center transition-all duration-200 cursor-pointer flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
             :class="activeTab === 'detail' ? 'bg-card text-primary shadow-sm border border-primary' : 'text-muted-foreground hover:text-foreground'"
             :title="t('scanner.tabDetail')"
             :aria-label="t('scanner.tabDetail')"
@@ -137,8 +161,9 @@ const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: str
             role="tab"
             data-testid="scan-tab-edit"
             :aria-selected="activeTab === 'edit'"
-            @click="activeTab = 'edit'"
-            class="flex-1 py-2 rounded-lg text-center transition-all duration-200 cursor-pointer flex items-center justify-center"
+            :disabled="isAwaitingPreventiveCorrectivePrompt"
+            @click="selectTab('edit')"
+            class="flex-1 py-2 rounded-lg text-center transition-all duration-200 cursor-pointer flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
             :class="activeTab === 'edit' ? 'bg-card text-primary shadow-sm border border-primary' : 'text-muted-foreground hover:text-foreground'"
             :title="t('scanner.tabEdit')"
             :aria-label="t('scanner.tabEdit')"
@@ -153,8 +178,9 @@ const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: str
             role="tab"
             data-testid="scan-tab-opname"
             :aria-selected="activeTab === 'opname'"
-            @click="activeTab = 'opname'"
-            class="flex-1 py-2 rounded-lg text-center transition-all duration-200 cursor-pointer flex items-center justify-center"
+            :disabled="isAwaitingPreventiveCorrectivePrompt"
+            @click="selectTab('opname')"
+            class="flex-1 py-2 rounded-lg text-center transition-all duration-200 cursor-pointer flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
             :class="activeTab === 'opname' ? 'bg-card text-primary shadow-sm border border-primary' : 'text-muted-foreground hover:text-foreground'"
             :title="t('scanner.tabOpname')"
             :aria-label="t('scanner.tabOpname')"
@@ -169,8 +195,9 @@ const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: str
             role="tab"
             data-testid="scan-tab-assignment"
             :aria-selected="activeTab === 'assignment'"
-            @click="activeTab = 'assignment'"
-            class="flex-1 py-2 rounded-lg text-center transition-all duration-200 cursor-pointer flex items-center justify-center"
+            :disabled="isAwaitingPreventiveCorrectivePrompt"
+            @click="selectTab('assignment')"
+            class="flex-1 py-2 rounded-lg text-center transition-all duration-200 cursor-pointer flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
             :class="activeTab === 'assignment' ? 'bg-card text-primary shadow-sm border border-primary' : 'text-muted-foreground hover:text-foreground'"
             :title="t('scanner.tabAssignment')"
             :aria-label="t('scanner.tabAssignment')"
@@ -185,13 +212,14 @@ const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: str
             role="tab"
             data-testid="scan-tab-preventive"
             :aria-selected="activeTab === 'preventive'"
-            @click="activeTab = 'preventive'"
-            class="flex-1 py-2 rounded-lg text-center transition-all duration-200 cursor-pointer flex items-center justify-center"
+            :disabled="isAwaitingPreventiveCorrectivePrompt"
+            @click="selectTab('preventive')"
+            class="flex-1 py-2 rounded-lg text-center transition-all duration-200 cursor-pointer flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
             :class="activeTab === 'preventive' ? 'bg-card text-primary shadow-sm border border-primary' : 'text-muted-foreground hover:text-foreground'"
             :title="t('scanner.tabPreventiveMaintenance')"
             :aria-label="t('scanner.tabPreventiveMaintenance')"
           >
-            <ShieldCheck class="w-4 h-4 shrink-0" />
+            <ShieldCogCorner class="w-4 h-4 shrink-0" />
           </button>
 
           <!-- 6. Maintain Tab -->
@@ -201,8 +229,9 @@ const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: str
             role="tab"
             data-testid="scan-tab-maintain"
             :aria-selected="activeTab === 'maintain'"
-            @click="activeTab = 'maintain'"
-            class="flex-1 py-2 rounded-lg text-center transition-all duration-200 cursor-pointer flex items-center justify-center"
+            :disabled="isAwaitingPreventiveCorrectivePrompt"
+            @click="selectTab('maintain')"
+            class="flex-1 py-2 rounded-lg text-center transition-all duration-200 cursor-pointer flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
             :class="activeTab === 'maintain' ? 'bg-card text-primary shadow-sm border border-primary' : 'text-muted-foreground hover:text-foreground'"
             :title="t('scanner.tabMaintain')"
             :aria-label="t('scanner.tabMaintain')"
@@ -259,7 +288,7 @@ const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: str
         <ScanPreventiveMaintenanceTab
           v-else-if="activeTab === 'preventive' && canPreventiveMaintain"
           :asset="props.asset"
-          @cancel="activeTab = 'detail'"
+          @cancel="handleCancelPreventive"
           @saved="handlePreventiveSaved"
           @open-corrective="handleOpenCorrectiveFromPreventive"
         />

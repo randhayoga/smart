@@ -393,6 +393,8 @@ const handleDeleteAttachment = (kind: AttachmentKind) => {
       </Field>
     </div>
 
+    <p class="text-xs text-rose-500 italic font-medium px-1">{{ t('inventory.requiredMarker') }}</p>
+
     <!-- Action Buttons -->
     <div class="border-t border-border pt-4 flex gap-3">
       <Button @click="emit('cancel')" variant="white" size="lg" class="flex-1 rounded-xl h-11 text-sm font-semibold cursor-pointer">
@@ -407,7 +409,7 @@ const handleDeleteAttachment = (kind: AttachmentKind) => {
       >
         <Loader2 v-if="isSubmitting" class="absolute inset-0 m-auto h-5 w-5 animate-spin" />
         <span :class="{ 'opacity-0': isSubmitting }" class="flex items-center justify-center">
-          {{ t('inventory.saveMaintenance') || t('common.save') }}
+          {{ t('inventory.saveCorrective') }}
         </span>
       </Button>
     </div>

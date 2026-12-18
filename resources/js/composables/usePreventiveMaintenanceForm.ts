@@ -137,6 +137,14 @@ export function usePreventiveMaintenanceForm(
     delete errors.value.attachment;
   };
 
+  const viewAttachment = () => {
+    if (attachment.value) {
+      const objectUrl = URL.createObjectURL(attachment.value);
+      window.open(objectUrl, '_blank');
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 10000);
+    }
+  };
+
   const resetForm = () => {
     attachment.value = null;
     attachmentName.value = '';
@@ -255,6 +263,7 @@ export function usePreventiveMaintenanceForm(
     errors,
     isSubmitting,
     setAttachmentFile,
+    viewAttachment,
     resetForm,
     submitForm,
   };

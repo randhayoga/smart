@@ -295,7 +295,7 @@ describe('PreventiveMaintenanceModal & FormBody Tests', () => {
     vm.setAttachmentFile(pmFile);
     vm.condition = 'rusak';
 
-    await wrapper.findAll('button').find((b) => b.text().trim() === 'Save')!.trigger('click');
+    await wrapper.findAll('button').find((b) => b.text().trim() === 'Save Preventive')!.trigger('click');
     await flushPromises();
 
     // Prompt card should be visible with text-lg title, text-sm description, and disabled Tabs
@@ -313,6 +313,7 @@ describe('PreventiveMaintenanceModal & FormBody Tests', () => {
     const confirmBtn = wrapper.findAll('button').find((b) => b.text().includes('Create Corrective'))!;
     expect(skipBtn.classes()).toContain('text-sm');
     expect(confirmBtn.classes()).toContain('text-sm');
+    expect(confirmBtn.classes()).toContain('bg-amber-500');
     await confirmBtn.trigger('click');
     await vi.dynamicImportSettled();
     await flushPromises();
@@ -328,6 +329,7 @@ describe('PreventiveMaintenanceModal & FormBody Tests', () => {
     expect((correctiveTab.props('initialProblemAttachment') as File).name).toBe('pm-proof.png');
     expect((correctiveTab.find('textarea').element as HTMLTextAreaElement).value).toBe('Freon empty causing high temp');
     expect(correctiveTab.text()).toContain('pm-proof.png');
+    expect(wrapper.findAll('button').some((b) => b.text().trim() === 'Save Corrective')).toBe(true);
   });
 
   it('renders Already Checked Recently warning card matching instruction card style without confirmation checkbox', async () => {
@@ -350,5 +352,34 @@ describe('PreventiveMaintenanceModal & FormBody Tests', () => {
     expect(wrapper.find('input[type="checkbox"]').exists()).toBe(false);
     expect(wrapper.find('[role="checkbox"]').exists()).toBe(false);
     expect(wrapper.find('.rounded-\\[14px\\].border-amber-300').exists()).toBe(true);
+  });
+
+  it('previews the selected attachment when clicking the filename hyperlink in desktop modal', async () => {
+    setI18nLanguage('en');
+    const createObjectURLSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-desktop-pm-url');
+    const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
+    (axios.get as any).mockResolvedValueOnce({ data: { summary: sampleSummaryWithChecklist } });
+
+    try {
+      const wrapper = mountModal();
+      await flushPromises();
+
+      const vm = wrapper.vm as any;
+      const file = new File(['pdf'], 'inspection.pdf', { type: 'application/pdf' });
+      vm.setAttachmentFile(file);
+      await wrapper.vm.$nextTick();
+
+      const filePreview = wrapper.findAll('div').find((d) => d.text().trim() === 'inspection.pdf');
+      expect(filePreview).toBeDefined();
+      expect(filePreview!.classes()).toContain('underline');
+      expect(filePreview!.classes()).toContain('cursor-pointer');
+
+      await filePreview!.trigger('click');
+      expect(createObjectURLSpy).toHaveBeenCalledWith(file);
+      expect(openSpy).toHaveBeenCalledWith('blob:mock-desktop-pm-url', '_blank');
+    } finally {
+      createObjectURLSpy.mockRestore();
+      openSpy.mockRestore();
+    }
   });
 });

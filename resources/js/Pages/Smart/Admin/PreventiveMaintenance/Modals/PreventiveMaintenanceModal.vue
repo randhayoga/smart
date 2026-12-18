@@ -137,6 +137,7 @@ const {
   errors,
   isSubmitting,
   setAttachmentFile,
+  viewAttachment,
   submitForm,
 } = usePreventiveMaintenanceForm(
   () => props.asset,
@@ -277,7 +278,7 @@ const handleCorrectiveSaved = () => {
               <Button type="button" variant="white" @click="dismissCorrectivePrompt">
                 {{ t('inventory.preventiveMaintenance.skipForLater') }}
               </Button>
-              <Button type="button" variant="primary" @click="openCorrectivePromptForm">
+              <Button type="button" variant="more-round-warning" @click="openCorrectivePromptForm">
                 {{ t('inventory.preventiveMaintenance.createCorrectiveNow') }}
               </Button>
             </div>
@@ -304,6 +305,7 @@ const handleCorrectiveSaved = () => {
               @update:note="note = $event"
               @update:condition="condition = $event"
               @file-selected="setAttachmentFile"
+              @view-attachment="viewAttachment"
             />
 
             <div v-else-if="activeTab === 'history'">
@@ -353,7 +355,7 @@ const handleCorrectiveSaved = () => {
               @click="submitForm"
             >
               <Loader2 v-if="isSubmitting" class="w-4 h-4 mr-1.5 animate-spin" />
-              {{ t('common.save') }}
+              {{ t('inventory.preventiveMaintenance.savePreventive') }}
             </Button>
             <Button
               v-else-if="activeTab === 'corrective'"
@@ -364,7 +366,7 @@ const handleCorrectiveSaved = () => {
               @click="correctiveTabRef?.submitForm()"
             >
               <Loader2 v-if="isCorrectiveSubmitting" class="w-4 h-4 mr-1.5 animate-spin" />
-              {{ t('common.save') }}
+              {{ t('inventory.saveCorrective') }}
             </Button>
           </div>
         </div>

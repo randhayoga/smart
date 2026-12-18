@@ -40,8 +40,10 @@ const props = withDefaults(defineProps<{
   checklistInputs: ChecklistItemSubmission[];
   errors: Record<string, string>;
   showCameraCapture?: boolean;
+  singleColumn?: boolean;
 }>(), {
   showCameraCapture: false,
+  singleColumn: false,
 });
 
 const emit = defineEmits<{
@@ -50,6 +52,7 @@ const emit = defineEmits<{
   (e: 'update:note', value: string): void;
   (e: 'update:condition', value: string): void;
   (e: 'file-selected', file: File | null): void;
+  (e: 'view-attachment'): void;
 }>();
 
 const { t, locale } = useI18n();
@@ -93,7 +96,7 @@ const conditionLabel = (val: string) => {
 <template>
   <div class="space-y-4">
     <!-- Row 1: Frequency & Due Status -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+    <div :class="singleColumn ? 'grid grid-cols-1 gap-4 items-start' : 'grid grid-cols-1 md:grid-cols-2 gap-4 items-start'">
       <Field :data-invalid="!!errors.schedule_id || undefined">
         <FieldLabel>
           <span>{{ t('inventory.preventiveMaintenance.frequency') }}<span class="text-rose-500">*</span></span>
@@ -224,7 +227,7 @@ const conditionLabel = (val: string) => {
     </template>
 
     <!-- Simple Mode (No Checklist Items): 2 Columns (Instruction Left, OK/Not OK Right) -->
-    <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+    <div v-else :class="singleColumn ? 'grid grid-cols-1 gap-4 items-start' : 'grid grid-cols-1 md:grid-cols-2 gap-4 items-start'">
       <Field v-if="selectedSummary?.instruction">
         <FieldLabel>{{ t('inventory.preventiveMaintenance.instruction') }}</FieldLabel>
         <FieldContent>
@@ -240,7 +243,7 @@ const conditionLabel = (val: string) => {
 
       <Field
         :data-invalid="!!errors.result || undefined"
-        :class="!selectedSummary?.instruction ? 'md:col-start-2' : ''"
+        :class="!selectedSummary?.instruction && !singleColumn ? 'md:col-start-2' : ''"
       >
         <FieldLabel>
           <span>{{ t('inventory.preventiveMaintenance.overallResult') }}<span class="text-rose-500">*</span></span>
@@ -270,7 +273,7 @@ const conditionLabel = (val: string) => {
     </div>
 
     <!-- Bottom Row: Note Left (resizable), Attachment (+ Condition Impact) Right -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+    <div :class="singleColumn ? 'grid grid-cols-1 gap-4 items-start' : 'grid grid-cols-1 md:grid-cols-2 gap-4 items-start'">
       <Field :data-invalid="!!errors.note || undefined">
         <FieldLabel>
           <span>
@@ -328,31 +331,83 @@ const conditionLabel = (val: string) => {
         <Field :data-invalid="!!errors.attachment || undefined">
           <FieldLabel>{{ t('inventory.preventiveMaintenance.attachment') }}</FieldLabel>
           <FieldContent>
-            <div class="flex gap-2">
-              <div class="flex-1 min-w-0 px-3 py-2 text-sm border border-input rounded-[14px] bg-muted/10 truncate flex items-center h-10 text-muted-foreground">
-                {{ attachmentName || t('inventory.noFileSelected') }}
+            <div v-if="showCameraCapture" class="space-y-2">
+              <div class="flex items-center gap-2">
+                <div
+                  class="flex-1 min-w-0 px-4 py-2 text-sm border rounded-xl truncate flex items-center h-10 bg-muted/10"
+                  :class="[
+                    attachmentName
+                      ? 'cursor-pointer hover:bg-muted/20 hover:text-primary transition-colors text-foreground font-medium underline decoration-dotted'
+                      : 'text-muted-foreground cursor-default',
+                    errors.attachment ? 'border-destructive' : 'border-input',
+                  ]"
+                  @click="attachmentName && emit('view-attachment')"
+                >
+                  {{ attachmentName || t('inventory.noFileSelected') }}
+                </div>
+                <Button
+                  type="button"
+                  variant="destructive"
+                  size="icon"
+                  class="w-10 h-10 rounded-xl shrink-0 cursor-pointer"
+                  :disabled="!attachmentName"
+                  :title="t('common.delete')"
+                  @click="clearFile"
+                >
+                  <Trash2 class="w-4 h-4" />
+                </Button>
               </div>
-              <input ref="fileInputRef" type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.webp" @change="handleFileUpload" />
-              <input
-                v-if="showCameraCapture"
-                ref="cameraInputRef"
-                type="file"
-                class="hidden"
-                accept="image/*"
-                capture="environment"
-                @change="handleFileUpload"
-              />
-              <Button type="button" variant="outline" size="icon" class="h-10 w-10 shrink-0" v-if="showCameraCapture" @click="cameraInputRef?.click()">
-                <Camera class="w-4 h-4" />
-              </Button>
-              <Button type="button" variant="default" class="h-10 shrink-0" @click="fileInputRef?.click()">
-                {{ t('inventory.chooseFile') }}
-              </Button>
-              <Button type="button" variant="destructive" size="icon" class="h-10 w-10 shrink-0" :disabled="!attachmentName" @click="clearFile">
-                <Trash2 class="w-4 h-4" />
-              </Button>
+              <div class="flex gap-2 w-full">
+                <input ref="fileInputRef" type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.webp" @change="handleFileUpload" />
+                <input
+                  ref="cameraInputRef"
+                  type="file"
+                  class="hidden"
+                  accept="image/*"
+                  capture="environment"
+                  @change="handleFileUpload"
+                />
+                <Button type="button" size="lg" class="flex-1 rounded-xl h-10 cursor-pointer font-semibold" @click="fileInputRef?.click()">
+                  {{ t('inventory.chooseFile') }}
+                </Button>
+                <Button
+                  type="button"
+                  variant="success"
+                  size="lg"
+                  class="flex-1 rounded-xl h-10 bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer font-semibold flex items-center justify-center gap-2"
+                  :title="t('scanner.takePhoto')"
+                  @click="cameraInputRef?.click()"
+                >
+                  <Camera class="w-4 h-4" />
+                  <span>{{ t('scanner.takePhoto') }}</span>
+                </Button>
+              </div>
+              <p class="text-[10px] text-muted-foreground ml-1">{{ t('inventory.maxFileSize2Mb') }}</p>
             </div>
-            <p class="text-[10px] text-muted-foreground mt-1">{{ t('inventory.maxFileSize2Mb') }}</p>
+            <template v-else>
+              <div class="flex gap-2">
+                <div
+                  class="flex-1 min-w-0 px-3 py-2 text-sm border rounded-[14px] bg-muted/10 truncate flex items-center h-10"
+                  :class="[
+                    attachmentName
+                      ? 'cursor-pointer hover:bg-muted/20 hover:text-primary transition-colors text-foreground font-medium underline decoration-dotted'
+                      : 'text-muted-foreground cursor-default',
+                    errors.attachment ? 'border-destructive' : 'border-input',
+                  ]"
+                  @click="attachmentName && emit('view-attachment')"
+                >
+                  {{ attachmentName || t('inventory.noFileSelected') }}
+                </div>
+                <input ref="fileInputRef" type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.webp" @change="handleFileUpload" />
+                <Button type="button" variant="default" class="h-10 shrink-0" @click="fileInputRef?.click()">
+                  {{ t('inventory.chooseFile') }}
+                </Button>
+                <Button type="button" variant="destructive" size="icon" class="h-10 w-10 shrink-0" :disabled="!attachmentName" @click="clearFile">
+                  <Trash2 class="w-4 h-4" />
+                </Button>
+              </div>
+              <p class="text-[10px] text-muted-foreground mt-1">{{ t('inventory.maxFileSize2Mb') }}</p>
+            </template>
           </FieldContent>
           <FieldError v-if="errors.attachment">{{ errors.attachment }}</FieldError>
         </Field>

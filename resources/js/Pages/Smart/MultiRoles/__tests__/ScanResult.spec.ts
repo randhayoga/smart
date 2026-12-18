@@ -9,10 +9,17 @@ import ScanAssignmentTab from '../ScanResult/ScanAssignmentTab.vue';
 import ScanCorrectiveMaintenanceTab from '../ScanResult/ScanCorrectiveMaintenanceTab.vue';
 import { resetCorrectiveMaintenanceFormCache } from '@/composables/useCorrectiveMaintenanceForm';
 
-const { mockRouterPost, mockUseFormPost, mockUseFormTransform } = vi.hoisted(() => ({
+const { mockRouterPost, mockUseFormPost, mockUseFormTransform, mockAxiosPost } = vi.hoisted(() => ({
   mockRouterPost: vi.fn(),
   mockUseFormPost: vi.fn(),
   mockUseFormTransform: vi.fn(),
+  mockAxiosPost: vi.fn(),
+}));
+
+vi.mock('axios', () => ({
+  default: {
+    post: mockAxiosPost,
+  },
 }));
 
 vi.mock('@inertiajs/vue3', async (importOriginal) => {
@@ -149,7 +156,7 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
         'Ubah',
         'Opname',
         'Assignment',
-        'Perawatan',
+        'Perawatan Korektif',
       ]);
 
       setI18nLanguage('en');
@@ -159,9 +166,62 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
         'Edit',
         'Opname',
         'Assignment',
-        'Maintain',
+        'Corrective Maintenance',
       ]);
 
+      wrapper.unmount();
+    });
+
+    it('renders ShieldCogCorner tab icon for Preventive Maintenance when schedules are present', async () => {
+      setI18nLanguage('en');
+      const wrapper = mount(ScanResult, {
+        props: {
+          asset: {
+            ...mockAsset,
+            active_status: 'aktif',
+            condition: 'bagus',
+            allows_preventive_maintenance: true,
+            preventive_maintenance_schedules_summary: [
+              {
+                id: 1,
+                schedule_id: 1,
+                interval_unit: 'month',
+                interval_value: 1,
+                due_day: 15,
+                due_month: null,
+                instruction: null,
+                reminder_days_before: 3,
+                is_active: true,
+                last_performed_at: null,
+                last_performed_at_formatted: '-',
+                last_result: null,
+                next_due_at: '2026-12-20T00:00:00Z',
+                next_due_at_formatted: '20-12-2026',
+              },
+            ],
+          },
+          locations: mockLocations,
+          projects: mockProjects,
+          users: [{ id: 1, name: 'Admin' }],
+        },
+        global: {
+          plugins: [i18n],
+          stubs: {
+            AppLayout: { template: '<div><slot /></div>' },
+            Breadcrumb: { template: '<div><slot /></div>' },
+            BreadcrumbList: { template: '<div><slot /></div>' },
+            BreadcrumbItem: { template: '<div><slot /></div>' },
+            BreadcrumbLink: { template: '<a><slot /></a>' },
+            BreadcrumbSeparator: { template: '<span>/</span>' },
+            BreadcrumbPage: { template: '<span><slot /></span>' },
+          },
+        },
+      });
+
+      const pmTab = wrapper.find('[data-testid="scan-tab-preventive"]');
+      expect(pmTab.exists()).toBe(true);
+      expect(pmTab.attributes('title')).toBe('Preventive Maintenance');
+      expect(pmTab.find('svg').exists()).toBe(true);
       wrapper.unmount();
     });
   });
@@ -228,6 +288,59 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
       expect(wrapper.find('#scan-edit-exp-date').exists()).toBe(true);
       expect(wrapper.find('#scan-edit-renewal-reminder').exists()).toBe(true);
       expect(wrapper.text()).not.toContain('Quality Control');
+      wrapper.unmount();
+    });
+
+    it('renders ShieldCogCorner tab icon for Preventive Maintenance when schedules are present', async () => {
+      setI18nLanguage('en');
+      const wrapper = mount(ScanResult, {
+        props: {
+          asset: {
+            ...mockAsset,
+            active_status: 'aktif',
+            condition: 'bagus',
+            allows_preventive_maintenance: true,
+            preventive_maintenance_schedules_summary: [
+              {
+                id: 1,
+                schedule_id: 1,
+                interval_unit: 'month',
+                interval_value: 1,
+                due_day: 15,
+                due_month: null,
+                instruction: null,
+                reminder_days_before: 3,
+                is_active: true,
+                last_performed_at: null,
+                last_performed_at_formatted: '-',
+                last_result: null,
+                next_due_at: '2026-12-20T00:00:00Z',
+                next_due_at_formatted: '20-12-2026',
+              },
+            ],
+          },
+          locations: mockLocations,
+          projects: mockProjects,
+          users: [{ id: 1, name: 'Admin' }],
+        },
+        global: {
+          plugins: [i18n],
+          stubs: {
+            AppLayout: { template: '<div><slot /></div>' },
+            Breadcrumb: { template: '<div><slot /></div>' },
+            BreadcrumbList: { template: '<div><slot /></div>' },
+            BreadcrumbItem: { template: '<div><slot /></div>' },
+            BreadcrumbLink: { template: '<a><slot /></a>' },
+            BreadcrumbSeparator: { template: '<span>/</span>' },
+            BreadcrumbPage: { template: '<span><slot /></span>' },
+          },
+        },
+      });
+
+      const pmTab = wrapper.find('[data-testid="scan-tab-preventive"]');
+      expect(pmTab.exists()).toBe(true);
+      expect(pmTab.attributes('title')).toBe('Preventive Maintenance');
+      expect(pmTab.find('svg').exists()).toBe(true);
       wrapper.unmount();
     });
   });
@@ -351,6 +464,34 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
       expect(wrapper.text()).not.toContain('Ubah Lokasi & Detail Aset');
     });
 
+    it('omits preventive maintenance summary information in Details tab', () => {
+      setI18nLanguage('en');
+      const wrapper = mount(ScanAssetDetailTab, {
+        props: {
+          asset: {
+            ...mockAsset,
+            preventive_maintenance_schedules_summary: [
+              {
+                schedule_id: 1,
+                interval_unit: 'month',
+                interval_value: 1,
+                is_asset_specific: true,
+                last_performed_at_formatted: '10-12-2026',
+                last_result: 'ok',
+              },
+            ],
+          },
+        },
+        global: {
+          plugins: [i18n],
+        },
+      });
+
+      expect(wrapper.text()).not.toContain('Preventive Maintenance');
+      expect(wrapper.text()).not.toContain('10-12-2026');
+      expect(wrapper.text()).not.toContain('Asset-Specific');
+    });
+
     it('renders third card collapsed by default and expands on click to show collapsible info', async () => {
       const wrapper = mount(ScanAssetDetailTab, {
         props: {
@@ -427,12 +568,13 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
         expect(wrapper.text()).toContain('Solusi');
         expect(wrapper.text()).toContain('Pilih File');
         expect(wrapper.text()).toContain('Ambil Foto');
+        expect(wrapper.text()).toContain('*Wajib diisi');
 
         const textareas = wrapper.findAll('textarea');
         await textareas[0].setValue('Keyboard tombol spasi macet');
         await textareas[1].setValue('Dibersihkan dan diberi pelumas khusus');
 
-        const submitBtn = wrapper.findAll('button').find(b => b.text().includes('Simpan Perawatan') || b.text().includes('Save'));
+        const submitBtn = wrapper.findAll('button').find(b => b.text().includes('Simpan Korektif') || b.text().includes('Save Corrective'));
         expect(submitBtn).toBeDefined();
         await submitBtn!.trigger('click');
 
@@ -483,6 +625,187 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
       expect(text).toContain('Kepemilikan');
       expect(text).toContain('Hanya Dikelola');
       expect(text.indexOf('Kepemilikan')).toBeLessThan(text.indexOf('Organizer'));
+    });
+  });
+
+  describe('Preventive Maintenance Damaged Transition & Tab Lock', () => {
+    const mountScanWithPm = () => {
+      const asset = reactive({
+        ...mockAsset,
+        active_status: 'aktif',
+        condition: 'bagus',
+        allows_preventive_maintenance: true,
+        preventive_maintenance_schedules_summary: [
+          {
+            id: 1,
+            schedule_id: 1,
+            interval_unit: 'day',
+            interval_value: 1,
+            due_day: null,
+            due_month: null,
+            instruction: null,
+            reminder_days_before: 0,
+            is_active: true,
+            last_performed_at: null,
+            last_performed_at_formatted: '-',
+            last_result: null,
+            next_due_at: '2026-12-20T00:00:00Z',
+            next_due_at_formatted: '20-12-2026',
+            due_state: 'overdue',
+            checklist_items: [],
+          },
+        ],
+      });
+
+      const wrapper = mount(ScanResult, {
+        props: {
+          asset,
+          locations: mockLocations,
+          projects: mockProjects,
+          users: [{ id: 42, name: 'Budi Santoso' }],
+        },
+        global: {
+          plugins: [i18n],
+          stubs: {
+            AppLayout: { template: '<div><slot /></div>' },
+            Breadcrumb: { template: '<div><slot /></div>' },
+            BreadcrumbList: { template: '<div><slot /></div>' },
+            BreadcrumbItem: { template: '<div><slot /></div>' },
+            BreadcrumbLink: { template: '<a><slot /></a>' },
+            BreadcrumbSeparator: { template: '<span>/</span>' },
+            BreadcrumbPage: { template: '<span><slot /></span>' },
+          },
+        },
+      });
+
+      return { wrapper, asset };
+    };
+
+    const submitNotOkDamaged = async (wrapper: any) => {
+      await wrapper.find('[data-testid="scan-tab-preventive"]').trigger('click');
+      await vi.dynamicImportSettled();
+      await flushPromises();
+
+      const pmTabComp = wrapper.findComponent({ name: 'ScanPreventiveMaintenanceTab' });
+      expect(pmTabComp.exists()).toBe(true);
+
+      await pmTabComp.findAll('button').find((b: any) => b.text().trim() === 'Not OK')!.trigger('click');
+      await pmTabComp.find('textarea').setValue('Power supply faulty');
+      const formBody = pmTabComp.findComponent({ name: 'PreventiveMaintenanceFormBody' });
+      formBody.vm.$emit('update:condition', 'rusak');
+      await wrapper.vm.$nextTick();
+
+      await pmTabComp.find('form').trigger('submit.prevent');
+      await flushPromises();
+    };
+
+    it('keeps Preventive Maintenance tab visible, disables tab switching during corrective prompt, and opens Maintain on confirm', async () => {
+      setI18nLanguage('en');
+      mockAxiosPost.mockResolvedValueOnce({
+        data: {
+          preventive_maintenance: { id: 77, note: 'Power supply faulty' },
+          asset_condition: 'rusak',
+          prompt_corrective_maintenance: true,
+          summary: [
+            {
+              id: 1,
+              schedule_id: 1,
+              interval_unit: 'day',
+              interval_value: 1,
+              due_day: null,
+              due_month: null,
+              instruction: null,
+              reminder_days_before: 0,
+              is_active: true,
+              last_performed_at: '2026-12-18T11:00:00Z',
+              last_performed_at_formatted: '18-12-2026',
+              last_result: 'not_ok',
+              next_due_at: '2026-12-20T00:00:00Z',
+              next_due_at_formatted: '20-12-2026',
+              due_state: 'paused',
+              checklist_items: [],
+            },
+          ],
+          history: [],
+        },
+      });
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ users: [{ id: 42, name: 'Budi Santoso' }], categories: [] }),
+      }));
+
+      try {
+        const { wrapper, asset } = mountScanWithPm();
+        await submitNotOkDamaged(wrapper);
+
+        expect(asset.condition).toBe('rusak');
+        expect(wrapper.find('[data-testid="scan-tab-preventive"]').exists()).toBe(true);
+        expect(wrapper.text()).toContain('Create Corrective Maintenance?');
+
+        const tabButtons = wrapper.findAll('[role="tab"]');
+        expect(tabButtons.every((b) => b.attributes('disabled') !== undefined)).toBe(true);
+
+        await wrapper.find('[data-testid="scan-tab-detail"]').trigger('click');
+        expect(wrapper.find('[data-testid="scan-tab-preventive"]').attributes('aria-selected')).toBe('true');
+
+        const confirmBtn = wrapper.findAll('button').find((b) => b.text().includes('Create Corrective Now'))!;
+        expect(confirmBtn.classes()).toContain('bg-amber-500');
+        await confirmBtn.trigger('click');
+        await vi.dynamicImportSettled();
+        await flushPromises();
+
+        expect(wrapper.find('[data-testid="scan-tab-preventive"]').exists()).toBe(false);
+        expect(wrapper.find('[data-testid="scan-tab-maintain"]').attributes('aria-selected')).toBe('true');
+        expect(wrapper.findAll('[role="tab"]').every((b) => b.attributes('disabled') === undefined)).toBe(true);
+        wrapper.unmount();
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('returns to Details, re-enables tabs, and hides Preventive Maintenance tab when clicking Later', async () => {
+      setI18nLanguage('en');
+      mockAxiosPost.mockResolvedValueOnce({
+        data: {
+          preventive_maintenance: { id: 78, note: 'Power supply faulty' },
+          asset_condition: 'rusak',
+          prompt_corrective_maintenance: true,
+          summary: [
+            {
+              id: 1,
+              schedule_id: 1,
+              interval_unit: 'day',
+              interval_value: 1,
+              due_day: null,
+              due_month: null,
+              instruction: null,
+              reminder_days_before: 0,
+              is_active: true,
+              last_performed_at: '2026-12-18T11:00:00Z',
+              last_performed_at_formatted: '18-12-2026',
+              last_result: 'not_ok',
+              next_due_at: '2026-12-20T00:00:00Z',
+              next_due_at_formatted: '20-12-2026',
+              due_state: 'paused',
+              checklist_items: [],
+            },
+          ],
+          history: [],
+        },
+      });
+
+      const { wrapper } = mountScanWithPm();
+      await submitNotOkDamaged(wrapper);
+
+      expect(wrapper.text()).toContain('Create Corrective Maintenance?');
+      const laterBtn = wrapper.findAll('button').find((b) => b.text().trim() === 'Later')!;
+      await laterBtn.trigger('click');
+      await flushPromises();
+
+      expect(wrapper.find('[data-testid="scan-tab-preventive"]').exists()).toBe(false);
+      expect(wrapper.find('[data-testid="scan-tab-detail"]').attributes('aria-selected')).toBe('true');
+      expect(wrapper.findAll('[role="tab"]').every((b) => b.attributes('disabled') === undefined)).toBe(true);
+      wrapper.unmount();
     });
   });
 });

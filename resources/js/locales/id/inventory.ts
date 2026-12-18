@@ -438,7 +438,7 @@ export default {
   beforeMaintenance: 'Sebelum',
   afterMaintenance: 'Setelah',
   noProofSelected: 'Belum ada file dipilih',
-  saveMaintenance: 'Simpan Perawatan',
+  saveCorrective: 'Simpan Korektif',
   savingMaintenance: 'Menyimpan...',
   maintenanceSavedSuccess: 'Riwayat perawatan korektif berhasil disimpan.',
   viewProof: 'Lihat Lampiran',
@@ -581,5 +581,6 @@ export default {
     frequencyRequired: 'Frekuensi wajib dipilih.',
     scopeTypeBadge: 'Dari Jenis',
     scopeAssetBadge: 'Khusus Aset',
+    savePreventive: 'Simpan Preventif',
   },
 };

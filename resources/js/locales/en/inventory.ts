@@ -438,7 +438,7 @@ export default {
   beforeMaintenance: 'Before',
   afterMaintenance: 'After',
   noProofSelected: 'No file selected',
-  saveMaintenance: 'Save Maintenance',
+  saveCorrective: 'Save Corrective',
   savingMaintenance: 'Saving...',
   maintenanceSavedSuccess: 'Corrective maintenance data has been successfully saved.',
   viewProof: 'View Attachment',
@@ -581,5 +581,6 @@ export default {
     frequencyRequired: 'Frequency is required.',
     scopeTypeBadge: 'From Type',
     scopeAssetBadge: 'Asset-Specific',
+    savePreventive: 'Save Preventive',
   },
 };

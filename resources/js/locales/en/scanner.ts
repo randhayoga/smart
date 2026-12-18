@@ -32,7 +32,7 @@ export default {
   tabEdit: 'Edit',
   tabOpname: 'Opname',
   tabAssignment: 'Assignment',
-  tabMaintain: 'Maintain',
+  tabMaintain: 'Corrective Maintenance',
   noPhoto: 'No Photo',
   statusAndLocation: 'Status & Location',
   status: 'Status',

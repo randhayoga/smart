@@ -32,7 +32,7 @@ export default {
   tabEdit: 'Ubah',
   tabOpname: 'Opname',
   tabAssignment: 'Assignment',
-  tabMaintain: 'Perawatan',
+  tabMaintain: 'Perawatan Korektif',
   noPhoto: 'Tidak Ada Foto',
   statusAndLocation: 'Status & Lokasi',
   status: 'Status',

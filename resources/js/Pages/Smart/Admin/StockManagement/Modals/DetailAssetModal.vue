@@ -1037,7 +1037,7 @@ const isAssetLocationActive = computed(() => {
                 >
                   <Loader2 v-if="isMaintenanceSubmitting" class="h-5 w-5 animate-spin" />
                   <span :class="{ 'opacity-0': isMaintenanceSubmitting }">
-                    {{ t('inventory.saveMaintenance') }}
+                    {{ t('inventory.saveCorrective') }}
                   </span>
                 </Button>
               </div>
