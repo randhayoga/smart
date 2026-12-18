@@ -28,6 +28,8 @@ const props = defineProps<{
   users?: UserOption[];
   activeBorrowing?: any;
   preventiveMaintenanceId?: number | null;
+  initialProblem?: string | null;
+  initialProblemAttachment?: File | null;
 }>();
 
 const emit = defineEmits<{
@@ -57,7 +59,11 @@ const {
   (payload) => emit('saved', payload),
   (submitting) => emit('submitting', submitting),
   () => props.activeBorrowing,
-  () => props.preventiveMaintenanceId
+  () => props.preventiveMaintenanceId,
+  () => ({
+    problemNote: props.initialProblem,
+    attachment: props.initialProblemAttachment,
+  })
 );
 
 const resetForm = () => {

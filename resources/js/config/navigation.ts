@@ -28,6 +28,7 @@ import {
     FilePlusCorner,
     ClipboardCheck,
 } from 'lucide-vue-next';
+import { ShieldCogCorner } from '@lucide/vue';
 
 export interface NavItem {
     id?: string;
@@ -124,7 +125,7 @@ export const mainNavigation: NavSection[] = [
                 title: 'Preventive Maintenance',
                 titleKey: 'nav.items.preventiveMaintenance',
                 href: '/smart/preventive-maintenance',
-                icon: ShieldCheck,
+                icon: ShieldCogCorner,
                 permission: 'inventory.maintenance',
             },
             {

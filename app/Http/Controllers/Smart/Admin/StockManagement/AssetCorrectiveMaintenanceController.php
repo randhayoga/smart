@@ -141,7 +141,7 @@ class AssetCorrectiveMaintenanceController extends Controller
 
             AssetLifecycle::create([
                 'asset_id' => $asset->id,
-                'action_type' => AssetLifecycleAction::PERAWATAN->value,
+                'action_type' => AssetLifecycleAction::PERAWATAN_KOREKTIF->value,
                 'status' => $asset->status,
                 'condition' => $asset->condition,
                 'location_id' => $asset->location_id,

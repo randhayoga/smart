@@ -33,6 +33,7 @@ export interface PreventiveMaintenanceScheduleSummary {
   last_result: PreventiveMaintenanceResult | null;
   next_due_at: string | null;
   next_due_at_formatted?: string | null;
+  due_state?: PreventiveMaintenanceDueState;
   is_recently_completed?: boolean;
   is_reminder_paused?: boolean;
   checklist_items?: PreventiveMaintenanceChecklistItemOption[];
@@ -164,5 +165,66 @@ export function getPreventiveMaintenanceDueBadgeClass(state: PreventiveMaintenan
       return 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
     default:
       return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300';
+  }
+}
+
+/**
+ * Pure-color border-only dot indicator classes (no text, hollow ring) for last preventive maintenance result.
+ */
+export function getPreventiveMaintenanceResultDotClass(result: PreventiveMaintenanceResult | string | null | undefined): string {
+  if (result === 'ok') return 'border-2 border-emerald-500 bg-transparent';
+  if (result === 'not_ok') return 'border-2 border-rose-500 bg-transparent';
+  return 'border-2 border-muted-foreground/40 bg-transparent';
+}
+
+/**
+ * Pure-color dot indicator classes (no text) for schedule due state.
+ */
+export function getPreventiveMaintenanceDueDotClass(state: PreventiveMaintenanceDueState | string): string {
+  switch (state) {
+    case 'overdue':
+      return 'bg-rose-500';
+    case 'due_soon':
+      return 'bg-amber-500';
+    case 'paused':
+      return 'bg-slate-400';
+    default:
+      return 'bg-emerald-500';
+  }
+}
+
+export function resolvePreventiveMaintenanceDueState(
+  summary: Pick<PreventiveMaintenanceScheduleSummary, 'due_state' | 'is_reminder_paused' | 'next_due_at' | 'reminder_days_before'> | null | undefined
+): PreventiveMaintenanceDueState {
+  if (!summary) return 'up_to_date';
+  if (summary.due_state) return summary.due_state;
+  if (summary.is_reminder_paused) return 'paused';
+  if (!summary.next_due_at) return 'up_to_date';
+
+  const due = new Date(summary.next_due_at);
+  if (Number.isNaN(due.getTime())) return 'up_to_date';
+
+  const todayStart = new Date();
+  todayStart.setHours(0, 0, 0, 0);
+  if (due.getTime() < todayStart.getTime()) return 'overdue';
+
+  const dueSoonEnd = new Date(todayStart);
+  dueSoonEnd.setHours(23, 59, 59, 999);
+  dueSoonEnd.setDate(dueSoonEnd.getDate() + Number(summary.reminder_days_before || 0));
+  if (due.getTime() <= dueSoonEnd.getTime()) return 'due_soon';
+
+  return 'up_to_date';
+}
+
+export function getPreventiveMaintenanceDueCardClass(state: PreventiveMaintenanceDueState | string): string {
+  switch (state) {
+    case 'overdue':
+      return 'border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300';
+    case 'due_soon':
+      return 'border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300';
+    case 'paused':
+      return 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 text-slate-700 dark:text-slate-300';
+    default:
+      return 'border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300';
   }
 }

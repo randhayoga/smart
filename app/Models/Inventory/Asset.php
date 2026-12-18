@@ -412,6 +412,10 @@ class Asset extends Model
             return false;
         }
 
+        if ($this->active_status === 'tidak_aktif' || $this->condition !== 'bagus') {
+            return false;
+        }
+
         $this->loadMissing('lot.model.type.category');
         if ($this->is_software) {
             return false;

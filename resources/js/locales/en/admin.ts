@@ -83,7 +83,7 @@ export default {
     pemindahan: 'Relocation',
     peminjaman: 'Borrowing',
     pengembalian: 'Return',
-    perawatan: 'Maintenance',
+    correctiveMaintenance: 'Corrective Maintenance',
     preventiveMaintenance: 'Preventive Maintenance',
     approval: 'Approval',
     penghapusan: 'Deletion',

@@ -116,7 +116,9 @@ class RecordPreventiveMaintenance
                 ? Carbon::parse($statusRow->next_due_at)
                 : $schedule->computeInitialNextDueAt($performedAt);
 
-            $nextDueAt = $schedule->computeNextDueAtAfterCompletion($performedAt, $currentNextDueAt);
+            $nextDueAt = $effectiveResult === PreventiveMaintenanceResult::OK->value
+                ? $schedule->computeNextDueAtAfterCompletion($performedAt, $currentNextDueAt)
+                : $currentNextDueAt;
 
             AssetPreventiveMaintenanceStatus::updateOrCreate(
                 [
@@ -144,15 +146,19 @@ class RecordPreventiveMaintenance
                 }
             }
 
-            $resultLabel = $effectiveResult === PreventiveMaintenanceResult::OK->value ? 'Ok' : 'Not Ok';
-            $logNote = "Preventive maintenance dilakukan, hasil: {$resultLabel}.";
-            if ($isConditionChanged) {
+            $resultLabel = $effectiveResult === PreventiveMaintenanceResult::OK->value ? 'OK' : 'Not OK';
+            $noteParts = ["Preventive maintenance dilakukan, hasil: {$resultLabel}"];
+            if ($resultingCondition !== 'tidak_berubah') {
                 $prevLabel = $previousCondition
                     ? (AssetCondition::tryFrom($previousCondition)?->label() ?? $previousCondition)
                     : '-';
                 $nextLabel = AssetCondition::tryFrom($resultingCondition)?->label() ?? $resultingCondition;
-                $logNote .= " Kondisi berubah dari {$prevLabel} menjadi {$nextLabel}.";
+                $noteParts[] = "kondisi berubah dari {$prevLabel} menjadi {$nextLabel}";
             }
+            if ($pmRecord->note !== null && $pmRecord->note !== '') {
+                $noteParts[] = "catatan: {$pmRecord->note}";
+            }
+            $logNote = implode(', ', $noteParts);
 
             $now = now();
             AssetLifecycle::where('asset_id', $lockedAsset->id)
@@ -169,11 +175,12 @@ class RecordPreventiveMaintenance
                 'end_date' => null,
                 'actor_id' => $actor->id,
                 'note' => $logNote,
-                'previous_state' => [
+                'previous_state' => array_filter([
                     'preventive_maintenance_id' => $pmRecord->id,
                     'schedule_id' => $schedule->id,
                     'condition' => $previousCondition,
-                ],
+                    'proof_url' => $attachmentUrl,
+                ], fn ($v) => $v !== null),
                 'new_state' => [
                     'result' => $effectiveResult,
                     'condition' => $lockedAsset->condition,

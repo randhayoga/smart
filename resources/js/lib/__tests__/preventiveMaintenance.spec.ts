@@ -1,6 +1,8 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import {
   formatPreventiveMaintenanceFrequency,
+  getPreventiveMaintenanceDueDotClass,
+  getPreventiveMaintenanceResultDotClass,
   getScheduleCycleMonths,
   shouldShowEarlyPreventiveMaintenanceWarning,
 } from '../preventiveMaintenance';
@@ -56,5 +58,18 @@ describe('preventiveMaintenance helpers', () => {
         reminder_days_before: 3,
       })
     ).toBe(false);
+  });
+
+  it('returns border-only dot classes for result and solid dot classes for due state', () => {
+    expect(getPreventiveMaintenanceResultDotClass('ok')).toContain('border-emerald-500');
+    expect(getPreventiveMaintenanceResultDotClass('ok')).toContain('bg-transparent');
+    expect(getPreventiveMaintenanceResultDotClass('not_ok')).toContain('border-rose-500');
+    expect(getPreventiveMaintenanceResultDotClass('not_ok')).toContain('bg-transparent');
+    expect(getPreventiveMaintenanceResultDotClass(null)).toContain('border-muted-foreground/40');
+
+    expect(getPreventiveMaintenanceDueDotClass('overdue')).toContain('bg-rose-500');
+    expect(getPreventiveMaintenanceDueDotClass('due_soon')).toContain('bg-amber-500');
+    expect(getPreventiveMaintenanceDueDotClass('paused')).toContain('bg-slate-400');
+    expect(getPreventiveMaintenanceDueDotClass('up_to_date')).toContain('bg-emerald-500');
   });
 });

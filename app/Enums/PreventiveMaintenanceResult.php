@@ -20,8 +20,8 @@ enum PreventiveMaintenanceResult: string
     public function label(): string
     {
         return match ($this) {
-            self::OK => 'Ok',
-            self::NOT_OK => 'Not Ok',
+            self::OK => 'OK',
+            self::NOT_OK => 'Not OK',
         };
     }
 }

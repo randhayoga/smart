@@ -29,6 +29,8 @@ const props = defineProps<{
   asset: any;
   users?: UserOption[];
   preventiveMaintenanceId?: number | null;
+  initialProblem?: string | null;
+  initialProblemAttachment?: File | null;
 }>();
 
 const emit = defineEmits<{
@@ -59,7 +61,11 @@ const {
   (payload) => emit('saved', payload),
   undefined,
   undefined,
-  () => props.preventiveMaintenanceId
+  () => props.preventiveMaintenanceId,
+  () => ({
+    problemNote: props.initialProblem,
+    attachment: props.initialProblemAttachment,
+  })
 );
 
 const handleFileUpload = async (kind: AttachmentKind, e: Event) => {

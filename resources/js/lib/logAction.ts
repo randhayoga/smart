@@ -16,7 +16,7 @@ export const LOG_ACTION_KEY_MAP: Record<string, string> = {
   'peminjaman': 'admin.logActionTypes.peminjaman',
   'pengembalian': 'admin.logActionTypes.pengembalian',
   'pengembalian_assignment': 'admin.logActionTypes.pengembalianAssignment',
-  'perawatan': 'admin.logActionTypes.perawatan',
+  'perawatan_korektif': 'admin.logActionTypes.correctiveMaintenance',
   'perawatan_preventif': 'admin.logActionTypes.preventiveMaintenance',
   'approval': 'admin.logActionTypes.approval',
   'persetujuan': 'admin.logActionTypes.approval',

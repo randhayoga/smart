@@ -18,7 +18,7 @@ describe('logAction utility', () => {
     expect(getLocalizedLogAction('peminjaman')).toBe('Peminjaman');
     expect(getLocalizedLogAction('pengembalian')).toBe('Pengembalian');
     expect(getLocalizedLogAction('pengembalian_assignment')).toBe('Pengembalian Assignment');
-    expect(getLocalizedLogAction('perawatan')).toBe('Perawatan');
+    expect(getLocalizedLogAction('perawatan_korektif')).toBe('Perawatan Korektif');
     expect(getLocalizedLogAction('approval')).toBe('Persetujuan');
     expect(getLocalizedLogAction('persetujuan')).toBe('Persetujuan');
     expect(getLocalizedLogAction('penghapusan')).toBe('Penghapusan');
@@ -40,7 +40,7 @@ describe('logAction utility', () => {
     expect(getLocalizedLogAction('peminjaman')).toBe('Borrowing');
     expect(getLocalizedLogAction('pengembalian')).toBe('Return');
     expect(getLocalizedLogAction('pengembalian_assignment')).toBe('Assignment Return');
-    expect(getLocalizedLogAction('perawatan')).toBe('Maintenance');
+    expect(getLocalizedLogAction('perawatan_korektif')).toBe('Corrective Maintenance');
     expect(getLocalizedLogAction('approval')).toBe('Approval');
     expect(getLocalizedLogAction('persetujuan')).toBe('Approval');
     expect(getLocalizedLogAction('penghapusan')).toBe('Deletion');

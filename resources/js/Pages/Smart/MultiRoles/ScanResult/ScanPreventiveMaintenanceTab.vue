@@ -22,11 +22,12 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'cancel'): void;
   (e: 'saved', payload: { summary: PreventiveMaintenanceScheduleSummary[]; assetCondition: string | null }): void;
-  (e: 'open-corrective', preventiveMaintenanceId: number): void;
+  (e: 'open-corrective', payload: { id: number; problemNote: string; attachment: File | null }): void;
 }>();
 
 const { t, locale } = useI18n();
 const promptCorrectiveId = ref<number | null>(null);
+const promptCorrectivePrefill = ref<{ problemNote: string; attachment: File | null } | null>(null);
 
 const summaries = computed<PreventiveMaintenanceScheduleSummary[]>(
   () => props.asset?.preventive_maintenance_schedules_summary || []
@@ -38,7 +39,6 @@ const {
   hasChecklistItems,
   derivedResult,
   showSoftWarning,
-  softWarningAcknowledged,
   isAlreadyDamaged,
   result,
   note,
@@ -59,6 +59,10 @@ const {
     });
     if (payload.prompt_corrective_maintenance && payload.preventive_maintenance?.id) {
       promptCorrectiveId.value = payload.preventive_maintenance.id;
+      promptCorrectivePrefill.value = {
+        problemNote: payload.preventive_maintenance.note || '',
+        attachment: payload.submitted_attachment ?? null,
+      };
     } else {
       emit('cancel');
     }
@@ -118,19 +122,24 @@ const {
       <div class="flex items-start gap-2.5">
         <Wrench class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
         <div class="space-y-1">
-          <h4 class="text-sm font-semibold text-foreground">
+          <h4 class="text-lg font-semibold leading-5 text-foreground">
             {{ t('inventory.preventiveMaintenance.promptCorrectiveTitle') }}
           </h4>
-          <p class="text-xs text-muted-foreground">
+          <p class="text-sm text-muted-foreground">
             {{ t('inventory.preventiveMaintenance.promptCorrectiveBody') }}
           </p>
         </div>
       </div>
       <div class="flex gap-2">
-        <Button type="button" variant="white" class="flex-1" @click="promptCorrectiveId = null; emit('cancel')">
+        <Button type="button" variant="white" class="flex-1" @click="promptCorrectiveId = null; promptCorrectivePrefill = null; emit('cancel')">
           {{ t('inventory.preventiveMaintenance.skipForLater') }}
         </Button>
-        <Button type="button" variant="primary" class="flex-1" @click="emit('open-corrective', promptCorrectiveId)">
+        <Button
+          type="button"
+          variant="primary"
+          class="flex-1"
+          @click="emit('open-corrective', { id: promptCorrectiveId, problemNote: promptCorrectivePrefill?.problemNote || '', attachment: promptCorrectivePrefill?.attachment ?? null })"
+        >
           {{ t('inventory.preventiveMaintenance.createCorrectiveNow') }}
         </Button>
       </div>
@@ -145,7 +154,6 @@ const {
         :has-checklist-items="hasChecklistItems"
         :derived-result="derivedResult"
         :show-soft-warning="showSoftWarning"
-        :soft-warning-acknowledged="softWarningAcknowledged"
         :is-already-damaged="isAlreadyDamaged"
         :result="result"
         :note="note"
@@ -155,7 +163,6 @@ const {
         :errors="errors"
         :show-camera-capture="true"
         @update:selected-schedule-id="selectedScheduleId = $event"
-        @update:soft-warning-acknowledged="softWarningAcknowledged = $event"
         @update:result="result = $event"
         @update:note="note = $event"
         @update:condition="condition = $event"

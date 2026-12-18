@@ -3,6 +3,7 @@
 namespace App\Services\Inventory;
 
 use App\Enums\AssetCondition;
+use App\Enums\AssetLifecycleAction;
 use App\Enums\AssetStatus;
 use App\Models\Inventory\Asset;
 use App\Models\Inventory\AssetPreventiveMaintenance;
@@ -60,8 +61,13 @@ class PreventiveMaintenanceQueryService
      */
     public function getPaginatedList(array $filters, ?User $user = null): array
     {
-        $todayStart = now()->startOfDay()->toDateTimeString();
-        $todayEnd = now()->endOfDay()->toDateTimeString();
+        $now = now();
+        $todayStartCarbon = $now->copy()->startOfDay();
+        $todayEndCarbon = $now->copy()->endOfDay();
+        $todayStart = $todayStartCarbon->toDateTimeString();
+        $todayEnd = $todayEndCarbon->toDateTimeString();
+        $maxDueAt = $todayEndCarbon->copy()->addDays(365)->toDateTimeString();
+        $includeKpis = filter_var($filters['include_kpis'] ?? true, FILTER_VALIDATE_BOOLEAN);
 
         $baseQuery = DB::table('asset_preventive_maintenance_statuses as apms')
             ->join('preventive_maintenance_schedules as pms', 'pms.id', '=', 'apms.schedule_id')
@@ -73,6 +79,7 @@ class PreventiveMaintenanceQueryService
             ->leftJoin('brands as b', 'b.id', '=', 'm.brand_id')
             ->leftJoin('organizers as o', 'o.id', '=', 'l.organizer_id')
             ->where('pms.is_active', true)
+            ->where('apms.next_due_at', '<=', $maxDueAt)
             ->where('t.is_consumable', false)
             ->where(function ($q) {
                 $q->whereNull('c.code')->orWhere('c.code', '!=', 'SOFT');
@@ -118,14 +125,16 @@ class PreventiveMaintenanceQueryService
             ? 'DATEADD(day, pms.reminder_days_before, ?)'
             : 'DATE_ADD(?, INTERVAL pms.reminder_days_before DAY)';
 
-        $kpiRow = (clone $baseQuery)->selectRaw(
-            "COUNT(*) as total_count,
-            SUM(CASE WHEN a.condition IN ('rusak', 'ditandai_rusak_total', 'rusak_total', 'hilang') THEN 1 ELSE 0 END) as paused_count,
-            SUM(CASE WHEN a.condition NOT IN ('rusak', 'ditandai_rusak_total', 'rusak_total', 'hilang') AND apms.next_due_at < ? THEN 1 ELSE 0 END) as overdue_count,
-            SUM(CASE WHEN a.condition NOT IN ('rusak', 'ditandai_rusak_total', 'rusak_total', 'hilang') AND apms.next_due_at >= ? AND apms.next_due_at <= {$dateAddExpr} THEN 1 ELSE 0 END) as due_soon_count,
-            SUM(CASE WHEN apms.last_performed_at >= ? AND apms.last_performed_at <= ? THEN 1 ELSE 0 END) as completed_today_count",
-            [$todayStart, $todayStart, $todayEnd, $todayStart, $todayEnd]
-        )->first();
+        $kpiRow = $includeKpis
+            ? (clone $baseQuery)->selectRaw(
+                "COUNT(*) as total_count,
+                SUM(CASE WHEN a.condition IN ('rusak', 'ditandai_rusak_total', 'rusak_total', 'hilang') THEN 1 ELSE 0 END) as paused_count,
+                SUM(CASE WHEN a.condition NOT IN ('rusak', 'ditandai_rusak_total', 'rusak_total', 'hilang') AND apms.next_due_at < ? THEN 1 ELSE 0 END) as overdue_count,
+                SUM(CASE WHEN a.condition NOT IN ('rusak', 'ditandai_rusak_total', 'rusak_total', 'hilang') AND apms.next_due_at >= ? AND apms.next_due_at <= {$dateAddExpr} THEN 1 ELSE 0 END) as due_soon_count,
+                SUM(CASE WHEN apms.last_performed_at >= ? AND apms.last_performed_at <= ? THEN 1 ELSE 0 END) as completed_today_count",
+                [$todayStart, $todayStart, $todayEnd, $todayStart, $todayEnd]
+            )->first()
+            : null;
 
         $dueState = $filters['due_state'] ?? null;
         if ($dueState === 'paused') {
@@ -142,15 +151,20 @@ class PreventiveMaintenanceQueryService
                 ->whereRaw("apms.next_due_at > {$dateAddExpr}", [$todayEnd]);
         }
 
-        $perPage = $filters['per_page'] ?? 25;
+        $perPage = $filters['per_page'] ?? 'all';
         $isAll = $perPage === 'all';
         $perPageInt = $isAll ? 5000 : max(1, min(200, (int) $perPage));
         $page = max(1, (int) ($filters['page'] ?? 1));
 
-        $totalFiltered = (clone $baseQuery)->count();
-        $lastPage = max(1, (int) ceil($totalFiltered / $perPageInt));
-        if ($page > $lastPage) {
-            $page = $lastPage;
+        if (!$isAll) {
+            $totalFiltered = (clone $baseQuery)->count();
+            $lastPage = max(1, (int) ceil($totalFiltered / $perPageInt));
+            if ($page > $lastPage) {
+                $page = $lastPage;
+            }
+        } else {
+            $totalFiltered = 0;
+            $lastPage = 1;
         }
 
         $rowsQuery = (clone $baseQuery)
@@ -160,7 +174,6 @@ class PreventiveMaintenanceQueryService
                 'apms.schedule_id',
                 'pms.type_id as schedule_type_id',
                 'pms.asset_id as schedule_asset_id',
-                'apms.last_preventive_maintenance_id',
                 'apms.last_performed_at',
                 'apms.last_result',
                 'apms.next_due_at',
@@ -168,10 +181,8 @@ class PreventiveMaintenanceQueryService
                 'pms.interval_unit',
                 'pms.due_day',
                 'pms.due_month',
-                'pms.instruction',
                 'pms.reminder_days_before',
                 'a.number as asset_number',
-                'a.legacy_number',
                 'a.condition as asset_condition',
                 'a.status as asset_status',
                 'a.active_status as asset_active_status',
@@ -180,6 +191,7 @@ class PreventiveMaintenanceQueryService
                 'm.name as model_name',
                 'm.specification as model_specification',
                 'b.name as brand_name',
+                'c.name as category_name',
                 't.id as type_id',
                 't.name as type_name',
                 't.code as type_code',
@@ -195,73 +207,73 @@ class PreventiveMaintenanceQueryService
         }
 
         $rawRows = $rowsQuery->get();
-        $locationMap = Location::hierarchyMap();
-        $scheduleIds = $rawRows->pluck('schedule_id')->unique()->values()->all();
-        $checklistBySchedule = $this->getActiveChecklistItemsBySchedule($scheduleIds);
+        if ($isAll) {
+            $totalFiltered = $rawRows->count();
+            $lastPage = max(1, (int) ceil($totalFiltered / $perPageInt));
+        }
 
-        $todayStartCarbon = now()->startOfDay();
-        $todayEndCarbon = now()->endOfDay();
+        if ($rawRows->isEmpty()) {
+            $formattedRows = [];
+        } else {
+            $locationMap = Location::hierarchyMap();
+            $pausedSet = array_flip(self::PAUSED_CONDITIONS);
+            $todayStartTs = $todayStartCarbon->getTimestamp();
+            $todayEndTs = $todayEndCarbon->getTimestamp();
 
-        $formattedRows = $rawRows->map(function ($row) use ($locationMap, $checklistBySchedule, $todayStartCarbon, $todayEndCarbon) {
-            $locId = $row->location_id ? (int) $row->location_id : null;
-            $locationName = ($locId && isset($locationMap[$locId])) ? $locationMap[$locId]['full_name'] : '-';
-            $isPaused = in_array($row->asset_condition, self::PAUSED_CONDITIONS, true);
-            $nextDue = Carbon::parse($row->next_due_at);
-            $reminderWindowStart = $nextDue->copy()->startOfDay()->subDays((int) $row->reminder_days_before);
+            $formattedRows = $rawRows->map(function ($row) use ($locationMap, $pausedSet, $todayStartTs, $todayEndTs) {
+                $locId = $row->location_id ? (int) $row->location_id : null;
+                $locationName = ($locId && isset($locationMap[$locId])) ? $locationMap[$locId]['full_name'] : '-';
+                $isPaused = isset($pausedSet[$row->asset_condition]);
+                $nextDue = Carbon::parse($row->next_due_at);
+                $nextDueTs = $nextDue->getTimestamp();
 
-            if ($isPaused) {
-                $dueStateValue = 'paused';
-            } elseif ($nextDue->lt($todayStartCarbon)) {
-                $dueStateValue = 'overdue';
-            } elseif ($nextDue->lte($todayEndCarbon->copy()->addDays((int) $row->reminder_days_before))) {
-                $dueStateValue = 'due_soon';
-            } else {
-                $dueStateValue = 'up_to_date';
-            }
+                if ($isPaused) {
+                    $dueStateValue = 'paused';
+                } elseif ($nextDueTs < $todayStartTs) {
+                    $dueStateValue = 'overdue';
+                } elseif ($nextDueTs <= $todayEndTs + ((int) $row->reminder_days_before * 86400)) {
+                    $dueStateValue = 'due_soon';
+                } else {
+                    $dueStateValue = 'up_to_date';
+                }
 
-            $isRecentlyCompleted = $row->last_performed_at !== null
-                && $row->last_result === 'ok'
-                && $todayStartCarbon->lt($reminderWindowStart);
+                $lastPerformed = $row->last_performed_at ? Carbon::parse($row->last_performed_at) : null;
 
-            return [
-                'id' => (int) $row->id,
-                'asset_id' => (int) $row->asset_id,
-                'schedule_id' => (int) $row->schedule_id,
-                'schedule_type_id' => $row->schedule_type_id !== null ? (int) $row->schedule_type_id : null,
-                'schedule_asset_id' => $row->schedule_asset_id !== null ? (int) $row->schedule_asset_id : null,
-                'scope' => $row->schedule_asset_id !== null ? 'asset' : 'type',
-                'is_asset_specific' => $row->schedule_asset_id !== null,
-                'asset_number' => $row->asset_number,
-                'legacy_number' => $row->legacy_number,
-                'asset_condition' => $row->asset_condition,
-                'asset_status' => $row->asset_status,
-                'asset_active_status' => $row->asset_active_status,
-                'brand_name' => $row->brand_name ?? '-',
-                'model_name' => $row->model_name ?? '-',
-                'specification' => $row->asset_specification ?: ($row->model_specification ?: null),
-                'type_id' => (int) $row->type_id,
-                'type_name' => $row->type_name,
-                'type_code' => $row->type_code,
-                'organizer_id' => $row->organizer_id ? (int) $row->organizer_id : null,
-                'organizer_name' => $row->organizer_name ?? '-',
-                'location' => $locationName,
-                'interval_value' => (int) $row->interval_value,
-                'interval_unit' => $row->interval_unit,
-                'due_day' => $row->due_day !== null ? (int) $row->due_day : null,
-                'due_month' => $row->due_month !== null ? (int) $row->due_month : null,
-                'instruction' => $row->instruction,
-                'reminder_days_before' => (int) $row->reminder_days_before,
-                'last_performed_at' => $row->last_performed_at ? Carbon::parse($row->last_performed_at)->toIso8601String() : null,
-                'last_performed_at_formatted' => $row->last_performed_at ? Carbon::parse($row->last_performed_at)->format('d-m-Y H:i') : '-',
-                'last_result' => $row->last_result,
-                'next_due_at' => $nextDue->toIso8601String(),
-                'next_due_at_formatted' => $nextDue->format('d-m-Y'),
-                'due_state' => $dueStateValue,
-                'is_reminder_paused' => $isPaused,
-                'is_recently_completed' => $isRecentlyCompleted,
-                'checklist_items' => $checklistBySchedule[(int) $row->schedule_id] ?? [],
-            ];
-        })->values()->all();
+                return [
+                    'id' => (int) $row->id,
+                    'asset_id' => (int) $row->asset_id,
+                    'schedule_id' => (int) $row->schedule_id,
+                    'schedule_type_id' => $row->schedule_type_id !== null ? (int) $row->schedule_type_id : null,
+                    'schedule_asset_id' => $row->schedule_asset_id !== null ? (int) $row->schedule_asset_id : null,
+                    'scope' => $row->schedule_asset_id !== null ? 'asset' : 'type',
+                    'is_asset_specific' => $row->schedule_asset_id !== null,
+                    'asset_number' => $row->asset_number,
+                    'asset_condition' => $row->asset_condition,
+                    'asset_status' => $row->asset_status,
+                    'asset_active_status' => $row->asset_active_status,
+                    'brand_name' => $row->brand_name ?? '-',
+                    'model_name' => $row->model_name ?? '-',
+                    'specification' => $row->asset_specification ?: ($row->model_specification ?: null),
+                    'category_name' => $row->category_name ?? null,
+                    'type_id' => (int) $row->type_id,
+                    'type_name' => $row->type_name,
+                    'type_code' => $row->type_code,
+                    'organizer_id' => $row->organizer_id ? (int) $row->organizer_id : null,
+                    'organizer_name' => $row->organizer_name ?? '-',
+                    'location' => $locationName,
+                    'interval_value' => (int) $row->interval_value,
+                    'interval_unit' => $row->interval_unit,
+                    'due_day' => $row->due_day !== null ? (int) $row->due_day : null,
+                    'due_month' => $row->due_month !== null ? (int) $row->due_month : null,
+                    'last_performed_at' => $lastPerformed?->toIso8601String(),
+                    'last_performed_at_formatted' => $lastPerformed?->format('d-m-Y H:i:s') ?? '-',
+                    'last_result' => $row->last_result,
+                    'next_due_at' => $nextDue->toIso8601String(),
+                    'next_due_at_formatted' => $nextDue->format('d-m-Y'),
+                    'due_state' => $dueStateValue,
+                ];
+            })->values()->all();
+        }
 
         return [
             'rows' => $formattedRows,
@@ -317,13 +329,24 @@ class PreventiveMaintenanceQueryService
             ->keyBy('schedule_id');
 
         $todayStart = now()->startOfDay();
+        $todayEnd = now()->endOfDay();
         $isPaused = in_array($asset->condition, self::PAUSED_CONDITIONS, true);
 
-        return $schedules->map(function (PreventiveMaintenanceSchedule $schedule) use ($statusesBySchedule, $todayStart, $isPaused) {
+        return $schedules->map(function (PreventiveMaintenanceSchedule $schedule) use ($statusesBySchedule, $todayStart, $todayEnd, $isPaused) {
             $status = $statusesBySchedule->get($schedule->id);
             $nextDue = $status?->next_due_at
                 ? Carbon::parse($status->next_due_at)
                 : $schedule->computeInitialNextDueAt(now());
+
+            if ($isPaused) {
+                $dueStateValue = 'paused';
+            } elseif ($nextDue->lt($todayStart)) {
+                $dueStateValue = 'overdue';
+            } elseif ($nextDue->lte($todayEnd->copy()->addDays((int) $schedule->reminder_days_before))) {
+                $dueStateValue = 'due_soon';
+            } else {
+                $dueStateValue = 'up_to_date';
+            }
 
             $reminderWindowStart = $nextDue->copy()->startOfDay()->subDays((int) $schedule->reminder_days_before);
             $isRecentlyCompleted = $status?->last_performed_at !== null
@@ -349,6 +372,7 @@ class PreventiveMaintenanceQueryService
                 'last_result' => $status?->last_result,
                 'next_due_at' => $nextDue->toIso8601String(),
                 'next_due_at_formatted' => $nextDue->format('d-m-Y'),
+                'due_state' => $dueStateValue,
                 'is_recently_completed' => $isRecentlyCompleted,
                 'is_reminder_paused' => $isPaused,
                 'checklist_items' => $schedule->activeChecklistItems->map(fn ($ci) => [
@@ -423,6 +447,65 @@ class PreventiveMaintenanceQueryService
             'type_schedules' => $typeSchedules,
             'asset_schedules' => $assetSchedules,
         ];
+    }
+
+    /**
+     * Fetch flattened AssetLifecycle rows filtered to preventive maintenance events for a single asset.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getPreventiveLifecyclesForAsset(int $assetId): array
+    {
+        $rows = DB::table('asset_lifecycles as al')
+            ->leftJoin('requests as r', 'r.id', '=', 'al.request_id')
+            ->where('al.asset_id', $assetId)
+            ->where('al.action_type', AssetLifecycleAction::PERAWATAN_PREVENTIF->value)
+            ->orderByDesc('al.start_date')
+            ->orderByDesc('al.id')
+            ->get([
+                'al.id',
+                'al.status',
+                'al.condition',
+                'al.action_type',
+                'al.start_date',
+                'al.actor_id',
+                'al.note',
+                'al.previous_state',
+                'al.request_id',
+                'r.request_number',
+            ]);
+
+        if ($rows->isEmpty()) {
+            return [];
+        }
+
+        $actorIds = $rows->pluck('actor_id')->filter()->unique()->values()->all();
+        $actorNames = !empty($actorIds)
+            ? DB::connection('user_hris')
+                ->table('hrd_employee')
+                ->whereIn('id', $actorIds)
+                ->pluck('employee_name', 'id')
+                ->all()
+            : [];
+
+        return $rows->map(function ($row) use ($actorNames) {
+            $previousState = is_string($row->previous_state)
+                ? json_decode($row->previous_state, true)
+                : (is_array($row->previous_state) ? $row->previous_state : null);
+
+            return [
+                'id' => (int) $row->id,
+                'waktu' => $row->start_date ? Carbon::parse($row->start_date)->format('d-m-Y H:i:s') : '-',
+                'status' => $row->status ?? '-',
+                'condition' => $row->condition ?? '-',
+                'action_type' => $row->action_type ?? '-',
+                'aktor' => $row->actor_id && isset($actorNames[(int) $row->actor_id]) ? $actorNames[(int) $row->actor_id] : '-',
+                'catatan' => $row->note ?? '-',
+                'proof_url' => is_array($previousState) ? ($previousState['proof_url'] ?? null) : null,
+                'request_id' => $row->request_id ? (int) $row->request_id : null,
+                'request_number' => $row->request_number,
+            ];
+        })->values()->all();
     }
 
     /**
@@ -546,37 +629,4 @@ class PreventiveMaintenanceQueryService
         ];
     }
 
-    /**
-     * Load active checklist items indexed by schedule_id in a single query.
-     *
-     * @param array<int, int> $scheduleIds
-     * @return array<int, array<int, array<string, mixed>>>
-     */
-    private function getActiveChecklistItemsBySchedule(array $scheduleIds): array
-    {
-        if (empty($scheduleIds)) {
-            return [];
-        }
-
-        $items = DB::table('preventive_maintenance_checklist_items')
-            ->whereIn('schedule_id', $scheduleIds)
-            ->where('is_active', true)
-            ->orderBy('sort_order')
-            ->orderBy('id')
-            ->get(['id', 'schedule_id', 'label', 'sort_order', 'is_active']);
-
-        $grouped = [];
-        foreach ($items as $item) {
-            $sid = (int) $item->schedule_id;
-            $grouped[$sid][] = [
-                'id' => (int) $item->id,
-                'schedule_id' => $sid,
-                'label' => $item->label,
-                'sort_order' => (int) $item->sort_order,
-                'is_active' => (bool) $item->is_active,
-            ];
-        }
-
-        return $grouped;
-    }
 }

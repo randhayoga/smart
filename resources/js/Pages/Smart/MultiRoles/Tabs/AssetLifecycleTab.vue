@@ -31,9 +31,12 @@ interface AssetLifecycle {
   request_number?: string | null;
 }
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   lifecycles: AssetLifecycle[];
-}>();
+  hideAction?: boolean;
+}>(), {
+  hideAction: false,
+});
 
 const { t, te } = useI18n();
 
@@ -237,20 +240,6 @@ const auditColumns = computed<ColumnDef<AssetLifecycle>[]>(() => {
       }
     },
     {
-      accessorKey: 'action_type',
-      header: ({ column }) => {
-        return h(Button, {
-          variant: 'ghost',
-          onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
-          class: 'p-0 hover:bg-transparent font-semibold text-foreground justify-start'
-        }, () => [
-          t('approvals.logAction'),
-          h(ArrowUpDown, { class: 'ml-2 h-3.5 w-3.5 text-muted-foreground no-print' }),
-        ])
-      },
-      cell: ({ row }) => h('div', { class: 'text-muted-foreground break-words whitespace-normal' }, formatAction(row.getValue('action_type'))),
-    },
-    {
       accessorKey: 'aktor',
       size: 160,
       header: ({ column }) => {
@@ -275,6 +264,23 @@ const auditColumns = computed<ColumnDef<AssetLifecycle>[]>(() => {
       cell: ({ row }) => renderLogNote(row.getValue('catatan'), row.original.request_id, row.original.request_number),
     }
   ];
+
+  if (!props.hideAction) {
+    cols.splice(3, 0, {
+      accessorKey: 'action_type',
+      header: ({ column }) => {
+        return h(Button, {
+          variant: 'ghost',
+          onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
+          class: 'p-0 hover:bg-transparent font-semibold text-foreground justify-start'
+        }, () => [
+          t('approvals.logAction'),
+          h(ArrowUpDown, { class: 'ml-2 h-3.5 w-3.5 text-muted-foreground no-print' }),
+        ])
+      },
+      cell: ({ row }) => h('div', { class: 'text-muted-foreground break-words whitespace-normal' }, formatAction(row.getValue('action_type'))),
+    });
+  }
 
   // Only show the Link column if at least one row has a proof_url
   const hasAnyLink = (props.lifecycles || []).some(l => !!l.proof_url);
@@ -319,68 +325,70 @@ const auditColumns = computed<ColumnDef<AssetLifecycle>[]>(() => {
 <template>
   <div class="space-y-4">
     <!-- Internal Search & Local Filters -->
-    <div class="flex flex-wrap items-end gap-4">
-      <div class="space-y-1.5 flex-1 min-w-[200px] max-w-xs">
-        <label class="text-xs text-muted-foreground font-medium block ml-0.5">{{ $t('common.filter') }}</label>
-        <TableSearch 
-          v-model="auditSearch"
-          :placeholder="t('approvals.logSearchPlaceholder')" 
-          bg-class="bg-white"
-        />
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-wrap items-end gap-3 flex-1 min-w-0">
+        <div :class="['space-y-1.5', props.hideAction ? 'w-full sm:w-[210px]' : 'flex-1 min-w-[200px] max-w-xs']">
+          <label class="text-xs text-muted-foreground font-medium block ml-0.5">{{ $t('common.filter') }}</label>
+          <TableSearch 
+            v-model="auditSearch"
+            :placeholder="t('approvals.logSearchPlaceholder')" 
+            bg-class="bg-white"
+          />
+        </div>
+
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" :class="['w-[180px] justify-between rounded-[14px] font-normal bg-white', auditStatusFilter === 'all' ? 'text-muted-foreground' : 'text-foreground']">
+              <span class="truncate">{{ auditStatusFilter === 'all' ? t('approvals.allStatus') : auditStatusFilterLabel }}</span>
+              <ChevronDown class="w-4 h-4 opacity-50 shrink-0" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent class="w-[180px] rounded-[14px] z-[110]" align="start" :side-offset="4">
+            <DropdownMenuItem @select="auditStatusFilter = 'all'">{{ t('approvals.allStatus') }}</DropdownMenuItem>
+            <DropdownMenuItem v-for="st in auditStatusOptions" :key="st" @select="auditStatusFilter = st">
+              {{ formatStatus(st) }}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+
+        <DropdownMenu v-if="!props.hideAction">
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" :class="['w-[180px] justify-between rounded-[14px] font-normal bg-white', auditActionFilter === 'all' ? 'text-muted-foreground' : 'text-foreground']">
+              <span class="truncate">{{ auditActionFilter === 'all' ? t('approvals.allAction') : auditActionFilterLabel }}</span>
+              <ChevronDown class="w-4 h-4 opacity-50 shrink-0" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent class="w-[180px] rounded-[14px] z-[110]" align="start" :side-offset="4">
+            <DropdownMenuItem @select="auditActionFilter = 'all'">{{ t('approvals.allAction') }}</DropdownMenuItem>
+            <DropdownMenuItem v-for="act in auditActionOptions" :key="act" @select="auditActionFilter = act">
+              {{ formatAction(act) }}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" :class="['w-[220px] justify-between rounded-[14px] font-normal bg-white', auditTimeFilter === 'all' ? 'text-muted-foreground' : 'text-foreground']">
+              <span class="truncate">
+                {{ 
+                  auditTimeFilter === 'all' ? t('approvals.allTime') : 
+                  auditTimeFilter === '7-days' ? t('approvals.last7Days') : 
+                  t('approvals.last30Days') 
+                }}
+              </span>
+              <ChevronDown class="w-4 h-4 opacity-50 shrink-0" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent class="w-[180px] rounded-[14px] z-[110]" align="start" :side-offset="4">
+            <DropdownMenuItem @select="auditTimeFilter = 'all'">{{ t('approvals.allTime') }}</DropdownMenuItem>
+            <DropdownMenuItem @select="auditTimeFilter = '7-days'">{{ t('approvals.last7Days') }}</DropdownMenuItem>
+            <DropdownMenuItem @select="auditTimeFilter = '30-days'">{{ t('approvals.last30Days') }}</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="outline" :class="['w-[180px] justify-between rounded-[14px] font-normal bg-white', auditStatusFilter === 'all' ? 'text-muted-foreground' : 'text-foreground']">
-            <span class="truncate">{{ auditStatusFilter === 'all' ? t('approvals.allStatus') : auditStatusFilterLabel }}</span>
-            <ChevronDown class="w-4 h-4 opacity-50 shrink-0" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent class="w-[180px] rounded-[14px] z-[110]" align="start" :side-offset="4">
-          <DropdownMenuItem @select="auditStatusFilter = 'all'">{{ t('approvals.allStatus') }}</DropdownMenuItem>
-          <DropdownMenuItem v-for="st in auditStatusOptions" :key="st" @select="auditStatusFilter = st">
-            {{ formatStatus(st) }}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="outline" :class="['w-[180px] justify-between rounded-[14px] font-normal bg-white', auditActionFilter === 'all' ? 'text-muted-foreground' : 'text-foreground']">
-            <span class="truncate">{{ auditActionFilter === 'all' ? t('approvals.allAction') : auditActionFilterLabel }}</span>
-            <ChevronDown class="w-4 h-4 opacity-50 shrink-0" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent class="w-[180px] rounded-[14px] z-[110]" align="start" :side-offset="4">
-          <DropdownMenuItem @select="auditActionFilter = 'all'">{{ t('approvals.allAction') }}</DropdownMenuItem>
-          <DropdownMenuItem v-for="act in auditActionOptions" :key="act" @select="auditActionFilter = act">
-            {{ formatAction(act) }}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="outline" :class="['w-[240px] justify-between rounded-[14px] font-normal bg-white', auditTimeFilter === 'all' ? 'text-muted-foreground' : 'text-foreground']">
-            <span class="truncate">
-              {{ 
-                auditTimeFilter === 'all' ? t('approvals.allTime') : 
-                auditTimeFilter === '7-days' ? t('approvals.last7Days') : 
-                t('approvals.last30Days') 
-              }}
-            </span>
-            <ChevronDown class="w-4 h-4 opacity-50 shrink-0" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent class="w-[180px] rounded-[14px] z-[110]" align="start" :side-offset="4">
-          <DropdownMenuItem @select="auditTimeFilter = 'all'">{{ t('approvals.allTime') }}</DropdownMenuItem>
-          <DropdownMenuItem @select="auditTimeFilter = '7-days'">{{ t('approvals.last7Days') }}</DropdownMenuItem>
-          <DropdownMenuItem @select="auditTimeFilter = '30-days'">{{ t('approvals.last30Days') }}</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-
-      <div class="flex items-center gap-3 text-sm text-muted-foreground ml-auto">
-        <span>{{ $t('approvals.rowsPerPage') }}</span>
+      <div class="flex items-center gap-3 text-sm text-muted-foreground shrink-0">
+        <span class="whitespace-nowrap">{{ $t('approvals.rowsPerPage') }}</span>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" :class="['w-[100px] justify-between rounded-[14px] font-normal bg-white', auditRowsPerPage === 'all' ? 'text-muted-foreground' : 'text-foreground']">
@@ -388,7 +396,7 @@ const auditColumns = computed<ColumnDef<AssetLifecycle>[]>(() => {
               <ChevronDown class="w-4 h-4 opacity-50 shrink-0" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent class="w-[100px] rounded-[14px] z-[110]" align="start" :side-offset="4">
+          <DropdownMenuContent class="w-[100px] rounded-[14px] z-[110]" align="end" :side-offset="4">
             <DropdownMenuItem @select="auditRowsPerPage = 'all'">{{ $t('approvals.allRows') }}</DropdownMenuItem>
             <DropdownMenuItem @select="auditRowsPerPage = '10'">10</DropdownMenuItem>
             <DropdownMenuItem @select="auditRowsPerPage = '25'">25</DropdownMenuItem>

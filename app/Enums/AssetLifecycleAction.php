@@ -20,7 +20,7 @@ enum AssetLifecycleAction: string
     case PEMINJAMAN = 'peminjaman';
     case PENGEMBALIAN = 'pengembalian';
     case PENGEMBALIAN_ASSIGNMENT = 'pengembalian_assignment';
-    case PERAWATAN = 'perawatan';
+    case PERAWATAN_KOREKTIF = 'perawatan_korektif';
     case PERAWATAN_PREVENTIF = 'perawatan_preventif';
     case APPROVAL = 'approval';
     case PERSETUJUAN = 'persetujuan';

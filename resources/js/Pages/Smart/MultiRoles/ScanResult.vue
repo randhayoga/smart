@@ -35,6 +35,7 @@ const { can } = usePermissions();
 
 const activeTab = ref<'detail' | 'edit' | 'opname' | 'assignment' | 'preventive' | 'maintain'>('detail');
 const linkedPreventiveMaintenanceId = ref<number | null>(null);
+const linkedPreventivePrefill = ref<{ problemNote: string; attachment: File | null } | null>(null);
 
 const canEdit = computed(() => {
   return can('inventory.manage');
@@ -59,7 +60,13 @@ const canMaintain = computed(() => {
 });
 
 const canPreventiveMaintain = computed(() => {
-  return canMaintain.value && (props.asset?.preventive_maintenance_schedules_summary?.length ?? 0) > 0;
+  return (
+    canMaintain.value &&
+    props.asset?.allows_preventive_maintenance !== false &&
+    props.asset?.active_status !== 'tidak_aktif' &&
+    props.asset?.condition === 'bagus' &&
+    (props.asset?.preventive_maintenance_schedules_summary?.length ?? 0) > 0
+  );
 });
 
 const handlePreventiveSaved = (payload: { summary: any[]; assetCondition: string | null }) => {
@@ -71,8 +78,12 @@ const handlePreventiveSaved = (payload: { summary: any[]; assetCondition: string
   }
 };
 
-const handleOpenCorrectiveFromPreventive = (preventiveMaintenanceId: number) => {
-  linkedPreventiveMaintenanceId.value = preventiveMaintenanceId;
+const handleOpenCorrectiveFromPreventive = (payload: { id: number; problemNote: string; attachment: File | null }) => {
+  linkedPreventiveMaintenanceId.value = payload.id;
+  linkedPreventivePrefill.value = {
+    problemNote: payload.problemNote,
+    attachment: payload.attachment,
+  };
   activeTab.value = 'maintain';
 };
 
@@ -81,6 +92,7 @@ const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: str
     props.asset.condition = payload.assetCondition;
   }
   linkedPreventiveMaintenanceId.value = null;
+  linkedPreventivePrefill.value = null;
   activeTab.value = 'detail';
 };
 </script>
@@ -257,7 +269,9 @@ const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: str
           v-else-if="activeTab === 'maintain' && canMaintain"
           :asset="props.asset"
           :preventive-maintenance-id="linkedPreventiveMaintenanceId"
-          @cancel="linkedPreventiveMaintenanceId = null; activeTab = 'detail'"
+          :initial-problem="linkedPreventivePrefill?.problemNote ?? null"
+          :initial-problem-attachment="linkedPreventivePrefill?.attachment ?? null"
+          @cancel="linkedPreventiveMaintenanceId = null; linkedPreventivePrefill = null; activeTab = 'detail'"
           @saved="handleMaintenanceSaved"
         />
       </div>

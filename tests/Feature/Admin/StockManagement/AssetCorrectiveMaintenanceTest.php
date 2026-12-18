@@ -288,13 +288,13 @@ class AssetCorrectiveMaintenanceTest extends TestCase
         );
         $this->assertDatabaseHas('asset_lifecycles', [
             'asset_id' => $this->asset->id,
-            'action_type' => 'perawatan',
+            'action_type' => 'perawatan_korektif',
             'actor_id' => $this->adminUser->id,
             'note' => null,
         ]);
 
         $lifecycle = AssetLifecycle::where('asset_id', $this->asset->id)
-            ->where('action_type', 'perawatan')
+            ->where('action_type', 'perawatan_korektif')
             ->latest('id')
             ->first();
         $this->assertNotNull($lifecycle);
@@ -328,7 +328,7 @@ class AssetCorrectiveMaintenanceTest extends TestCase
         ]);
 
         $lifecycle = AssetLifecycle::where('asset_id', $this->asset->id)
-            ->where('action_type', 'perawatan')
+            ->where('action_type', 'perawatan_korektif')
             ->latest('id')
             ->first();
         $this->assertNotNull($lifecycle);

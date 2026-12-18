@@ -250,7 +250,7 @@ erDiagram
         int asset_id FK ""  
         int request_id FK "nullable | REQUEST's id"  
         int fulfillment_id FK "nullable | REQUEST_FULFILLMENT's id"  
-        varchar action_type  "registrasi, perubahan_status, perubahan_kondisi, quality_control, pemindahan, peminjaman, pengembalian, pemeliharaan"  
+        varchar action_type  "registrasi, perubahan_status, perubahan_kondisi, perubahan_garansi, quality_control, pemindahan, peminjaman, pengembalian, pengembalian_assignment, perawatan_korektif, perawatan_preventif, approval, persetujuan, penolakan, assignment, stock_opname"  
         varchar status  ""  
         varchar condition  "nullable"  
         int location_id FK "nullable"  
@@ -262,19 +262,78 @@ erDiagram
         json new_state  "nullable"  
     }
 
-    ASSET_MAINTENANCE {
+    ASSET_CORRECTIVE_MAINTENANCE {
         int id PK ""  
         int asset_id FK ""  
-        int maintainer_id FK "ADM_USER_NEW_PORTAL_USERS's id"  
-        int user_id FK "nullable | ADM_USER_NEW_PORTAL_USERS's id"  
-        varchar_50 type  "Preventive | Corrective"  
-        varchar_50 source  "SMART | TiSu"  
-        varchar reference  "nullable"  
-        text problem  ""  
-        text solution  ""  
+        int maintained_by FK "nullable | USER_HRIS_HRD_EMPLOYEE's id"  
+        int user_id FK "nullable | USER_HRIS_HRD_EMPLOYEE's id"  
+        int category_id FK "nullable | Refers to RE_TICKETING:categories.id"  
+        int category_detail_id FK "nullable | Refers to RE_TICKETING:category_details.id"  
+        varchar_50 source  "default to smart | smart | ams (tisu live from RE_TICKETING)"  
+        varchar code  "nullable | index"  
+        text subject_problem  ""  
+        text action_solution  ""  
         numeric cost  "default to 0"  
-        date date  ""  
-        varchar image_url  "nullable"  
+        date maintained_at  ""  
+        varchar attachment_problem_url  "nullable"  
+        varchar attachment_solution_url  "nullable"  
+        datetime deleted_at  "nullable"  
+        int deleted_by FK "nullable | USER_HRIS_HRD_EMPLOYEE's id"  
+    }
+
+    PREVENTIVE_MAINTENANCE_SCHEDULE {
+        int id PK ""  
+        int type_id FK "nullable | TYPE's id"  
+        int asset_id FK "nullable | ASSET's id"  
+        int interval_value  ""  
+        varchar_20 interval_unit  "day | week | month"  
+        int due_day  "nullable | 1-30 anchor day for month schedules"  
+        int due_month  "nullable | 1-12 starting month for multi-month schedules"  
+        text instruction  "nullable"  
+        int reminder_days_before  "default to 0"  
+        boolean is_active  "default to true"  
+    }
+
+    PREVENTIVE_MAINTENANCE_CHECKLIST_ITEM {
+        int id PK ""  
+        int schedule_id FK ""  
+        varchar label  ""  
+        int sort_order  "default to 0"  
+        boolean is_active  "default to true"  
+    }
+
+    ASSET_PREVENTIVE_MAINTENANCE {
+        int id PK ""  
+        int asset_id FK ""  
+        int schedule_id FK ""  
+        int performed_by FK "USER_HRIS_HRD_EMPLOYEE's id"  
+        datetime performed_at  ""  
+        varchar_20 result  "ok | not_ok"  
+        text note  "nullable"  
+        varchar attachment_url  "nullable"  
+        varchar_30 resulting_condition  "nullable | tidak_berubah | rusak | ditandai_rusak_total"  
+        int corrective_maintenance_id FK "nullable | ASSET_CORRECTIVE_MAINTENANCE's id"  
+        datetime deleted_at  "nullable"  
+        int deleted_by FK "nullable | USER_HRIS_HRD_EMPLOYEE's id"  
+    }
+
+    ASSET_PREVENTIVE_MAINTENANCE_ITEM {
+        int id PK ""  
+        int preventive_maintenance_id FK ""  
+        int checklist_item_id FK ""  
+        varchar_20 result  "ok | not_ok"  
+        varchar_500 note  "nullable"  
+    }
+
+    ASSET_PREVENTIVE_MAINTENANCE_STATUS {
+        int id PK ""  
+        int asset_id FK ""  
+        int schedule_id FK ""  
+        int last_preventive_maintenance_id FK "nullable | ASSET_PREVENTIVE_MAINTENANCE's id"  
+        datetime last_performed_at  "nullable"  
+        varchar_20 last_result  "nullable | ok | not_ok"  
+        datetime next_due_at  "index"  
+        datetime last_reminded_at  "nullable"  
     }
 
     CONSUMABLE_BASKET {
@@ -517,9 +576,23 @@ erDiagram
     REQUEST_FULFILLMENT||--o{ASSET_LIFECYCLE:"recorded in lifecycle"
     LOCATION||--o{ASSET_LIFECYCLE:"location during lifecycle"
     ADM_USER_NEW_PORTAL_USERS||--o{ASSET_LIFECYCLE:"actor"
-    ASSET||--o{ASSET_MAINTENANCE:"has maintenance history"
-    ADM_USER_NEW_PORTAL_USERS||--o{ASSET_MAINTENANCE:"performed by maintainer"
-    ADM_USER_NEW_PORTAL_USERS||--o{ASSET_MAINTENANCE:"requested by user"
+    ASSET||--o{ASSET_CORRECTIVE_MAINTENANCE:"has corrective maintenance"
+    USER_HRIS_HRD_EMPLOYEE||--o{ASSET_CORRECTIVE_MAINTENANCE:"performed by maintainer"
+    USER_HRIS_HRD_EMPLOYEE||--o{ASSET_CORRECTIVE_MAINTENANCE:"requested by user"
+    USER_HRIS_HRD_EMPLOYEE||--o{ASSET_CORRECTIVE_MAINTENANCE:"deleted by"
+    TYPE||--o{PREVENTIVE_MAINTENANCE_SCHEDULE:"defines PM schedule"
+    ASSET||--o{PREVENTIVE_MAINTENANCE_SCHEDULE:"has asset-specific PM schedule"
+    PREVENTIVE_MAINTENANCE_SCHEDULE||--o{PREVENTIVE_MAINTENANCE_CHECKLIST_ITEM:"contains checklist items"
+    ASSET||--o{ASSET_PREVENTIVE_MAINTENANCE:"has preventive maintenance"
+    PREVENTIVE_MAINTENANCE_SCHEDULE||--o{ASSET_PREVENTIVE_MAINTENANCE:"executed by"
+    USER_HRIS_HRD_EMPLOYEE||--o{ASSET_PREVENTIVE_MAINTENANCE:"performed by"
+    ASSET_CORRECTIVE_MAINTENANCE||--o{ASSET_PREVENTIVE_MAINTENANCE:"linked corrective maintenance"
+    USER_HRIS_HRD_EMPLOYEE||--o{ASSET_PREVENTIVE_MAINTENANCE:"deleted by"
+    ASSET_PREVENTIVE_MAINTENANCE||--o{ASSET_PREVENTIVE_MAINTENANCE_ITEM:"records checklist results"
+    PREVENTIVE_MAINTENANCE_CHECKLIST_ITEM||--o{ASSET_PREVENTIVE_MAINTENANCE_ITEM:"evaluated in"
+    ASSET||--o{ASSET_PREVENTIVE_MAINTENANCE_STATUS:"tracks PM status"
+    PREVENTIVE_MAINTENANCE_SCHEDULE||--o{ASSET_PREVENTIVE_MAINTENANCE_STATUS:"scheduled status"
+    ASSET_PREVENTIVE_MAINTENANCE||--o{ASSET_PREVENTIVE_MAINTENANCE_STATUS:"latest execution"
     ASSET||--o{ASSET_DELETION_APPROVAL:"has deletion approvals"
     ADM_USER_NEW_PORTAL_USERS||--o{ASSET_DELETION_APPROVAL:"requests deletion"
     ADM_USER_NEW_PORTAL_USERS||--o{ASSET_DELETION_APPROVAL:"decides deletion"

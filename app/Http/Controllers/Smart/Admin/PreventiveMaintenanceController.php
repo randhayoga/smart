@@ -28,6 +28,7 @@ class PreventiveMaintenanceController extends Controller
     public function index(Request $request): Response|JsonResponse
     {
         $user = $request->user();
+        $isJson = $request->wantsJson() && !$request->header('X-Inertia');
         $filters = [
             'search' => $request->query('search'),
             'organizer_id' => $request->query('organizer_id'),
@@ -36,14 +37,19 @@ class PreventiveMaintenanceController extends Controller
             'due_state' => $request->query('due_state'),
             'last_result' => $request->query('last_result'),
             'page' => $request->query('page', 1),
-            'per_page' => $request->query('per_page', 25),
+            'per_page' => $request->query('per_page', 'all'),
+            'include_kpis' => $request->query('include_kpis', $isJson ? true : false),
         ];
 
-        $data = $this->queryService->getPaginatedList($filters, $user);
-
-        if ($request->wantsJson() && !$request->header('X-Inertia')) {
-            return response()->json($data);
+        if ($isJson) {
+            return response()->json($this->queryService->getPaginatedList($filters, $user));
         }
+
+        // Load full 365-day dataset without KPI query so client-side filtering & DataTable pagination run in 0ms
+        $data = $this->queryService->getPaginatedList([
+            'per_page' => 'all',
+            'include_kpis' => false,
+        ], $user);
 
         return Inertia::render('Smart/Admin/PreventiveMaintenance/PreventiveMaintenance', [
             'initialData' => $data,
@@ -73,10 +79,23 @@ class PreventiveMaintenanceController extends Controller
             ]);
         }
 
+        if ($include === 'summary') {
+            return response()->json([
+                'summary' => $this->queryService->getAssetPreventiveMaintenanceSummary($asset),
+            ]);
+        }
+
+        if ($include === 'lifecycles') {
+            return response()->json([
+                'lifecycles' => $this->queryService->getPreventiveLifecyclesForAsset($asset->id),
+            ]);
+        }
+
         if ($include === 'execution') {
             return response()->json([
                 'summary' => $this->queryService->getAssetPreventiveMaintenanceSummary($asset),
                 'history' => $this->queryService->getHistoryForAsset($asset->id, $scheduleId),
+                'lifecycles' => $this->queryService->getPreventiveLifecyclesForAsset($asset->id),
             ]);
         }
 
@@ -87,6 +106,7 @@ class PreventiveMaintenanceController extends Controller
         return response()->json([
             'summary' => $this->queryService->getAssetPreventiveMaintenanceSummary($asset),
             'history' => $this->queryService->getHistoryForAsset($asset->id, $scheduleId),
+            'lifecycles' => $this->queryService->getPreventiveLifecyclesForAsset($asset->id),
             'type_schedules' => $configurations['type_schedules'],
             'asset_schedules' => $configurations['asset_schedules'],
             'has_active_schedules' => $hasActiveSchedules,
@@ -114,6 +134,7 @@ class PreventiveMaintenanceController extends Controller
             'prompt_corrective_maintenance' => $result['prompt_corrective_maintenance'],
             'summary' => $this->queryService->getAssetPreventiveMaintenanceSummary($asset),
             'history' => $this->queryService->getHistoryForAsset($asset->id),
+            'lifecycles' => $this->queryService->getPreventiveLifecyclesForAsset($asset->id),
         ], 201);
     }
 }

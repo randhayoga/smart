@@ -4,14 +4,23 @@
  */
 import { Button } from '@/Components/ui/button';
 
-defineProps<{
+const props = defineProps<{
   modelValue: string;
-  tabs: (string | { id: string; label: string })[];
+  tabs: (string | { id: string; label: string; disabled?: boolean })[];
+  disabled?: boolean;
 }>();
 
-defineEmits<{
+const emit = defineEmits<{
   (e: 'update:modelValue', value: string): void;
 }>();
+
+const isTabDisabled = (tab: string | { id: string; label: string; disabled?: boolean }) =>
+  Boolean(props.disabled || (typeof tab !== 'string' && tab.disabled));
+
+const handleSelect = (tab: string | { id: string; label: string; disabled?: boolean }) => {
+  if (isTabDisabled(tab)) return;
+  emit('update:modelValue', typeof tab === 'string' ? tab : tab.id);
+};
 </script>
 
 <template>
@@ -20,7 +29,8 @@ defineEmits<{
       <Button
         v-for="tab in tabs"
         :key="typeof tab === 'string' ? tab : tab.id"
-        @click="$emit('update:modelValue', typeof tab === 'string' ? tab : tab.id)"
+        :disabled="isTabDisabled(tab)"
+        @click="handleSelect(tab)"
         :variant="modelValue === (typeof tab === 'string' ? tab : tab.id) ? 'default' : 'ghost'"
         class="px-4 py-1.5 text-sm font-medium rounded-full transition-colors whitespace-nowrap h-auto"
         :class="[

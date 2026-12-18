@@ -49,6 +49,7 @@ class DatabaseSeeder extends Seeder
             DummyMaintenanceQcSeeder::class,
             DummyNonConsumableShowcaseSeeder::class,
             DummySoftwareShowcaseSeeder::class,
+            DummyPreventiveMaintenance::class,
         ]);
     }
 }

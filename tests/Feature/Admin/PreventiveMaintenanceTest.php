@@ -263,6 +263,12 @@ class PreventiveMaintenanceTest extends TestCase
         $resp->assertJsonPath('asset_condition', 'ditandai_rusak_total');
         $resp->assertJsonPath('prompt_corrective_maintenance', false);
         Notification::assertSentTo($adminCfs, AppNotification::class);
+
+        $this->assertDatabaseHas('asset_lifecycles', [
+            'asset_id' => $this->pdgrAsset->id,
+            'action_type' => 'perawatan_preventif',
+            'note' => 'Preventive maintenance dilakukan, hasil: Not OK, kondisi berubah dari Bagus menjadi Ditandai Rusak Total, catatan: Unit terbakar total',
+        ]);
     }
 
     public function test_scanner_hides_preventive_maintenance_summary_when_type_has_no_schedules(): void
@@ -311,5 +317,214 @@ class PreventiveMaintenanceTest extends TestCase
                 ->has('initialData.rows', 2)
                 ->has('filterOptions.schedules', 2)
             );
+    }
+
+    public function test_exclusive_preventive_maintenance_page_limits_entries_to_365_days_from_today_and_supports_skipping_kpis(): void
+    {
+        Carbon::setTestNow(Carbon::create(2026, 12, 17, 10, 0, 0));
+
+        // Put the type schedule inside the 365-day window (due in 365 days)
+        AssetPreventiveMaintenanceStatus::where('asset_id', $this->pdgrAsset->id)
+            ->where('schedule_id', $this->monthlySchedule->id)
+            ->update(['next_due_at' => Carbon::create(2026, 12, 17, 0, 0, 0)->addDays(365)]);
+
+        // Create an asset-specific schedule due in 366 days (beyond 365-day limit)
+        $beyondSchedule = PreventiveMaintenanceSchedule::create([
+            'asset_id' => $this->pdgrAsset->id,
+            'interval_unit' => 'month',
+            'interval_value' => 24,
+            'reminder_days_before' => 7,
+            'is_active' => true,
+        ]);
+
+        AssetPreventiveMaintenanceStatus::create([
+            'asset_id' => $this->pdgrAsset->id,
+            'schedule_id' => $beyondSchedule->id,
+            'next_due_at' => Carbon::create(2026, 12, 17, 0, 0, 0)->addDays(366),
+        ]);
+
+        // Overdue schedule (in the past) must still be included
+        $overdueSchedule = PreventiveMaintenanceSchedule::create([
+            'asset_id' => $this->pdgrAsset->id,
+            'interval_unit' => 'week',
+            'interval_value' => 1,
+            'reminder_days_before' => 1,
+            'is_active' => true,
+        ]);
+
+        AssetPreventiveMaintenanceStatus::create([
+            'asset_id' => $this->pdgrAsset->id,
+            'schedule_id' => $overdueSchedule->id,
+            'next_due_at' => Carbon::create(2026, 12, 10, 0, 0, 0),
+        ]);
+
+        $res = $this->actingAs($this->organizerUser)
+            ->getJson('/smart/preventive-maintenance?include_kpis=0')
+            ->assertOk()
+            ->assertJsonStructure(['rows', 'pagination', 'kpis']);
+
+        $scheduleIds = collect($res->json('rows'))->pluck('schedule_id')->all();
+        $this->assertContains($this->monthlySchedule->id, $scheduleIds);
+        $this->assertContains($overdueSchedule->id, $scheduleIds);
+        $this->assertNotContains($beyondSchedule->id, $scheduleIds);
+
+        // Inertia render delivers all rows inside the 365-day window (per_page = all)
+        $this->actingAs($this->organizerUser)
+            ->get('/smart/preventive-maintenance?due_state=overdue')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Smart/Admin/PreventiveMaintenance/PreventiveMaintenance')
+                ->has('initialData.rows', 2)
+                ->where('initialFilters.due_state', 'overdue')
+            );
+    }
+
+    public function test_preventive_maintenance_history_supports_fast_summary_and_filtered_preventive_lifecycles(): void
+    {
+        Storage::fake('public');
+
+        // Create a non-preventive lifecycle entry that must NOT appear in preventive lifecycles
+        AssetLifecycle::create([
+            'asset_id' => $this->pdgrAsset->id,
+            'action_type' => 'registrasi',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'start_date' => now()->subDays(5),
+            'actor_id' => $this->organizerUser->id,
+            'note' => 'Registrasi awal aset',
+        ]);
+
+        // Record a PM check with an attachment
+        $postRes = $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/preventive-maintenances",
+            [
+                'schedule_id' => $this->monthlySchedule->id,
+                'result' => 'ok',
+                'note' => 'Semua normal',
+                'attachment' => UploadedFile::fake()->image('check.jpg'),
+            ]
+        );
+
+        $postRes->assertCreated()
+            ->assertJsonStructure(['summary', 'lifecycles']);
+
+        $postedLifecycles = $postRes->json('lifecycles');
+        $this->assertCount(1, $postedLifecycles);
+        $this->assertSame('perawatan_preventif', $postedLifecycles[0]['action_type']);
+        $this->assertSame('Preventive maintenance dilakukan, hasil: OK, catatan: Semua normal', $postedLifecycles[0]['catatan']);
+        $this->assertNotEmpty($postedLifecycles[0]['proof_url']);
+
+        // ?include=summary skips lifecycles & history queries and includes due_state
+        $this->actingAs($this->organizerUser)
+            ->getJson("/smart/stock-management/assets/{$this->pdgrAsset->id}/preventive-maintenances?include=summary")
+            ->assertOk()
+            ->assertJsonStructure(['summary' => [['due_state']]])
+            ->assertJsonMissingPath('lifecycles')
+            ->assertJsonMissingPath('history');
+
+        // ?include=lifecycles returns only perawatan_preventif entries
+        $lifecyclesRes = $this->actingAs($this->organizerUser)
+            ->getJson("/smart/stock-management/assets/{$this->pdgrAsset->id}/preventive-maintenances?include=lifecycles")
+            ->assertOk()
+            ->assertJsonStructure(['lifecycles'])
+            ->assertJsonMissingPath('summary');
+
+        $this->assertCount(1, $lifecyclesRes->json('lifecycles'));
+        $this->assertSame('perawatan_preventif', $lifecyclesRes->json('lifecycles.0.action_type'));
+
+        // List rows include category_name and specification for static modal details
+        $listRes = $this->actingAs($this->organizerUser)
+            ->getJson('/smart/preventive-maintenance?include_kpis=0')
+            ->assertOk();
+        $this->assertSame('Electronic', $listRes->json('rows.0.category_name'));
+    }
+
+    public function test_disables_preventive_maintenance_when_condition_not_bagus_or_active_status_tidak_aktif(): void
+    {
+        $this->pdgrAsset->update(['condition' => 'rusak']);
+        $this->assertFalse($this->pdgrAsset->fresh()->allowsPreventiveMaintenance());
+
+        $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/preventive-maintenances",
+            [
+                'schedule_id' => $this->monthlySchedule->id,
+                'result' => 'ok',
+                'note' => 'Should be blocked',
+            ]
+        )->assertUnprocessable()->assertJsonValidationErrors(['asset']);
+
+        $pdgrClean = preg_replace('/[^a-zA-Z0-9]/', '', $this->pdgrAsset->number);
+        $this->actingAs($this->organizerUser)
+            ->get("/smart/scan/{$pdgrClean}")
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('asset.allows_preventive_maintenance', false)
+            );
+
+        $this->pdgrAsset->update(['condition' => 'bagus', 'active_status' => 'tidak_aktif']);
+        $this->assertFalse($this->pdgrAsset->fresh()->allowsPreventiveMaintenance());
+
+        $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/preventive-maintenances",
+            [
+                'schedule_id' => $this->monthlySchedule->id,
+                'result' => 'ok',
+                'note' => 'Should be blocked',
+            ]
+        )->assertUnprocessable()->assertJsonValidationErrors(['asset']);
+    }
+
+    public function test_ok_in_current_window_advances_due_immediately_and_second_ok_in_same_window_keeps_next_due(): void
+    {
+        // Window (A=2026-11-15, B=2026-12-15], next C=2027-01-15, D=2027-02-15
+        AssetPreventiveMaintenanceStatus::where('asset_id', $this->pdgrAsset->id)
+            ->where('schedule_id', $this->monthlySchedule->id)
+            ->update(['next_due_at' => Carbon::create(2026, 12, 15, 0, 0, 0)]);
+
+        // 1st OK on 2026-12-01 (in (A, B]) -> immediately advances B (Dec 15) -> C (Jan 15)
+        Carbon::setTestNow(Carbon::create(2026, 12, 1, 10, 0, 0));
+        $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/preventive-maintenances",
+            [
+                'schedule_id' => $this->monthlySchedule->id,
+                'result' => 'ok',
+                'note' => 'Early check 1',
+            ]
+        )->assertCreated();
+
+        $status = AssetPreventiveMaintenanceStatus::where('asset_id', $this->pdgrAsset->id)
+            ->where('schedule_id', $this->monthlySchedule->id)
+            ->firstOrFail();
+        $this->assertEquals('2027-01-15', $status->next_due_at->format('Y-m-d'));
+
+        // 2nd OK on 2026-12-05 (still <= B=Dec 15) -> keeps C (Jan 15)
+        Carbon::setTestNow(Carbon::create(2026, 12, 5, 10, 0, 0));
+        $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/preventive-maintenances",
+            [
+                'schedule_id' => $this->monthlySchedule->id,
+                'result' => 'ok',
+                'note' => 'Early check 2',
+            ]
+        )->assertCreated();
+
+        $status->refresh();
+        $this->assertEquals('2027-01-15', $status->next_due_at->format('Y-m-d'));
+
+        // 3rd OK on 2026-12-16 (in (B, C]) -> advances C (Jan 15) -> D (Feb 15)
+        Carbon::setTestNow(Carbon::create(2026, 12, 16, 10, 0, 0));
+        $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/preventive-maintenances",
+            [
+                'schedule_id' => $this->monthlySchedule->id,
+                'result' => 'ok',
+                'note' => 'Check in next window',
+            ]
+        )->assertCreated();
+
+        $status->refresh();
+        $this->assertEquals('2027-02-15', $status->next_due_at->format('Y-m-d'));
+
+        Carbon::setTestNow();
     }
 }

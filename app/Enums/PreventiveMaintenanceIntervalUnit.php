@@ -48,18 +48,37 @@ enum PreventiveMaintenanceIntervalUnit: string
         $dueDayStart = $currentNextDueAt->copy()->startOfDay();
 
         if ($this !== self::MONTH) {
-            return match ($this) {
-                self::DAY => $performedDay->copy()->addDays($intervalValue),
-                self::WEEK => $performedDay->copy()->addWeeks($intervalValue),
+            $previousDueStart = match ($this) {
+                self::DAY => $dueDayStart->copy()->subDays($intervalValue),
+                self::WEEK => $dueDayStart->copy()->subWeeks($intervalValue),
             };
-        }
 
-        $windowStart = $dueDayStart->copy()->subDays(max(0, $reminderDaysBefore));
-        if ($performedDay->lt($windowStart)) {
-            return $dueDayStart;
+            if ($performedDay->lte($previousDueStart)) {
+                return $dueDayStart;
+            }
+
+            $candidate = match ($this) {
+                self::DAY => $dueDayStart->copy()->addDays($intervalValue),
+                self::WEEK => $dueDayStart->copy()->addWeeks($intervalValue),
+            };
+
+            while ($candidate->lte($performedDay)) {
+                $candidate = match ($this) {
+                    self::DAY => $candidate->copy()->addDays($intervalValue),
+                    self::WEEK => $candidate->copy()->addWeeks($intervalValue),
+                };
+            }
+
+            return $candidate;
         }
 
         $targetDay = max(1, min(30, $dueDay ?? (int) $dueDayStart->day));
+        $previousDueStart = $this->advanceMonthAnchor($dueDayStart, -$intervalValue, $targetDay);
+
+        if ($performedDay->lte($previousDueStart)) {
+            return $dueDayStart;
+        }
+
         $candidate = $this->advanceMonthAnchor($dueDayStart, $intervalValue, $targetDay);
 
         while ($candidate->lte($performedDay)) {

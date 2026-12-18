@@ -30,6 +30,8 @@ export function usePreventiveMaintenanceForm(
     prompt_corrective_maintenance: boolean;
     summary: PreventiveMaintenanceScheduleSummary[];
     history: any[];
+    lifecycles?: any[];
+    submitted_attachment?: File | null;
   }) => void
 ) {
   const { t } = useI18n();
@@ -41,7 +43,6 @@ export function usePreventiveMaintenanceForm(
   const attachment = ref<File | null>(null);
   const attachmentName = ref('');
   const checklistInputs = ref<ChecklistItemSubmission[]>([]);
-  const softWarningAcknowledged = ref(false);
   const errors = ref<Record<string, string>>({});
   const isSubmitting = ref(false);
 
@@ -86,7 +87,6 @@ export function usePreventiveMaintenanceForm(
       result: '',
       note: '',
     }));
-    softWarningAcknowledged.value = false;
     result.value = '';
     note.value = '';
     condition.value = isAlreadyDamaged.value ? 'tidak_berubah' : '';
@@ -148,10 +148,6 @@ export function usePreventiveMaintenanceForm(
 
     if (!selectedScheduleId.value) {
       nextErrors.schedule_id = t('inventory.preventiveMaintenance.frequencyRequired');
-    }
-
-    if (showSoftWarning.value && !softWarningAcknowledged.value) {
-      nextErrors.soft_warning = t('inventory.preventiveMaintenance.softWarningAckRequired');
     }
 
     if (hasChecklistItems.value) {
@@ -223,9 +219,13 @@ export function usePreventiveMaintenanceForm(
         { headers: { 'Content-Type': 'multipart/form-data' } }
       );
 
+      const submittedAttachment = attachment.value;
       toast.success(t('inventory.preventiveMaintenance.savedSuccess'));
       resetForm();
-      onSaved(res.data);
+      onSaved({
+        ...res.data,
+        submitted_attachment: submittedAttachment,
+      });
     } catch (err: any) {
       const serverErrors = err?.response?.data?.errors;
       if (serverErrors && typeof serverErrors === 'object') {
@@ -246,7 +246,6 @@ export function usePreventiveMaintenanceForm(
     hasChecklistItems,
     derivedResult,
     showSoftWarning,
-    softWarningAcknowledged,
     isAlreadyDamaged,
     result,
     note,

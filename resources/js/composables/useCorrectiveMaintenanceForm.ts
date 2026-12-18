@@ -43,7 +43,8 @@ export function useCorrectiveMaintenanceForm(
   onSaved: (payload: { maintenance: any; assetCondition: string }) => void,
   onSubmitting?: (isSubmitting: boolean) => void,
   getActiveBorrowing?: () => any,
-  getPreventiveMaintenanceId?: () => number | null | undefined
+  getPreventiveMaintenanceId?: () => number | null | undefined,
+  getInitialPrefill?: () => { problemNote?: string | null; attachment?: File | null } | undefined
 ) {
   const { t } = useI18n();
 
@@ -197,46 +198,6 @@ export function useCorrectiveMaintenanceForm(
     }
   };
 
-  const resetForm = () => {
-    form.value = {
-      code: '',
-      category_id: '',
-      category_detail_id: '',
-      user_id: resolveActiveBorrowingUserId(),
-      maintained_at: new Date().toISOString().split('T')[0],
-      cost: 0,
-      subject_problem: '',
-      action_solution: '',
-      condition: 'tidak_berubah',
-      attachment_problem: null,
-      attachment_problem_name: '',
-      attachment_solution: null,
-      attachment_solution_name: '',
-    };
-    errors.value = {};
-  };
-
-  watch(
-    () => getAsset()?.id,
-    (newId) => {
-      if (newId) {
-        resetForm();
-        void ensureFormOptionsLoaded();
-      }
-    },
-    { immediate: true }
-  );
-
-  watch(
-    () => resolveActiveBorrowingUserId(),
-    (activeUserId) => {
-      if (activeUserId !== '' && !form.value.user_id) {
-        form.value.user_id = activeUserId;
-      }
-    },
-    { immediate: true }
-  );
-
   const setAttachment = (kind: AttachmentKind, file: File | null) => {
     const fileKey = kind === 'problem' ? 'attachment_problem' : 'attachment_solution';
     const nameKey = kind === 'problem' ? 'attachment_problem_name' : 'attachment_solution_name';
@@ -263,6 +224,50 @@ export function useCorrectiveMaintenanceForm(
     }
     return true;
   };
+
+  const resetForm = () => {
+    const prefill = getInitialPrefill?.();
+    form.value = {
+      code: '',
+      category_id: '',
+      category_detail_id: '',
+      user_id: resolveActiveBorrowingUserId(),
+      maintained_at: new Date().toISOString().split('T')[0],
+      cost: 0,
+      subject_problem: prefill?.problemNote ? String(prefill.problemNote) : '',
+      action_solution: '',
+      condition: 'tidak_berubah',
+      attachment_problem: null,
+      attachment_problem_name: '',
+      attachment_solution: null,
+      attachment_solution_name: '',
+    };
+    errors.value = {};
+    if (prefill?.attachment instanceof File) {
+      setAttachment('problem', prefill.attachment);
+    }
+  };
+
+  watch(
+    () => getAsset()?.id,
+    (newId) => {
+      if (newId) {
+        resetForm();
+        void ensureFormOptionsLoaded();
+      }
+    },
+    { immediate: true }
+  );
+
+  watch(
+    () => resolveActiveBorrowingUserId(),
+    (activeUserId) => {
+      if (activeUserId !== '' && !form.value.user_id) {
+        form.value.user_id = activeUserId;
+      }
+    },
+    { immediate: true }
+  );
 
   const viewAttachment = (kind: AttachmentKind) => {
     const file = kind === 'problem' ? form.value.attachment_problem : form.value.attachment_solution;
