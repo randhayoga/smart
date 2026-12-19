@@ -592,6 +592,106 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
         vi.unstubAllGlobals();
       }
     });
+
+    it('shows Auto-OK Preventive toggle when post-condition is bagus and schedule falls within 7-day/overdue window and submits auto_ok_preventive=1', async () => {
+      setI18nLanguage('en');
+      resetCorrectiveMaintenanceFormCache();
+
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          users: [{ id: 42, name: 'Budi Santoso' }],
+          categories: [],
+        }),
+      }));
+
+      try {
+        const wrapper = mount(ScanCorrectiveMaintenanceTab, {
+          props: {
+            asset: {
+              ...mockAsset,
+              condition: 'rusak',
+              lot_organizer: 'CFS',
+              preventive_maintenance_schedules_summary: [
+                {
+                  id: 5,
+                  schedule_id: 5,
+                  interval_value: 1,
+                  interval_unit: 'month',
+                  due_day: 20,
+                  due_month: null,
+                  instruction: null,
+                  reminder_days_before: 3,
+                  is_active: true,
+                  last_performed_at: '2026-12-10T10:00:00+07:00',
+                  last_result: 'not_ok',
+                  next_due_at: '2026-12-20T00:00:00+07:00',
+                  next_due_at_formatted: '20-12-2026',
+                  due_state: 'paused',
+                },
+              ],
+            },
+            users: [{ id: 42, name: 'Budi Santoso' }],
+          },
+          global: { plugins: [i18n] },
+        });
+
+        await flushPromises();
+
+        const dateInput = wrapper.find('input[type="date"]');
+        await dateInput.setValue('2026-12-15');
+
+        // Condition starts as tidak_berubah on a rusak asset -> toggle must be hidden
+        expect(wrapper.find('[data-testid="auto-ok-preventive-card"]').exists()).toBe(false);
+
+        // Select 'Good' condition via DropdownMenuItem or trigger
+        const condBtn = wrapper.findAll('button').find((b) => b.text().includes('Unchanged'))!;
+        await condBtn.trigger('click');
+        await flushPromises();
+        const goodItem = wrapper.findAll('[role="menuitem"]').find((m) => m.text().includes('Good'));
+        if (goodItem) {
+          await goodItem.trigger('click');
+        } else {
+          // Fallback when menu portal isn't open in happy-dom: directly click menuitem in body if teleported
+          const bodyItems = Array.from(document.body.querySelectorAll('[role="menuitem"]'));
+          const bodyGood = bodyItems.find((el) => el.textContent?.includes('Good')) as HTMLElement | undefined;
+          bodyGood?.click();
+        }
+        await flushPromises();
+
+        expect(wrapper.find('[data-testid="auto-ok-preventive-card"]').exists()).toBe(true);
+        expect(wrapper.text()).toContain('Auto-OK Preventive Maintenance');
+        expect(wrapper.text()).toContain('Automatically mark eligible preventive schedules as OK.');
+        expect(wrapper.text()).toContain('20-12-2026');
+
+        const toggleSwitch = wrapper.find('[data-testid="auto-ok-preventive-switch"]');
+        expect(toggleSwitch.classes()).toContain('data-[state=checked]:bg-[#66BB6A]');
+        expect(toggleSwitch.attributes('data-state')).toBe('unchecked');
+        await toggleSwitch.trigger('click');
+        await flushPromises();
+        expect(toggleSwitch.attributes('data-state')).toBe('checked');
+
+        const textareas = wrapper.findAll('textarea');
+        await textareas[0].setValue('Power supply rusak');
+        await textareas[1].setValue('Diganti baru dan normal');
+
+        const submitBtn = wrapper.findAll('button').find((b) => b.text().includes('Save Corrective'))!;
+        await submitBtn.trigger('click');
+
+        expect(mockRouterPost).toHaveBeenCalledWith(
+          `/smart/stock-management/assets/${mockAsset.id}/corrective-maintenances`,
+          expect.objectContaining({
+            condition: 'bagus',
+            maintained_at: '2026-12-15',
+            auto_ok_preventive: 1,
+          }),
+          expect.anything()
+        );
+        wrapper.unmount();
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
   });
 
   describe('Serial Number and Warranty Date Parity', () => {

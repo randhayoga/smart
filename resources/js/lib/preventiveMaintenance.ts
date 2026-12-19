@@ -228,3 +228,88 @@ export function getPreventiveMaintenanceDueCardClass(state: PreventiveMaintenanc
       return 'border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300';
   }
 }
+
+function parseLocalCalendarDate(value: string | null | undefined): Date | null {
+  if (!value) return null;
+  const trimmed = String(value).trim();
+
+  const ymd = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  if (ymd) {
+    return new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3]));
+  }
+
+  const dmy = /^(\d{2})-(\d{2})-(\d{4})$/.exec(trimmed);
+  if (dmy) {
+    return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]));
+  }
+
+  const parsed = new Date(trimmed);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+}
+
+function advanceClampedMonth(anchor: Date, monthsToAdd: number, targetDay: number): Date {
+  const shifted = new Date(anchor.getFullYear(), anchor.getMonth() + monthsToAdd, 1);
+  const daysInMonth = new Date(shifted.getFullYear(), shifted.getMonth() + 1, 0).getDate();
+  const clampedDay = Math.min(Math.max(1, Math.min(30, targetDay)), daysInMonth);
+  return new Date(shifted.getFullYear(), shifted.getMonth(), clampedDay);
+}
+
+function computePreviousDueStart(
+  dueDate: Date,
+  intervalValue: number,
+  intervalUnit: PreventiveMaintenanceIntervalUnit | string,
+  dueDay?: number | null
+): Date {
+  const val = Math.max(1, Number(intervalValue || 1));
+  if (intervalUnit === 'day') {
+    return new Date(dueDate.getFullYear(), dueDate.getMonth(), dueDate.getDate() - val);
+  }
+  if (intervalUnit === 'week') {
+    return new Date(dueDate.getFullYear(), dueDate.getMonth(), dueDate.getDate() - val * 7);
+  }
+  return advanceClampedMonth(dueDate, -val, dueDay ?? dueDate.getDate());
+}
+
+/**
+ * Determine whether a schedule qualifies for Auto-OK when a corrective maintenance
+ * is performed on `maintainedAt` (within 7 days before due date or any time after,
+ * and strictly inside the active schedule cycle).
+ */
+export function isScheduleEligibleForCorrectiveAutoOk(
+  summary: Pick<
+    PreventiveMaintenanceScheduleSummary,
+    'interval_value' | 'interval_unit' | 'due_day' | 'next_due_at' | 'next_due_at_formatted' | 'is_active'
+  >,
+  maintainedAt: string | null | undefined
+): boolean {
+  if (summary.is_active === false) return false;
+
+  const maintainedDate = parseLocalCalendarDate(maintainedAt);
+  const dueDate =
+    parseLocalCalendarDate(summary.next_due_at_formatted) ??
+    parseLocalCalendarDate(summary.next_due_at);
+
+  if (!maintainedDate || !dueDate) return false;
+
+  const windowStart = new Date(dueDate.getFullYear(), dueDate.getMonth(), dueDate.getDate() - 7);
+  const previousDueStart = computePreviousDueStart(
+    dueDate,
+    summary.interval_value,
+    summary.interval_unit,
+    summary.due_day
+  );
+
+  return (
+    maintainedDate.getTime() >= windowStart.getTime() &&
+    maintainedDate.getTime() > previousDueStart.getTime()
+  );
+}
+
+export function getEligibleSchedulesForCorrectiveAutoOk(
+  summaries: PreventiveMaintenanceScheduleSummary[],
+  maintainedAt: string | null | undefined
+): PreventiveMaintenanceScheduleSummary[] {
+  if (!Array.isArray(summaries) || summaries.length === 0) return [];
+  return summaries.filter((summary) => isScheduleEligibleForCorrectiveAutoOk(summary, maintainedAt));
+}

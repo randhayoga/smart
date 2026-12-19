@@ -582,5 +582,8 @@ export default {
     scopeTypeBadge: 'Dari Jenis',
     scopeAssetBadge: 'Khusus Aset',
     savePreventive: 'Simpan Preventif',
+    autoOkFromCorrectiveTitle: 'Auto-OK Perawatan Preventif',
+    autoOkFromCorrectiveDescription: 'Otomatis tandai jadwal preventif yang memenuhi syarat sebagai OK.',
+    autoOkEligibleFrequencies: 'Frekuensi yang memenuhi syarat',
   },
 };

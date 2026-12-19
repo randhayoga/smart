@@ -17,6 +17,7 @@ import {
 } from '@/Components/ui/dropdown-menu';
 import Combobox from '@/Components/Combobox.vue';
 import CurrencyInput from '@/Components/CurrencyInput.vue';
+import CorrectiveAutoOkPreventiveToggle from '@/Pages/Smart/Admin/PreventiveMaintenance/Components/CorrectiveAutoOkPreventiveToggle.vue';
 import {
   useCorrectiveMaintenanceForm,
   type AttachmentKind,
@@ -49,6 +50,8 @@ const {
   availableUsers,
   availableCategories,
   availableCategoryDetails,
+  eligibleAutoOkSchedules,
+  canAutoOkPreventive,
   resetForm: baseResetForm,
   setAttachment,
   viewAttachment,
@@ -362,6 +365,14 @@ defineExpose({
         </FieldContent>
         <FieldError v-if="errors.action_solution">{{ errors.action_solution }}</FieldError>
       </Field>
+    </div>
+
+    <!-- Optional Auto-OK Preventive Maintenance Toggle (spans full width below columns) -->
+    <div v-if="canAutoOkPreventive" class="md:col-span-2">
+      <CorrectiveAutoOkPreventiveToggle
+        v-model="form.auto_ok_preventive"
+        :schedules="eligibleAutoOkSchedules"
+      />
     </div>
   </div>
 </template>

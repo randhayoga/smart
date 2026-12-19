@@ -111,4 +111,19 @@ class PreventiveMaintenanceSchedule extends Model
             $this->due_day
         );
     }
+
+    /**
+     * Determine whether a corrective maintenance on $maintainedAt qualifies this schedule for auto-OK.
+     */
+    public function isEligibleForCorrectiveAutoOk(Carbon $maintainedAt, Carbon $currentNextDueAt): bool
+    {
+        $unit = PreventiveMaintenanceIntervalUnit::from($this->interval_unit);
+
+        return $unit->isEligibleForCorrectiveAutoOk(
+            $maintainedAt,
+            $currentNextDueAt,
+            (int) $this->interval_value,
+            $this->due_day
+        );
+    }
 }

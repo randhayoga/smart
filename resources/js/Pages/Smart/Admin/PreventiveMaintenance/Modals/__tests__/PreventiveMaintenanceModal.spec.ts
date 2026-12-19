@@ -382,4 +382,51 @@ describe('PreventiveMaintenanceModal & FormBody Tests', () => {
       openSpy.mockRestore();
     }
   });
+
+  it('immediately updates displayed condition to Damaged in modal header when saved as rusak on a row using asset_condition', async () => {
+    setI18nLanguage('en');
+    (axios.get as any).mockResolvedValueOnce({ data: { summary: sampleSummaryWithChecklist } });
+    (axios.post as any).mockResolvedValueOnce({
+      data: {
+        preventive_maintenance: { id: 99, result: 'not_ok', note: 'Damaged fan' },
+        asset_condition: 'rusak',
+        prompt_corrective_maintenance: true,
+        summary: sampleSummaryWithChecklist,
+        lifecycles: sampleLifecycles,
+      },
+    });
+
+    const rowAsset = {
+      ...sampleAsset,
+      asset_condition: 'bagus',
+    };
+    delete (rowAsset as any).condition;
+
+    const wrapper = mount(PreventiveMaintenanceModal, {
+      props: {
+        open: true,
+        asset: rowAsset,
+        initialScheduleId: 11,
+      },
+      global: {
+        plugins: [i18n],
+        stubs: { Teleport: true },
+      },
+    });
+    await flushPromises();
+
+    expect(wrapper.text()).toMatch(/Condition:\s*Good/);
+
+    await wrapper.findAll('button').find((b) => b.text().trim() === 'Not OK')!.trigger('click');
+    await wrapper.find('textarea').setValue('Damaged fan');
+    const vm = wrapper.vm as any;
+    vm.condition = 'rusak';
+
+    await wrapper.findAll('button').find((b) => b.text().trim() === 'Save Preventive')!.trigger('click');
+    await flushPromises();
+
+    expect(wrapper.text()).toMatch(/Condition:\s*Damaged/);
+    expect(wrapper.text()).not.toMatch(/Condition:\s*Good/);
+    expect(rowAsset.asset_condition).toBe('rusak');
+  });
 });

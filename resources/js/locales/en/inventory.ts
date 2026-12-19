@@ -582,5 +582,8 @@ export default {
     scopeTypeBadge: 'From Type',
     scopeAssetBadge: 'Asset-Specific',
     savePreventive: 'Save Preventive',
+    autoOkFromCorrectiveTitle: 'Auto-OK Preventive Maintenance',
+    autoOkFromCorrectiveDescription: 'Automatically mark eligible preventive schedules as OK.',
+    autoOkEligibleFrequencies: 'Eligible frequencies',
   },
 };

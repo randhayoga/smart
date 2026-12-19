@@ -18,6 +18,7 @@ import {
 } from '@/Components/ui/dropdown-menu';
 import Combobox from '@/Components/Combobox.vue';
 import CurrencyInput from '@/Components/CurrencyInput.vue';
+import CorrectiveAutoOkPreventiveToggle from '@/Pages/Smart/Admin/PreventiveMaintenance/Components/CorrectiveAutoOkPreventiveToggle.vue';
 import { compressImageIfNeeded } from '@/utils/imageCompressor';
 import {
   useCorrectiveMaintenanceForm,
@@ -52,6 +53,8 @@ const {
   availableUsers,
   availableCategories,
   availableCategoryDetails,
+  eligibleAutoOkSchedules,
+  canAutoOkPreventive,
   setAttachment,
   viewAttachment,
   submitForm,
@@ -228,6 +231,14 @@ const handleDeleteAttachment = (kind: AttachmentKind) => {
         </FieldContent>
         <FieldError v-if="errors.maintained_at">{{ errors.maintained_at }}</FieldError>
       </Field>
+
+      <!-- Optional Auto-OK Preventive Maintenance Toggle -->
+      <CorrectiveAutoOkPreventiveToggle
+        v-if="canAutoOkPreventive"
+        v-model="form.auto_ok_preventive"
+        :schedules="eligibleAutoOkSchedules"
+        compact
+      />
 
       <!-- 7. Cost -->
       <Field :data-invalid="!!errors.cost || undefined">

@@ -75,7 +75,7 @@ export function usePreventiveMaintenanceForm(
   );
 
   const isAlreadyDamaged = computed(() => {
-    const cond = getAsset()?.condition;
+    const cond = getAsset()?.asset_condition || getAsset()?.condition;
     return cond === 'rusak' || cond === 'ditandai_rusak_total';
   });
 

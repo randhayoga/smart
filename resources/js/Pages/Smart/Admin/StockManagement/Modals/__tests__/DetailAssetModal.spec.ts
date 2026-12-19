@@ -4,6 +4,7 @@ import { ref } from 'vue';
 import DetailAssetModal from '../DetailAssetModal.vue';
 import CorrectiveMaintenanceHistoryTab from '../CorrectiveMaintenanceHistoryTab.vue';
 import { useCorrectiveMaintenanceForm, resetCorrectiveMaintenanceFormCache } from '@/composables/useCorrectiveMaintenanceForm';
+import { isScheduleEligibleForCorrectiveAutoOk } from '@/lib/preventiveMaintenance';
 import { i18n, setI18nLanguage } from '@/locales';
 
 vi.mock('@inertiajs/vue3', async (importOriginal) => {
@@ -931,6 +932,108 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
         await flushPromises();
 
         expect(composableApi!.form.value.user_id).toBe(42);
+        wrapper.unmount();
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('computes Auto-OK preventive schedule eligibility across 7-day boundary, overdue, and short-interval guards', () => {
+      const monthly = {
+        interval_value: 1,
+        interval_unit: 'month' as const,
+        due_day: 15,
+        next_due_at: '2026-12-15T00:00:00+07:00',
+        next_due_at_formatted: '15-12-2026',
+        is_active: true,
+      };
+      expect(isScheduleEligibleForCorrectiveAutoOk(monthly, '2026-12-07')).toBe(false);
+      expect(isScheduleEligibleForCorrectiveAutoOk(monthly, '2026-12-08')).toBe(true);
+      expect(isScheduleEligibleForCorrectiveAutoOk(monthly, '2026-12-15')).toBe(true);
+      expect(isScheduleEligibleForCorrectiveAutoOk(monthly, '2026-12-25')).toBe(true);
+
+      const weekly = {
+        interval_value: 1,
+        interval_unit: 'week' as const,
+        due_day: null,
+        next_due_at: '2026-12-20T00:00:00+07:00',
+        next_due_at_formatted: '20-12-2026',
+        is_active: true,
+      };
+      expect(isScheduleEligibleForCorrectiveAutoOk(weekly, '2026-12-13')).toBe(false);
+      expect(isScheduleEligibleForCorrectiveAutoOk(weekly, '2026-12-14')).toBe(true);
+
+      const daily = {
+        interval_value: 1,
+        interval_unit: 'day' as const,
+        due_day: null,
+        next_due_at: '2026-12-20T00:00:00+07:00',
+        next_due_at_formatted: '20-12-2026',
+        is_active: true,
+      };
+      expect(isScheduleEligibleForCorrectiveAutoOk(daily, '2026-12-19')).toBe(false);
+      expect(isScheduleEligibleForCorrectiveAutoOk(daily, '2026-12-20')).toBe(true);
+    });
+
+    it('exposes eligibleAutoOkSchedules only when post-condition is bagus and resets auto_ok_preventive when ineligible', async () => {
+      resetCorrectiveMaintenanceFormCache();
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          users: [{ id: 42, name: 'Budi (245382)' }],
+          categories: [],
+          preventive_maintenance_summaries: [
+            {
+              id: 10,
+              schedule_id: 10,
+              interval_value: 1,
+              interval_unit: 'month',
+              due_day: 15,
+              due_month: null,
+              instruction: null,
+              reminder_days_before: 3,
+              is_active: true,
+              last_performed_at: null,
+              last_result: 'not_ok',
+              next_due_at: '2026-12-15T00:00:00+07:00',
+              next_due_at_formatted: '15-12-2026',
+            },
+          ],
+        }),
+      }));
+
+      try {
+        const assetRef = ref<any>({ id: 99, condition: 'rusak', lot_organizer: 'CFS' });
+        let composableApi: ReturnType<typeof useCorrectiveMaintenanceForm> | null = null;
+        const Harness = {
+          template: '<div />',
+          setup() {
+            composableApi = useCorrectiveMaintenanceForm(
+              () => assetRef.value,
+              () => [{ id: 42, name: 'Budi (245382)' }],
+              () => {}
+            );
+            return {};
+          },
+        };
+
+        const wrapper = mount(Harness, { global: { plugins: [i18n] } });
+        await flushPromises();
+
+        composableApi!.form.value.maintained_at = '2026-12-12';
+        expect(composableApi!.canAutoOkPreventive.value).toBe(false);
+
+        composableApi!.form.value.condition = 'bagus';
+        await flushPromises();
+        expect(composableApi!.canAutoOkPreventive.value).toBe(true);
+        expect(composableApi!.form.value.auto_ok_preventive).toBe(false);
+
+        composableApi!.form.value.auto_ok_preventive = true;
+        composableApi!.form.value.condition = 'rusak';
+        await flushPromises();
+        expect(composableApi!.canAutoOkPreventive.value).toBe(false);
+        expect(composableApi!.form.value.auto_ok_preventive).toBe(false);
+
         wrapper.unmount();
       } finally {
         vi.unstubAllGlobals();

@@ -527,4 +527,221 @@ class PreventiveMaintenanceTest extends TestCase
 
         Carbon::setTestNow();
     }
+
+    public function test_corrective_maintenance_auto_oks_only_eligible_schedules_when_toggled_on_and_condition_is_bagus(): void
+    {
+        Carbon::setTestNow(Carbon::create(2026, 12, 10, 10, 0, 0));
+
+        $checklistItem = PreventiveMaintenanceChecklistItem::create([
+            'schedule_id' => $this->monthlySchedule->id,
+            'label' => 'Cek Voltase',
+            'sort_order' => 0,
+            'is_active' => true,
+        ]);
+
+        // Asset is marked rusak by PM
+        $this->pdgrAsset->update(['condition' => 'rusak']);
+
+        // 1. Monthly schedule due on Dec 15 (5 days from Dec 10 -> within 7-day window -> ELIGIBLE)
+        AssetPreventiveMaintenanceStatus::where('asset_id', $this->pdgrAsset->id)
+            ->where('schedule_id', $this->monthlySchedule->id)
+            ->update([
+                'last_result' => 'not_ok',
+                'next_due_at' => Carbon::create(2026, 12, 15, 0, 0, 0),
+            ]);
+
+        // 2. Yearly schedule due on Dec 30 (20 days from Dec 10 -> outside 7-day window -> NOT ELIGIBLE)
+        $yearlySchedule = PreventiveMaintenanceSchedule::create([
+            'type_id' => $this->pdgrType->id,
+            'interval_unit' => 'month',
+            'interval_value' => 12,
+            'due_day' => 30,
+            'due_month' => 12,
+            'reminder_days_before' => 7,
+            'is_active' => true,
+        ]);
+        AssetPreventiveMaintenanceStatus::create([
+            'asset_id' => $this->pdgrAsset->id,
+            'schedule_id' => $yearlySchedule->id,
+            'next_due_at' => Carbon::create(2026, 12, 30, 0, 0, 0),
+        ]);
+
+        // 3. Weekly asset-specific schedule due on Dec 14 (4 days from Dec 10 -> inside 7-day & current cycle -> ELIGIBLE)
+        $weeklySchedule = PreventiveMaintenanceSchedule::create([
+            'asset_id' => $this->pdgrAsset->id,
+            'interval_unit' => 'week',
+            'interval_value' => 1,
+            'reminder_days_before' => 1,
+            'is_active' => true,
+        ]);
+        AssetPreventiveMaintenanceStatus::create([
+            'asset_id' => $this->pdgrAsset->id,
+            'schedule_id' => $weeklySchedule->id,
+            'last_result' => 'not_ok',
+            'next_due_at' => Carbon::create(2026, 12, 14, 0, 0, 0),
+        ]);
+
+        // 4. Daily asset-specific schedule due on Dec 15 (within 7 days, but previousDueStart is Dec 14 -> NOT ELIGIBLE)
+        $dailyFutureSchedule = PreventiveMaintenanceSchedule::create([
+            'asset_id' => $this->pdgrAsset->id,
+            'interval_unit' => 'day',
+            'interval_value' => 1,
+            'reminder_days_before' => 0,
+            'is_active' => true,
+        ]);
+        AssetPreventiveMaintenanceStatus::create([
+            'asset_id' => $this->pdgrAsset->id,
+            'schedule_id' => $dailyFutureSchedule->id,
+            'next_due_at' => Carbon::create(2026, 12, 15, 0, 0, 0),
+        ]);
+
+        // Verify form_options endpoint returns PM summaries for this asset
+        $this->actingAs($this->organizerUser)
+            ->getJson("/smart/stock-management/assets/{$this->pdgrAsset->id}/corrective-maintenances?scope=form_options&include_users=0&include_categories=0")
+            ->assertOk()
+            ->assertJsonCount(4, 'preventive_maintenance_summaries');
+
+        // Submit Corrective Maintenance with auto_ok_preventive = true and condition = bagus
+        $cmRes = $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/corrective-maintenances",
+            [
+                'maintained_at' => '2026-12-10',
+                'cost' => 250000,
+                'subject_problem' => 'Modul rusak saat PM',
+                'action_solution' => 'Perbaikan modul dan kalibrasi',
+                'condition' => 'bagus',
+                'auto_ok_preventive' => true,
+            ]
+        );
+
+        $cmRes->assertCreated();
+        $autoOkIds = $cmRes->json('auto_ok_schedule_ids');
+        $this->assertEqualsCanonicalizing([$this->monthlySchedule->id, $weeklySchedule->id], $autoOkIds);
+
+        $cmRecord = AssetCorrectiveMaintenance::where('asset_id', $this->pdgrAsset->id)->latest('id')->firstOrFail();
+
+        // Monthly schedule advanced to Jan 15, recorded OK PM + checklist item + lifecycle
+        $monthlyStatus = AssetPreventiveMaintenanceStatus::where('asset_id', $this->pdgrAsset->id)
+            ->where('schedule_id', $this->monthlySchedule->id)
+            ->firstOrFail();
+        $this->assertEquals('ok', $monthlyStatus->last_result);
+        $this->assertEquals('2027-01-15', $monthlyStatus->next_due_at->format('Y-m-d'));
+
+        $monthlyPm = AssetPreventiveMaintenance::findOrFail($monthlyStatus->last_preventive_maintenance_id);
+        $this->assertEquals($cmRecord->id, $monthlyPm->corrective_maintenance_id);
+        $this->assertEquals('ok', $monthlyPm->result);
+        $this->assertDatabaseHas('asset_preventive_maintenance_items', [
+            'preventive_maintenance_id' => $monthlyPm->id,
+            'checklist_item_id' => $checklistItem->id,
+            'result' => 'ok',
+        ]);
+
+        // Weekly schedule advanced to Dec 21
+        $weeklyStatus = AssetPreventiveMaintenanceStatus::where('asset_id', $this->pdgrAsset->id)
+            ->where('schedule_id', $weeklySchedule->id)
+            ->firstOrFail();
+        $this->assertEquals('ok', $weeklyStatus->last_result);
+        $this->assertEquals('2026-12-21', $weeklyStatus->next_due_at->format('Y-m-d'));
+
+        // Yearly and future Daily schedules remain untouched
+        $yearlyStatus = AssetPreventiveMaintenanceStatus::where('asset_id', $this->pdgrAsset->id)
+            ->where('schedule_id', $yearlySchedule->id)
+            ->firstOrFail();
+        $this->assertNull($yearlyStatus->last_result);
+        $this->assertEquals('2026-12-30', $yearlyStatus->next_due_at->format('Y-m-d'));
+
+        $dailyStatus = AssetPreventiveMaintenanceStatus::where('asset_id', $this->pdgrAsset->id)
+            ->where('schedule_id', $dailyFutureSchedule->id)
+            ->firstOrFail();
+        $this->assertNull($dailyStatus->last_result);
+        $this->assertEquals('2026-12-15', $dailyStatus->next_due_at->format('Y-m-d'));
+
+        Carbon::setTestNow();
+    }
+
+    public function test_corrective_maintenance_does_not_auto_ok_when_toggled_off_or_condition_remains_rusak_or_outside_window(): void
+    {
+        Carbon::setTestNow(Carbon::create(2026, 12, 20, 10, 0, 0));
+
+        // Schedule is overdue (due Dec 15) and asset is rusak
+        $this->pdgrAsset->update(['condition' => 'rusak']);
+        AssetPreventiveMaintenanceStatus::where('asset_id', $this->pdgrAsset->id)
+            ->where('schedule_id', $this->monthlySchedule->id)
+            ->update([
+                'last_result' => 'not_ok',
+                'next_due_at' => Carbon::create(2026, 12, 15, 0, 0, 0),
+            ]);
+
+        // 1. Toggle OFF even though condition becomes bagus & overdue -> must NOT auto-OK
+        $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/corrective-maintenances",
+            [
+                'maintained_at' => '2026-12-20',
+                'cost' => 100000,
+                'subject_problem' => 'Perbaikan',
+                'action_solution' => 'Selesai',
+                'condition' => 'bagus',
+                'auto_ok_preventive' => false,
+            ]
+        )->assertCreated()->assertJsonPath('auto_ok_schedule_ids', []);
+
+        $status = AssetPreventiveMaintenanceStatus::where('asset_id', $this->pdgrAsset->id)
+            ->where('schedule_id', $this->monthlySchedule->id)
+            ->firstOrFail();
+        $this->assertEquals('not_ok', $status->last_result);
+        $this->assertEquals('2026-12-15', $status->next_due_at->format('Y-m-d'));
+
+        // 2. Toggle ON, but condition ends as rusak -> must NOT auto-OK
+        $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/corrective-maintenances",
+            [
+                'maintained_at' => '2026-12-20',
+                'cost' => 50000,
+                'subject_problem' => 'Masih bermasalah',
+                'action_solution' => 'Menunggu part',
+                'condition' => 'rusak',
+                'auto_ok_preventive' => true,
+            ]
+        )->assertCreated()->assertJsonPath('auto_ok_schedule_ids', []);
+
+        $status->refresh();
+        $this->assertEquals('not_ok', $status->last_result);
+        $this->assertEquals('2026-12-15', $status->next_due_at->format('Y-m-d'));
+
+        // 3. Toggle ON with condition bagus, but maintained_at is 8 days before due (2026-12-07 vs 2026-12-15) -> NOT eligible
+        $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/corrective-maintenances",
+            [
+                'maintained_at' => '2026-12-07',
+                'cost' => 50000,
+                'subject_problem' => 'Perbaikan awal',
+                'action_solution' => 'Selesai lebih awal',
+                'condition' => 'bagus',
+                'auto_ok_preventive' => true,
+            ]
+        )->assertCreated()->assertJsonPath('auto_ok_schedule_ids', []);
+
+        $status->refresh();
+        $this->assertEquals('not_ok', $status->last_result);
+        $this->assertEquals('2026-12-15', $status->next_due_at->format('Y-m-d'));
+
+        // 4. Toggle ON with condition bagus and maintained_at at exact 7-day boundary (2026-12-08) -> ELIGIBLE
+        $this->actingAs($this->organizerUser)->postJson(
+            "/smart/stock-management/assets/{$this->pdgrAsset->id}/corrective-maintenances",
+            [
+                'maintained_at' => '2026-12-08',
+                'cost' => 50000,
+                'subject_problem' => 'Perbaikan batas 7 hari',
+                'action_solution' => 'Selesai',
+                'condition' => 'bagus',
+                'auto_ok_preventive' => true,
+            ]
+        )->assertCreated()->assertJsonPath('auto_ok_schedule_ids', [$this->monthlySchedule->id]);
+
+        $status->refresh();
+        $this->assertEquals('ok', $status->last_result);
+        $this->assertEquals('2027-01-15', $status->next_due_at->format('Y-m-d'));
+
+        Carbon::setTestNow();
+    }
 }

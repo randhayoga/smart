@@ -89,7 +89,10 @@ const showRequiredMarker = computed(
   () => (activeTab.value === 'record' && !promptCorrectiveId.value) || activeTab.value === 'corrective'
 );
 
-const assetConditionValue = computed(() => props.asset?.asset_condition || props.asset?.condition || '');
+const localAssetCondition = ref<string | null>(null);
+const assetConditionValue = computed(
+  () => localAssetCondition.value || props.asset?.asset_condition || props.asset?.condition || ''
+);
 const assetConditionDisplay = computed(() => getConditionLabel(assetConditionValue.value, t, te) || '-');
 
 const fetchSummary = async () => {
@@ -150,8 +153,14 @@ const {
     } else {
       hasLoadedLifecycles.value = false;
     }
-    if (props.asset && payload.asset_condition) {
-      props.asset.condition = payload.asset_condition;
+    if (payload.asset_condition) {
+      localAssetCondition.value = payload.asset_condition;
+      if (props.asset) {
+        props.asset.condition = payload.asset_condition;
+        if ('asset_condition' in props.asset) {
+          props.asset.asset_condition = payload.asset_condition;
+        }
+      }
     }
     emit('saved');
 
@@ -172,6 +181,7 @@ watch(
   ([isOpen]) => {
     if (isOpen) {
       activeTab.value = 'record';
+      localAssetCondition.value = null;
       promptCorrectiveId.value = null;
       promptCorrectivePrefill.value = null;
       hasLoadedLifecycles.value = false;
@@ -323,7 +333,7 @@ const handleCorrectiveSaved = () => {
             <CorrectiveMaintenanceTab
               v-else-if="activeTab === 'corrective'"
               ref="correctiveTabRef"
-              :asset="{ id: asset.asset_id || asset.id, condition: asset.condition || 'rusak', organizer: asset.organizer_name }"
+              :asset="{ id: asset.asset_id || asset.id, condition: assetConditionValue || 'rusak', organizer: asset.organizer_name }"
               :preventive-maintenance-id="promptCorrectiveId"
               :initial-problem="promptCorrectivePrefill?.problemNote ?? null"
               :initial-problem-attachment="promptCorrectivePrefill?.attachment ?? null"

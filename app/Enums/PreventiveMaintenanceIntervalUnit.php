@@ -35,6 +35,45 @@ enum PreventiveMaintenanceIntervalUnit: string
     }
 
     /**
+     * Compute the start of the current schedule cycle (previous due date) from the current next due date.
+     */
+    public function computePreviousDueStart(
+        Carbon $currentNextDueAt,
+        int $intervalValue,
+        ?int $dueDay = null
+    ): Carbon {
+        $dueDayStart = $currentNextDueAt->copy()->startOfDay();
+
+        return match ($this) {
+            self::DAY => $dueDayStart->copy()->subDays($intervalValue),
+            self::WEEK => $dueDayStart->copy()->subWeeks($intervalValue),
+            self::MONTH => $this->advanceMonthAnchor(
+                $dueDayStart,
+                -$intervalValue,
+                max(1, min(30, $dueDay ?? (int) $dueDayStart->day))
+            ),
+        };
+    }
+
+    /**
+     * Determine whether a corrective maintenance performed on $maintainedAt falls within
+     * 7 days before $currentNextDueAt or any time on/after it (and within the active cycle).
+     */
+    public function isEligibleForCorrectiveAutoOk(
+        Carbon $maintainedAt,
+        Carbon $currentNextDueAt,
+        int $intervalValue,
+        ?int $dueDay = null
+    ): bool {
+        $maintainedDay = $maintainedAt->copy()->startOfDay();
+        $dueDayStart = $currentNextDueAt->copy()->startOfDay();
+        $windowStart = $dueDayStart->copy()->subDays(7);
+        $previousDueStart = $this->computePreviousDueStart($dueDayStart, $intervalValue, $dueDay);
+
+        return $maintainedDay->gte($windowStart) && $maintainedDay->gt($previousDueStart);
+    }
+
+    /**
      * Compute the next due timestamp after a preventive maintenance check is performed.
      */
     public function computeNextDueAtAfterCompletion(
@@ -46,17 +85,13 @@ enum PreventiveMaintenanceIntervalUnit: string
     ): Carbon {
         $performedDay = $performedAt->copy()->startOfDay();
         $dueDayStart = $currentNextDueAt->copy()->startOfDay();
+        $previousDueStart = $this->computePreviousDueStart($dueDayStart, $intervalValue, $dueDay);
+
+        if ($performedDay->lte($previousDueStart)) {
+            return $dueDayStart;
+        }
 
         if ($this !== self::MONTH) {
-            $previousDueStart = match ($this) {
-                self::DAY => $dueDayStart->copy()->subDays($intervalValue),
-                self::WEEK => $dueDayStart->copy()->subWeeks($intervalValue),
-            };
-
-            if ($performedDay->lte($previousDueStart)) {
-                return $dueDayStart;
-            }
-
             $candidate = match ($this) {
                 self::DAY => $dueDayStart->copy()->addDays($intervalValue),
                 self::WEEK => $dueDayStart->copy()->addWeeks($intervalValue),
@@ -73,12 +108,6 @@ enum PreventiveMaintenanceIntervalUnit: string
         }
 
         $targetDay = max(1, min(30, $dueDay ?? (int) $dueDayStart->day));
-        $previousDueStart = $this->advanceMonthAnchor($dueDayStart, -$intervalValue, $targetDay);
-
-        if ($performedDay->lte($previousDueStart)) {
-            return $dueDayStart;
-        }
-
         $candidate = $this->advanceMonthAnchor($dueDayStart, $intervalValue, $targetDay);
 
         while ($candidate->lte($performedDay)) {

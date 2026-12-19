@@ -2,6 +2,10 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { router } from '@inertiajs/vue3';
 import { toast } from 'vue-sonner';
+import {
+  getEligibleSchedulesForCorrectiveAutoOk,
+  type PreventiveMaintenanceScheduleSummary,
+} from '@/lib/preventiveMaintenance';
 
 export interface UserOption {
   id: number | string;
@@ -51,6 +55,7 @@ export function useCorrectiveMaintenanceForm(
   const isSubmitting = ref(false);
   const fetchedUsers = ref<UserOption[]>(cachedUsers || []);
   const fetchedCategories = ref<CategoryOption[]>([]);
+  const pmSummaries = ref<PreventiveMaintenanceScheduleSummary[]>([]);
   const errors = ref<Record<string, string>>({});
 
   const form = ref({
@@ -63,6 +68,7 @@ export function useCorrectiveMaintenanceForm(
     subject_problem: '',
     action_solution: '',
     condition: 'tidak_berubah',
+    auto_ok_preventive: false,
     attachment_problem: null as File | null,
     attachment_problem_name: '',
     attachment_solution: null as File | null,
@@ -82,9 +88,19 @@ export function useCorrectiveMaintenanceForm(
 
     const propUsers = getPropUsers();
     const needsUsers = !(Array.isArray(propUsers) && propUsers.length > 0) && !(cachedUsers && cachedUsers.length > 0);
-    const hasCachedCats = cachedCategoriesByOrganizer.has(orgKey);
+    const needsCategories = !cachedCategoriesByOrganizer.has(orgKey);
 
-    if (!needsUsers && hasCachedCats) {
+    const inlinePmSummaries = Array.isArray(asset?.preventive_maintenance_schedules_summary)
+      ? asset.preventive_maintenance_schedules_summary
+      : null;
+    if (inlinePmSummaries !== null) {
+      pmSummaries.value = inlinePmSummaries;
+    } else if (asset?.has_preventive_maintenance_schedules === false) {
+      pmSummaries.value = [];
+    }
+    const needsPm = inlinePmSummaries === null && asset?.has_preventive_maintenance_schedules !== false;
+
+    if (!needsUsers && !needsCategories && !needsPm) {
       if (cachedUsers) fetchedUsers.value = cachedUsers;
       fetchedCategories.value = cachedCategoriesByOrganizer.get(orgKey) || [];
       return;
@@ -94,47 +110,74 @@ export function useCorrectiveMaintenanceForm(
       return;
     }
 
-    if (!activeCategoryPromises.has(orgKey) || (needsUsers && !activeFetchUsersPromise)) {
-      const fetchPromise = (async () => {
-        try {
-          const res = await fetch(
-            `/smart/stock-management/assets/${targetAssetId}/corrective-maintenances?scope=form_options&include_users=${needsUsers ? '1' : '0'}`,
-            {
-              headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+    if (needsCategories || needsUsers) {
+      if (!activeCategoryPromises.has(orgKey) || (needsUsers && !activeFetchUsersPromise)) {
+        const fetchPromise = (async () => {
+          try {
+            const res = await fetch(
+              `/smart/stock-management/assets/${targetAssetId}/corrective-maintenances?scope=form_options&include_users=${needsUsers ? '1' : '0'}&include_categories=${needsCategories ? '1' : '0'}&include_pm=${needsPm ? '1' : '0'}`,
+              {
+                headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+              }
+            );
+            if (res?.ok) {
+              const data = await res.json();
+              if (Array.isArray(data.users)) {
+                cachedUsers = data.users;
+              }
+              if (Array.isArray(data.categories)) {
+                cachedCategoriesByOrganizer.set(orgKey, data.categories);
+              }
+              if (Array.isArray(data.preventive_maintenance_summaries)) {
+                pmSummaries.value = data.preventive_maintenance_summaries;
+              }
             }
-          );
-          if (res?.ok) {
-            const data = await res.json();
-            if (Array.isArray(data.users)) {
-              cachedUsers = data.users;
+          } catch {
+            // Ignore transient fetch errors
+          } finally {
+            if (!cachedCategoriesByOrganizer.has(orgKey)) {
+              activeCategoryPromises.delete(orgKey);
             }
-            if (Array.isArray(data.categories)) {
-              cachedCategoriesByOrganizer.set(orgKey, data.categories);
+            if (!cachedUsers) {
+              activeFetchUsersPromise = null;
             }
           }
-        } catch {
-          // Ignore transient fetch errors
-        } finally {
-          if (!cachedCategoriesByOrganizer.has(orgKey)) {
-            activeCategoryPromises.delete(orgKey);
-          }
-          if (!cachedUsers) {
-            activeFetchUsersPromise = null;
-          }
-        }
-        return cachedCategoriesByOrganizer.get(orgKey) || [];
-      })();
+          return cachedCategoriesByOrganizer.get(orgKey) || [];
+        })();
 
-      activeCategoryPromises.set(orgKey, fetchPromise);
-      if (needsUsers && !activeFetchUsersPromise) {
-        activeFetchUsersPromise = fetchPromise.then(() => cachedUsers || []);
+        activeCategoryPromises.set(orgKey, fetchPromise);
+        if (needsUsers && !activeFetchUsersPromise) {
+          activeFetchUsersPromise = fetchPromise.then(() => cachedUsers || []);
+        }
       }
+
+      const cats = await (activeCategoryPromises.get(orgKey) ?? Promise.resolve([]));
+      fetchedCategories.value = cats;
+      if (cachedUsers && cachedUsers.length > 0) {
+        fetchedUsers.value = cachedUsers;
+      }
+      return;
     }
 
-    const cats = await (activeCategoryPromises.get(orgKey) ?? Promise.resolve([]));
-    fetchedCategories.value = cats;
-    if (cachedUsers && cachedUsers.length > 0) {
-      fetchedUsers.value = cachedUsers;
+    // Categories and users are already cached; fetch only fresh per-asset PM summaries
+    if (cachedUsers) fetchedUsers.value = cachedUsers;
+    fetchedCategories.value = cachedCategoriesByOrganizer.get(orgKey) || [];
+
+    try {
+      const res = await fetch(
+        `/smart/stock-management/assets/${targetAssetId}/corrective-maintenances?scope=form_options&include_users=0&include_categories=0&include_pm=1`,
+        {
+          headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+        }
+      );
+      if (res?.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.preventive_maintenance_summaries)) {
+          pmSummaries.value = data.preventive_maintenance_summaries;
+        }
+      }
+    } catch {
+      // Ignore transient fetch errors
     }
   };
 
@@ -225,6 +268,37 @@ export function useCorrectiveMaintenanceForm(
     return true;
   };
 
+  const effectivePostCondition = computed(() => {
+    if (form.value.condition === 'tidak_berubah') {
+      return getAsset()?.condition || '';
+    }
+    return form.value.condition;
+  });
+
+  const eligibleAutoOkSchedules = computed<PreventiveMaintenanceScheduleSummary[]>(() => {
+    if (effectivePostCondition.value !== 'bagus') {
+      return [];
+    }
+    return getEligibleSchedulesForCorrectiveAutoOk(pmSummaries.value, form.value.maintained_at);
+  });
+
+  const canAutoOkPreventive = computed(() => eligibleAutoOkSchedules.value.length > 0);
+
+  watch(canAutoOkPreventive, (eligible) => {
+    if (!eligible && form.value.auto_ok_preventive) {
+      form.value.auto_ok_preventive = false;
+    }
+  });
+
+  watch(
+    () => getAsset()?.preventive_maintenance_schedules_summary,
+    (inlineList) => {
+      if (Array.isArray(inlineList)) {
+        pmSummaries.value = inlineList;
+      }
+    }
+  );
+
   const resetForm = () => {
     const prefill = getInitialPrefill?.();
     form.value = {
@@ -237,6 +311,7 @@ export function useCorrectiveMaintenanceForm(
       subject_problem: prefill?.problemNote ? String(prefill.problemNote) : '',
       action_solution: '',
       condition: 'tidak_berubah',
+      auto_ok_preventive: false,
       attachment_problem: null,
       attachment_problem_name: '',
       attachment_solution: null,
@@ -334,6 +409,9 @@ export function useCorrectiveMaintenanceForm(
     if (preventiveId) {
       payload.preventive_maintenance_id = preventiveId;
     }
+    if (canAutoOkPreventive.value && form.value.auto_ok_preventive) {
+      payload.auto_ok_preventive = 1;
+    }
 
     router.post(`/smart/stock-management/assets/${asset.id}/corrective-maintenances`, payload, {
       preserveScroll: true,
@@ -373,6 +451,8 @@ export function useCorrectiveMaintenanceForm(
     availableUsers,
     availableCategories,
     availableCategoryDetails,
+    eligibleAutoOkSchedules,
+    canAutoOkPreventive,
     initUserFromAsset,
     resetForm,
     setAttachment,

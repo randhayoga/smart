@@ -36,6 +36,7 @@ class StoreAssetCorrectiveMaintenanceRequest extends FormRequest
             'attachment_problem' => 'nullable|file|mimes:jpeg,jpg,png,webp,pdf|max:2048',
             'attachment_solution' => 'nullable|file|mimes:jpeg,jpg,png,webp,pdf|max:2048',
             'preventive_maintenance_id' => 'nullable|integer|exists:asset_preventive_maintenances,id',
+            'auto_ok_preventive' => 'nullable|boolean',
         ];
     }
 
