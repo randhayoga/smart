@@ -53,6 +53,10 @@ class AssetPreventiveMaintenanceScheduleTest extends TestCase
             ['name' => 'inventory.maintenance'],
             ['label' => 'Maintain Inventory', 'group' => 'inventory']
         );
+        $pmManagePerm = Permission::firstOrCreate(
+            ['name' => 'inventory.preventive_maintenance.manage'],
+            ['label' => 'Manage Preventive Maintenance Schedules and Records', 'group' => 'inventory']
+        );
         $notifyPerm = Permission::firstOrCreate(
             ['name' => 'inventory.preventive_maintenance.notify'],
             ['label' => 'Receive Preventive Maintenance Reminders', 'group' => 'inventory']
@@ -63,6 +67,7 @@ class AssetPreventiveMaintenanceScheduleTest extends TestCase
             $managePerm->id,
             $viewPerm->id,
             $maintenancePerm->id,
+            $pmManagePerm->id,
             $notifyPerm->id,
         ]);
 
@@ -403,5 +408,37 @@ class AssetPreventiveMaintenanceScheduleTest extends TestCase
 
         $this->assertDatabaseMissing('preventive_maintenance_schedules', ['id' => $scheduleId]);
         $this->assertDatabaseMissing('assets', ['id' => $this->targetAsset->id]);
+    }
+
+    public function test_inventory_manage_alone_cannot_mutate_asset_preventive_maintenance_schedules(): void
+    {
+        $inventoryOnlyRole = Role::firstOrCreate(['name' => 'inv_only_pm_test'], ['label' => 'Inv Only']);
+        $managePerm = Permission::where('name', 'inventory.manage')->firstOrFail();
+        $inventoryOnlyRole->permissions()->sync([$managePerm->id]);
+
+        $inventoryOnlyUser = User::factory()->create(['employee_id' => '307099', 'employee_name' => 'Inv Only']);
+        $inventoryOnlyUser->assignRole($inventoryOnlyRole);
+
+        $schedule = PreventiveMaintenanceSchedule::create([
+            'asset_id' => $this->targetAsset->id,
+            'interval_unit' => 'month',
+            'interval_value' => 1,
+            'due_day' => 15,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($inventoryOnlyUser)->postJson(
+            "/smart/stock-management/assets/{$this->targetAsset->id}/preventive-maintenance-schedules",
+            ['interval_unit' => 'week', 'interval_value' => 1, 'is_active' => true]
+        )->assertForbidden();
+
+        $this->actingAs($inventoryOnlyUser)->patchJson(
+            "/smart/stock-management/asset-preventive-maintenance-schedules/{$schedule->id}",
+            ['interval_unit' => 'month', 'interval_value' => 2, 'due_day' => 10, 'is_active' => true]
+        )->assertForbidden();
+
+        $this->actingAs($inventoryOnlyUser)->deleteJson(
+            "/smart/stock-management/asset-preventive-maintenance-schedules/{$schedule->id}"
+        )->assertForbidden();
     }
 }

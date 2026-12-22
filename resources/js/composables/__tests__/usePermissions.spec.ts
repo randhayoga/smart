@@ -131,7 +131,14 @@ describe('usePermissions composable', () => {
                 auth: {
                     user: { id: 4, name: 'Organizer CFS User', role: 'organizer_cfs', employee_id: '140133' },
                     roles: ['organizer_cfs'],
-                    permissions: ['inventory.view', 'inventory.manage', 'inventory.maintenance', 'master.view'],
+                    permissions: [
+                        'inventory.view',
+                        'inventory.manage',
+                        'inventory.maintenance',
+                        'inventory.preventive_maintenance.manage',
+                        'inventory.preventive_maintenance.notify',
+                        'master.view',
+                    ],
                 },
             },
         } as any);
@@ -143,6 +150,8 @@ describe('usePermissions composable', () => {
         expect(orgCfsPerms.defaultOrganizerName.value).toBe('CFS');
         expect(orgCfsPerms.hasRole('organizer_cfs')).toBe(true);
         expect(orgCfsPerms.can('inventory.maintenance')).toBe(true);
+        expect(orgCfsPerms.can('inventory.preventive_maintenance.manage')).toBe(true);
+        expect(orgCfsPerms.can('inventory.preventive_maintenance.notify')).toBe(true);
         expect(orgCfsPerms.can('inventory.borrow')).toBe(false);
         expect(orgCfsPerms.can('master.manage')).toBe(false);
 
@@ -151,7 +160,14 @@ describe('usePermissions composable', () => {
                 auth: {
                     user: { id: 5, name: 'Organizer ICT User', role: 'organizer_ict', employee_id: '999999' },
                     roles: ['organizer_ict'],
-                    permissions: ['inventory.view', 'inventory.manage', 'inventory.maintenance', 'master.view'],
+                    permissions: [
+                        'inventory.view',
+                        'inventory.manage',
+                        'inventory.maintenance',
+                        'inventory.preventive_maintenance.manage',
+                        'inventory.preventive_maintenance.notify',
+                        'master.view',
+                    ],
                 },
             },
         } as any);

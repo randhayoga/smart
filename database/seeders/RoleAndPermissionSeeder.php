@@ -103,6 +103,7 @@ class RoleAndPermissionSeeder extends Seeder
             ['name' => 'inventory.status_approval.decide', 'label' => 'Approve or Reject Unit Status Changes', 'group' => 'inventory'],
             ['name' => 'inventory.opname.perform', 'label' => 'Perform Asset Opname Verification and Follow-Ups', 'group' => 'inventory'],
             ['name' => 'inventory.maintenance', 'label' => 'Record and Manage Asset Maintenance History', 'group' => 'inventory'],
+            ['name' => 'inventory.preventive_maintenance.manage', 'label' => 'Manage Preventive Maintenance Schedules and Records', 'group' => 'inventory'],
             ['name' => 'inventory.preventive_maintenance.notify', 'label' => 'Receive Preventive Maintenance Digest Reminders', 'group' => 'inventory'],
 
             // Requests / Requisitions
@@ -269,6 +270,15 @@ class RoleAndPermissionSeeder extends Seeder
                 $roles['superadmin']->permissions()->syncWithoutDetaching([$permissions['inventory.opname.perform']->id]);
                 $roles['admin_cfs']->permissions()->syncWithoutDetaching([$permissions['inventory.opname.perform']->id]);
                 $roles['admin_ict']->permissions()->syncWithoutDetaching([$permissions['inventory.opname.perform']->id]);
+            }
+
+            // Safely attach newly introduced Preventive Maintenance manage permission to admin and organizer roles
+            if ($permissions['inventory.preventive_maintenance.manage']->wasRecentlyCreated) {
+                $roles['superadmin']->permissions()->syncWithoutDetaching([$permissions['inventory.preventive_maintenance.manage']->id]);
+                $roles['admin_cfs']->permissions()->syncWithoutDetaching([$permissions['inventory.preventive_maintenance.manage']->id]);
+                $roles['admin_ict']->permissions()->syncWithoutDetaching([$permissions['inventory.preventive_maintenance.manage']->id]);
+                $roles['organizer_cfs']->permissions()->syncWithoutDetaching([$permissions['inventory.preventive_maintenance.manage']->id]);
+                $roles['organizer_ict']->permissions()->syncWithoutDetaching([$permissions['inventory.preventive_maintenance.manage']->id]);
             }
 
             // Safely attach newly introduced Preventive Maintenance digest notification permission to organizer roles

@@ -265,6 +265,14 @@ class AccessManagementTest extends TestCase
         $this->assertTrue($superadminRole->hasPermissionTo('access.manage'));
         $this->assertFalse($adminCfsRole->hasPermissionTo('access.manage'));
         $this->assertFalse($adminIctRole->hasPermissionTo('access.manage'));
+
+        // Preventive maintenance permissions: admins get manage, not notify by default
+        $this->assertTrue($superadminRole->hasPermissionTo('inventory.preventive_maintenance.manage'));
+        $this->assertTrue($superadminRole->hasPermissionTo('inventory.preventive_maintenance.notify'));
+        $this->assertTrue($adminCfsRole->hasPermissionTo('inventory.preventive_maintenance.manage'));
+        $this->assertTrue($adminIctRole->hasPermissionTo('inventory.preventive_maintenance.manage'));
+        $this->assertFalse($adminCfsRole->hasPermissionTo('inventory.preventive_maintenance.notify'));
+        $this->assertFalse($adminIctRole->hasPermissionTo('inventory.preventive_maintenance.notify'));
     }
 
     public function test_organizer_roles_are_seeded_with_expected_permissions_and_protected(): void
@@ -279,6 +287,8 @@ class AccessManagementTest extends TestCase
             'inventory.view',
             'inventory.manage',
             'inventory.maintenance',
+            'inventory.preventive_maintenance.manage',
+            'inventory.preventive_maintenance.notify',
             'requests.create',
             'requests.view_own',
             'requests.approve',

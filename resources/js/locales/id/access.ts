@@ -75,6 +75,10 @@ export default {
           decide: 'Setujui atau Tolak Transfer LT Opname Berisiko Tinggi',
         },
         maintenance: 'Catat dan Kelola Riwayat Perawatan Aset',
+        preventive_maintenance: {
+          manage: 'Kelola Jadwal dan Catatan Preventive Maintenance',
+          notify: 'Terima Pengingat Ringkasan Preventive Maintenance',
+        },
       },
       requests: {
         create: 'Buat dan Ajukan Permintaan (Keranjang)',

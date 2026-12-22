@@ -126,7 +126,7 @@ export const mainNavigation: NavSection[] = [
                 titleKey: 'nav.items.preventiveMaintenance',
                 href: '/smart/preventive-maintenance',
                 icon: ShieldCogCorner,
-                permission: 'inventory.maintenance',
+                permission: 'inventory.preventive_maintenance.manage',
             },
             {
                 id: 'scan_barcode',

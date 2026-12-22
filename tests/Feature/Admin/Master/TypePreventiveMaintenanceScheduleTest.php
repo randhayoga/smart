@@ -40,8 +40,12 @@ class TypePreventiveMaintenanceScheduleTest extends TestCase
             ['name' => 'master.manage'],
             ['label' => 'Manage Master Data', 'group' => 'master']
         );
+        $pmManagePerm = Permission::firstOrCreate(
+            ['name' => 'inventory.preventive_maintenance.manage'],
+            ['label' => 'Manage Preventive Maintenance Schedules and Records', 'group' => 'inventory']
+        );
         $role = Role::firstOrCreate(['name' => 'admin_cfs'], ['label' => 'Admin CFS']);
-        $role->permissions()->syncWithoutDetaching([$managePerm->id]);
+        $role->permissions()->syncWithoutDetaching([$managePerm->id, $pmManagePerm->id]);
 
         $this->adminUser = User::factory()->create(['employee_id' => '306117', 'employee_name' => 'Master Admin']);
         $this->adminUser->assignRole('admin_cfs');
@@ -348,5 +352,54 @@ class TypePreventiveMaintenanceScheduleTest extends TestCase
         $this->assertSame($daily->id, $hardware['preventive_maintenance_schedules'][0]['id']);
         $this->assertSame($monthly->id, $hardware['preventive_maintenance_schedules'][1]['id']);
         $this->assertCount(1, $hardware['preventive_maintenance_schedules'][0]['checklist_items']);
+    }
+
+    public function test_type_schedules_require_pm_manage_permission_not_master_manage(): void
+    {
+        $masterOnlyRole = Role::firstOrCreate(['name' => 'master_only_test'], ['label' => 'Master Only']);
+        $masterManagePerm = Permission::where('name', 'master.manage')->firstOrFail();
+        $masterOnlyRole->permissions()->sync([$masterManagePerm->id]);
+
+        $masterOnlyUser = User::factory()->create(['employee_id' => '306198', 'employee_name' => 'Master Only']);
+        $masterOnlyUser->assignRole($masterOnlyRole);
+
+        $pmOnlyRole = Role::firstOrCreate(['name' => 'organizer_cfs_pm_test'], ['label' => 'Organizer PM Only']);
+        $pmManagePerm = Permission::where('name', 'inventory.preventive_maintenance.manage')->firstOrFail();
+        $pmOnlyRole->permissions()->sync([$pmManagePerm->id]);
+
+        $pmOnlyUser = User::factory()->create(['employee_id' => '306199', 'employee_name' => 'PM Only']);
+        $pmOnlyUser->assignRole($pmOnlyRole);
+
+        // master.manage alone is forbidden
+        $this->actingAs($masterOnlyUser)->postJson(
+            "/smart/master/types/{$this->hardwareType->id}/preventive-maintenance-schedules",
+            ['interval_unit' => 'month', 'interval_value' => 1, 'due_day' => 15, 'is_active' => true]
+        )->assertForbidden();
+
+        // inventory.preventive_maintenance.manage alone succeeds (create, update, delete)
+        $createRes = $this->actingAs($pmOnlyUser)->postJson(
+            "/smart/master/types/{$this->hardwareType->id}/preventive-maintenance-schedules",
+            ['interval_unit' => 'month', 'interval_value' => 1, 'due_day' => 15, 'is_active' => true]
+        )->assertCreated();
+
+        $scheduleId = (int) $createRes->json('schedule.id');
+
+        $this->actingAs($masterOnlyUser)->patchJson(
+            "/smart/master/preventive-maintenance-schedules/{$scheduleId}",
+            ['interval_unit' => 'month', 'interval_value' => 2, 'due_day' => 10, 'is_active' => true]
+        )->assertForbidden();
+
+        $this->actingAs($masterOnlyUser)->deleteJson(
+            "/smart/master/preventive-maintenance-schedules/{$scheduleId}"
+        )->assertForbidden();
+
+        $this->actingAs($pmOnlyUser)->patchJson(
+            "/smart/master/preventive-maintenance-schedules/{$scheduleId}",
+            ['interval_unit' => 'month', 'interval_value' => 2, 'due_day' => 10, 'reminder_days_before' => 1, 'is_active' => true]
+        )->assertOk();
+
+        $this->actingAs($pmOnlyUser)->deleteJson(
+            "/smart/master/preventive-maintenance-schedules/{$scheduleId}"
+        )->assertOk();
     }
 }

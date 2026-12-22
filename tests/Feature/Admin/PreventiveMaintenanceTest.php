@@ -50,16 +50,20 @@ class PreventiveMaintenanceTest extends TestCase
             ['name' => 'inventory.maintenance'],
             ['label' => 'Record and Manage Asset Maintenance History', 'group' => 'inventory']
         );
+        $pmManagePerm = Permission::firstOrCreate(
+            ['name' => 'inventory.preventive_maintenance.manage'],
+            ['label' => 'Manage Preventive Maintenance Schedules and Records', 'group' => 'inventory']
+        );
         $viewPerm = Permission::firstOrCreate(
             ['name' => 'inventory.view'],
             ['label' => 'View Inventory', 'group' => 'inventory']
         );
 
         $orgRole = Role::firstOrCreate(['name' => 'organizer_cfs'], ['label' => 'Organizer CFS']);
-        $orgRole->permissions()->syncWithoutDetaching([$maintainPerm->id, $viewPerm->id]);
+        $orgRole->permissions()->syncWithoutDetaching([$maintainPerm->id, $pmManagePerm->id, $viewPerm->id]);
 
         $adminRole = Role::firstOrCreate(['name' => 'admin_cfs'], ['label' => 'Admin CFS']);
-        $adminRole->permissions()->syncWithoutDetaching([$maintainPerm->id, $viewPerm->id]);
+        $adminRole->permissions()->syncWithoutDetaching([$maintainPerm->id, $pmManagePerm->id, $viewPerm->id]);
 
         $this->organizerUser = User::factory()->create(['employee_id' => '400001', 'employee_name' => 'Org CFS']);
         $this->organizerUser->assignRole('organizer_cfs');
@@ -743,5 +747,23 @@ class PreventiveMaintenanceTest extends TestCase
         $this->assertEquals('2027-01-15', $status->next_due_at->format('Y-m-d'));
 
         Carbon::setTestNow();
+    }
+
+    public function test_corrective_maintenance_permission_alone_cannot_access_preventive_maintenance(): void
+    {
+        $correctiveOnlyRole = Role::firstOrCreate(['name' => 'corrective_only_test'], ['label' => 'Corrective Only']);
+        $maintainPerm = Permission::where('name', 'inventory.maintenance')->firstOrFail();
+        $correctiveOnlyRole->permissions()->sync([$maintainPerm->id]);
+
+        $correctiveOnlyUser = User::factory()->create(['employee_id' => '400099', 'employee_name' => 'Corrective Only']);
+        $correctiveOnlyUser->assignRole($correctiveOnlyRole);
+
+        $this->actingAs($correctiveOnlyUser)->get('/smart/preventive-maintenance')->assertForbidden();
+        $this->actingAs($correctiveOnlyUser)->getJson("/smart/stock-management/assets/{$this->pdgrAsset->id}/preventive-maintenances")->assertForbidden();
+        $this->actingAs($correctiveOnlyUser)->postJson("/smart/stock-management/assets/{$this->pdgrAsset->id}/preventive-maintenances", [
+            'schedule_id' => $this->monthlySchedule->id,
+            'result' => 'ok',
+            'note' => 'Should be forbidden',
+        ])->assertForbidden();
     }
 }

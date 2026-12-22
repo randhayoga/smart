@@ -71,7 +71,8 @@ const canPreventiveMaintain = computed(() => {
     return true;
   }
   return (
-    canMaintain.value &&
+    can('inventory.preventive_maintenance.manage') &&
+    isMaintenanceAllowed.value &&
     props.asset?.allows_preventive_maintenance !== false &&
     props.asset?.active_status !== 'tidak_aktif' &&
     props.asset?.condition === 'bagus' &&

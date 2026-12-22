@@ -278,7 +278,10 @@ const tabs = computed(() => {
     list.push({ id: 'Tindak Lanjut', label: t('inventory.opname.followUpTab') });
   }
 
-  if ((effectiveAsset.value?.has_preventive_maintenance_schedules && (can('inventory.view') || can('inventory.maintenance'))) || (can('inventory.manage') && !isSoft.value && !effectiveAsset.value?.is_software)) {
+  if (
+    can('inventory.preventive_maintenance.manage') &&
+    (effectiveAsset.value?.has_preventive_maintenance_schedules || (!isSoft.value && !effectiveAsset.value?.is_software))
+  ) {
     list.push({ id: 'Preventive Maintenance', label: t('inventory.preventiveMaintenance.tabTitle') });
   }
 

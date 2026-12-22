@@ -22,6 +22,7 @@ import Switch from '@/Components/ui/switch/Switch.vue';
 import LocationCombobox from '@/Components/LocationCombobox.vue';
 import Combobox from '@/Components/Combobox.vue';
 import { useModalLock } from '@/composables/useModalLock';
+import { usePermissions } from '@/composables/usePermissions';
 import VendorContactPersonsSection from './Components/VendorContactPersonsSection.vue';
 import TypePreventiveMaintenanceSchedulesSection from './Components/TypePreventiveMaintenanceSchedulesSection.vue';
 
@@ -120,6 +121,13 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const { can } = usePermissions();
+
+const canManageMaster = computed(() => can('master.manage'));
+const canManagePm = computed(() => can('inventory.preventive_maintenance.manage'));
+const isPmOnlyTypeEdit = computed(
+  () => props.mode === 'edit' && props.activeTab === 'subcategories' && !canManageMaster.value && canManagePm.value
+);
 
 useModalLock(computed(() => props.open));
 
@@ -405,6 +413,7 @@ const handleErrors = (errors: Record<string, string>) => {
 };
 
 const submit = () => {
+  if (!canManageMaster.value) return;
   resetFormErrors();
   let hasError = false;
 
@@ -683,7 +692,7 @@ onUnmounted(() => {
               </Field>
 
               <!-- Name -->
-              <Field :data-invalid="!!formErrors.name || undefined" class="sm:col-span-2">
+              <Field :data-invalid="!!formErrors.name || undefined" :data-disabled="isPmOnlyTypeEdit || undefined" class="sm:col-span-2">
                 <FieldLabel>
                   <span>{{ t('masterData.fields.subcategoryName') }}<span class="text-destructive">*</span></span>
                 </FieldLabel>
@@ -692,9 +701,16 @@ onUnmounted(() => {
                     type="text"
                     v-model="form.name"
                     maxlength="255"
+                    :disabled="isPmOnlyTypeEdit"
                     :placeholder="t('masterData.placeholders.subcategoryName')"
-                    class="w-full px-3 py-2 text-sm border rounded-[14px] bg-background focus:outline-none focus:ring-2 transition-colors"
-                    :class="[formErrors.name ? 'border-destructive focus:ring-destructive/20 focus:border-destructive' : 'border-input focus:ring-primary/20 focus:border-primary']"
+                    class="w-full px-3 py-2 text-sm border rounded-[14px] transition-colors"
+                    :class="[
+                      isPmOnlyTypeEdit
+                        ? 'border-input bg-muted/50 text-muted-foreground cursor-not-allowed'
+                        : formErrors.name
+                          ? 'bg-background border-destructive focus:outline-none focus:ring-2 focus:ring-destructive/20 focus:border-destructive'
+                          : 'bg-background border-input focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary'
+                    ]"
                   />
                 </FieldContent>
                 <FieldError v-if="formErrors.name">{{ formErrors.name }}</FieldError>
@@ -724,20 +740,24 @@ onUnmounted(() => {
               </Field>
 
               <!-- Description -->
-              <Field class="sm:col-span-2">
+              <Field class="sm:col-span-2" :data-disabled="isPmOnlyTypeEdit || undefined">
                 <FieldLabel><span>{{ t('masterData.fields.description') }}</span></FieldLabel>
                 <FieldContent>
                   <textarea
                     v-model="form.description"
+                    :disabled="isPmOnlyTypeEdit"
                     :placeholder="t('masterData.placeholders.subcategoryDescription')"
                     rows="3"
-                    class="w-full px-3 py-2 text-sm border rounded-[14px] bg-background focus:outline-none focus:ring-2 transition-colors border-input focus:ring-primary/20 focus:border-primary"
+                    class="w-full px-3 py-2 text-sm border rounded-[14px] transition-colors"
+                    :class="isPmOnlyTypeEdit
+                      ? 'border-input bg-muted/50 text-muted-foreground cursor-not-allowed'
+                      : 'bg-background border-input focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary'"
                   />
                 </FieldContent>
               </Field>
 
               <TypePreventiveMaintenanceSchedulesSection
-                v-if="mode === 'edit' && props.item?.id && !props.item?.is_consumable && props.item?.category?.code !== 'SOFT'"
+                v-if="canManagePm && mode === 'edit' && props.item?.id && !props.item?.is_consumable && props.item?.category?.code !== 'SOFT'"
                 :type-id="props.item.id"
                 :schedules="props.item.preventive_maintenance_schedules || []"
                 @editor-open-change="isScheduleEditorOpen = $event"
@@ -836,7 +856,7 @@ onUnmounted(() => {
               </Field>
 
               <TypePreventiveMaintenanceSchedulesSection
-                v-if="mode === 'edit' && props.item?.id && !props.item?.is_consumable && props.item?.category?.code !== 'SOFT'"
+                v-if="canManagePm && mode === 'edit' && props.item?.id && !props.item?.is_consumable && props.item?.category?.code !== 'SOFT'"
                 :type-id="props.item.id"
                 :schedules="props.item.preventive_maintenance_schedules || []"
                 @editor-open-change="isScheduleEditorOpen = $event"
@@ -965,7 +985,8 @@ onUnmounted(() => {
 
           <!-- Modal Footer -->
           <div class="py-3 px-4 border-t border-border flex items-center justify-between">
-            <p class="text-sm text-rose-500 italic font-medium">{{ t('masterData.fields.requiredMarker') }}</p>
+            <p v-if="!isPmOnlyTypeEdit" class="text-sm text-rose-500 italic font-medium">{{ t('masterData.fields.requiredMarker') }}</p>
+            <div v-else />
             <div class="flex items-center gap-3">
               <Button
                 type="button"
@@ -973,9 +994,10 @@ onUnmounted(() => {
                 variant="white"
                 size="xl"
               >
-                {{ t('common.cancel') }}
+                {{ isPmOnlyTypeEdit ? t('common.close') : t('common.cancel') }}
               </Button>
               <Button
+                v-if="canManageMaster"
                 type="button"
                 @click.stop="submit"
                 :disabled="form.processing || isScheduleEditorOpen"

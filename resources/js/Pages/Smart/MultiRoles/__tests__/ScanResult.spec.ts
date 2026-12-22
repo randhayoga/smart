@@ -53,6 +53,7 @@ vi.mock('@inertiajs/vue3', async (importOriginal) => {
             'inventory.manage',
             'inventory.opname.perform',
             'inventory.maintenance',
+            'inventory.preventive_maintenance.manage',
             'requests.inbox.view',
           ],
         },

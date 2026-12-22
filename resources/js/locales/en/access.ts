@@ -75,6 +75,10 @@ export default {
           decide: 'Approve or Reject High-Risk Opname LT Transfers',
         },
         maintenance: 'Record and Manage Asset Maintenance History',
+        preventive_maintenance: {
+          manage: 'Manage Preventive Maintenance Schedules and Records',
+          notify: 'Receive Preventive Maintenance Digest Reminders',
+        },
       },
       requests: {
         create: 'Create and Submit Requisitions (Cart)',

@@ -15,7 +15,7 @@ class StorePreventiveMaintenanceRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->hasPermission('inventory.maintenance') ?? false;
+        return $this->user()?->hasPermission('inventory.preventive_maintenance.manage') ?? false;
     }
 
     /**

@@ -401,51 +401,59 @@ export function useMasterDataColumns(options: {
       });
     }
 
-    if (can('master.manage')) {
+    const canManageMaster = can('master.manage');
+    const canManagePmTypes = activeTab.value === 'subcategories' && can('inventory.preventive_maintenance.manage');
+
+    if (canManageMaster || canManagePmTypes) {
       cols.push({
         id: 'actions',
-      size: 84,
-      header: () => h('div', { class: 'text-right' }, t('masterData.columns.actions')),
-      cell: ({ row }) => {
-        const item = row.original;
-        const actionButtons: any[] = [];
+        size: 84,
+        header: () => h('div', { class: 'text-right' }, t('masterData.columns.actions')),
+        cell: ({ row }) => {
+          const item = row.original;
+          const actionButtons: any[] = [];
+          const isPmEligibleType = activeTab.value === 'subcategories' && !item.is_consumable && item.category?.code !== 'SOFT';
 
-        actionButtons.push(
-          h(
-            Button,
-            {
-              variant: 'table-edit',
-              size: 'icon-sm',
-              title: t('common.edit'),
-              onClick: () => openEditModal(item),
-            },
-            () => [h(Pencil), h('span', { class: 'sr-only' }, t('common.edit'))]
-          )
-        );
+          if (canManageMaster || (canManagePmTypes && isPmEligibleType)) {
+            actionButtons.push(
+              h(
+                Button,
+                {
+                  variant: 'table-edit',
+                  size: 'icon-sm',
+                  title: t('common.edit'),
+                  onClick: () => openEditModal(item),
+                },
+                () => [h(Pencil), h('span', { class: 'sr-only' }, t('common.edit'))]
+              )
+            );
+          }
 
-        const isDeleteDisabled = activeTab.value === 'locations' && Boolean(item.hasChildren);
-        actionButtons.push(
-          h(
-            Button,
-            {
-              variant: 'table-destructive',
-              size: 'icon-sm',
-              title: isDeleteDisabled ? t('masterData.actions.cannotDeleteWithChildren') : t('common.delete'),
-              disabled: isDeleteDisabled,
-              class: isDeleteDisabled ? 'opacity-40 cursor-not-allowed' : '',
-              onClick: () => {
-                if (!isDeleteDisabled) {
-                  openDeleteModal(item);
-                }
-              },
-            },
-            () => [h(Trash2), h('span', { class: 'sr-only' }, t('common.delete'))]
-          )
-        );
+          if (canManageMaster) {
+            const isDeleteDisabled = activeTab.value === 'locations' && Boolean(item.hasChildren);
+            actionButtons.push(
+              h(
+                Button,
+                {
+                  variant: 'table-destructive',
+                  size: 'icon-sm',
+                  title: isDeleteDisabled ? t('masterData.actions.cannotDeleteWithChildren') : t('common.delete'),
+                  disabled: isDeleteDisabled,
+                  class: isDeleteDisabled ? 'opacity-40 cursor-not-allowed' : '',
+                  onClick: () => {
+                    if (!isDeleteDisabled) {
+                      openDeleteModal(item);
+                    }
+                  },
+                },
+                () => [h(Trash2), h('span', { class: 'sr-only' }, t('common.delete'))]
+              )
+            );
+          }
 
-        return h('div', { class: 'flex items-center justify-end gap-2' }, actionButtons);
-      },
-    });
+          return h('div', { class: 'flex items-center justify-end gap-2' }, actionButtons);
+        },
+      });
     }
 
     return cols;

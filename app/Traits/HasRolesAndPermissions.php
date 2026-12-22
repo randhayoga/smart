@@ -252,7 +252,7 @@ trait HasRolesAndPermissions
                 $fallbackPerms = array_merge($fallbackPerms, [
                     'dashboard.admin.view', 'dashboard.user.view', 'master.view', 'master.manage',
                     'inventory.view', 'inventory.manage', 'inventory.borrow', 'inventory.manual_request',
-                    'inventory.status_approval.request', 'inventory.maintenance',
+                    'inventory.status_approval.request', 'inventory.maintenance', 'inventory.preventive_maintenance.manage',
                     'requests.create', 'requests.view_own', 'requests.approve', 'requests.inbox.view',
                     'requests.confirm', 'requests.fulfill', 'requests.handover', 'requests.returns',
                     'requests.archive.view', 'karyawan.view', 'log.view', 'notifications.manage'
@@ -262,7 +262,7 @@ trait HasRolesAndPermissions
                 $fallbackPerms = array_merge($fallbackPerms, [
                     'dashboard.admin.view', 'dashboard.user.view', 'master.view',
                     'inventory.view', 'inventory.manage',
-                    'inventory.maintenance', 'requests.create', 'requests.view_own',
+                    'inventory.maintenance', 'inventory.preventive_maintenance.manage', 'inventory.preventive_maintenance.notify', 'requests.create', 'requests.view_own',
                     'requests.approve', 'karyawan.view', 'log.view', 'notifications.manage'
                 ]);
             }

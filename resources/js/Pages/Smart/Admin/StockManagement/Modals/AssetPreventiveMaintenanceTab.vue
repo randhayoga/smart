@@ -68,7 +68,7 @@ watch(() => props.asset?.id, () => {
       :target-id="asset.id"
       :schedules="assetSchedules"
       :inherited-schedules="typeSchedules"
-      :can-manage="can('inventory.manage')"
+      :can-manage="can('inventory.preventive_maintenance.manage')"
       @updated="handleSchedulesUpdated"
     />
   </div>
