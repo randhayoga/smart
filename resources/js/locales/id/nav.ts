@@ -27,6 +27,7 @@ export default {
     masterData: 'Master Data',
     preventiveMaintenance: 'Perawatan Preventif',
     scanBarcode: 'Pindai Barcode',
+    dataExport: 'Ekspor Data',
     activeRequests: 'Permintaan Aktif',
     requestsList: 'Daftar Permintaan',
     requestList: 'Daftar Permintaan',

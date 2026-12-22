@@ -27,6 +27,7 @@ export default {
     masterData: 'Master Data',
     preventiveMaintenance: 'Preventive Maintenance',
     scanBarcode: 'Scan Barcode',
+    dataExport: 'Data Export',
     activeRequests: 'Active Requests',
     requestsList: 'Request List',
     requestList: 'Request List',

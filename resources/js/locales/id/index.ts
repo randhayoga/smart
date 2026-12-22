@@ -10,6 +10,7 @@ import inventory from './inventory';
 import fulfillment from './fulfillment';
 import scanner from './scanner';
 import access from './access';
+import dataExport from './dataExport';
 
 export default {
   common,
@@ -24,4 +25,5 @@ export default {
   fulfillment,
   scanner,
   access,
+  dataExport,
 };

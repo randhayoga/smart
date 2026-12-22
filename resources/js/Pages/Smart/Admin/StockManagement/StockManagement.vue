@@ -13,9 +13,6 @@ import DeleteConfirmationModal from '@/Components/DeleteConfirmationModal.vue';
 import ResetFilterButton from '@/Components/ResetFilterButton.vue';
 import Combobox from '@/Components/Combobox.vue';
 import DeleteErrorModal from '@/Components/DeleteErrorModal.vue';
-import { printManajemenStok } from '@/utils/printManajemenStok';
-import { exportCSV } from '@/utils/exportCSV';
-import { exportExcel } from '@/utils/exportExcel';
 import { Button } from '@/Components/ui/button';
 import {
   DropdownMenu,
@@ -142,51 +139,6 @@ const {
   onDeleteRequest: (item) => openDeleteModal(item),
   showSpecification: () => typeFilter.value === 'Habis pakai',
 });
-
-const getExportData = () => {
-  if (!dataTableRef.value) return filteredBarangs.value;
-  return dataTableRef.value.table.getFilteredRowModel().rows.map((row: any) => row.original);
-};
-
-const getExportPayload = () => {
-  const data = getExportData();
-  const includeSpec = typeFilter.value === 'Habis pakai';
-  const headers = [
-    t('inventory.code'),
-    t('inventory.categoryType'),
-    t('inventory.brand'),
-    t('inventory.name'),
-    ...(includeSpec ? [t('inventory.specification')] : []),
-    t('inventory.total'),
-  ];
-  const rows = data.map((item: any) => [
-    item.code,
-    item.subcategory ? `${item.category} (${item.subcategory})` : (item.category || '-'),
-    item.brand,
-    item.name,
-    ...(includeSpec ? [item.specification] : []),
-    item.amount,
-  ]);
-  return { headers, rows };
-};
-
-const handleExportCSV = () => {
-  const { headers, rows } = getExportPayload();
-  if (rows.length === 0) return;
-  exportCSV(headers, rows, 'inventory_export');
-};
-
-const handleExportExcel = () => {
-  const { headers, rows } = getExportPayload();
-  if (rows.length === 0) return;
-  exportExcel(headers, rows, 'inventory_export');
-};
-
-const handlePrint = () => {
-  const data = getExportData();
-  if (!data || data.length === 0) return;
-  printManajemenStok(data, {});
-};
 
 const filteredBarangs = computed(() => {
   let list = props.barangs || [];

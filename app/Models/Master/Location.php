@@ -207,6 +207,42 @@ class Location extends Model
     }
 
     /**
+     * Fetch only terminal (leaf) locations that have no child locations, with full_name precomputed in a single query.
+     *
+     * @return \Illuminate\Support\Collection<int, array{id: int, name: string, full_name: string}>
+     */
+    public static function terminalWithFullName(): \Illuminate\Support\Collection
+    {
+        $all = static::allWithFullName();
+        $parentIds = [];
+
+        foreach ($all as $loc) {
+            if ($loc->parent_id !== null) {
+                $parentIds[(int) $loc->parent_id] = true;
+            }
+        }
+
+        return $all
+            ->filter(fn (self $loc) => !isset($parentIds[(int) $loc->id]))
+            ->map(fn (self $loc) => [
+                'id' => (int) $loc->id,
+                'name' => $loc->full_name,
+                'short_name' => $loc->name,
+                'full_name' => $loc->full_name,
+            ])
+            ->sortBy('full_name', SORT_NATURAL | SORT_FLAG_CASE)
+            ->values();
+    }
+
+    /**
+     * Determine whether a location ID is a terminal (leaf) location with no children.
+     */
+    public static function isTerminal(int $locationId): bool
+    {
+        return !static::query()->where('parent_id', $locationId)->exists();
+    }
+
+    /**
      * Build an O(1) lookup map of [location_id => ['building_id', 'building_name', 'floor_id', 'floor_name', 'room_id', 'room_name', 'full_name']].
      */
     public static function hierarchyMap(?iterable $locations = null): array

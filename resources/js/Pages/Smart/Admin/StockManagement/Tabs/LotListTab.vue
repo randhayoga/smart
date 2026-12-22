@@ -23,9 +23,6 @@ import DeleteConfirmationModal from '@/Components/DeleteConfirmationModal.vue';
 import ConsumableLotDetail from '../ConsumableLotDetail.vue';
 import CreateLotModal from '../Modals/CreateLotModal.vue';
 import EditLotModal from '../Modals/EditLotModal.vue';
-import { printManajemenStok } from '@/utils/printManajemenStok';
-import { exportCSV } from '@/utils/exportCSV';
-import { exportExcel } from '@/utils/exportExcel';
 import { usePermissions } from '@/composables/usePermissions';
 import { useLotTableColumns } from './composables/useLotTableColumns';
 import { buildLocationTargetSetMap } from './composables/useNonConsumableColumns';
@@ -240,48 +237,6 @@ const uniqueOrganizers = computed(() => {
   const lotNames = (props.lots || []).map((lot) => lot.organizer).filter((n) => n && n !== '-');
   return [...new Set([...propNames, ...lotNames])];
 });
-
-const getExportData = () => {
-  if (!dataTableRef.value) return filteredLots.value;
-  return dataTableRef.value.table.getFilteredRowModel().rows.map((row: any) => row.original);
-};
-
-const getExportPayload = () => {
-  const data = getExportData();
-  const headers = [
-    t('inventory.lotCode'),
-    t('inventory.poNumber'),
-    t('inventory.registrationDate'),
-    t('inventory.organizer'),
-    t('inventory.stockCount'),
-  ];
-  const rows = data.map((item: any) => [
-    item.number,
-    item.po_number,
-    formatDate(item.date_of_receipt),
-    item.organizer,
-    props.barang.is_consumable ? (item.current_quantity ?? 0) : item.assetCount,
-  ]);
-  return { headers, rows };
-};
-
-const handleExportCSV = () => {
-  const { headers, rows } = getExportPayload();
-  if (rows.length === 0) return;
-  exportCSV(headers, rows, 'lot_export');
-};
-
-const handleExportExcel = () => {
-  const { headers, rows } = getExportPayload();
-  if (rows.length === 0) return;
-  exportExcel(headers, rows, 'lot_export');
-};
-
-const handlePrint = () => {
-  const data = getExportData();
-  if (!data || data.length === 0) return;
-  printManajemenStok(data, {});
-};
 
 const handleEditTerpilih = () => {
   if (!dataTableRef.value || !dataTableRef.value.table) return;

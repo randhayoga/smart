@@ -105,6 +105,7 @@ class RoleAndPermissionSeeder extends Seeder
             ['name' => 'inventory.maintenance', 'label' => 'Record and Manage Asset Maintenance History', 'group' => 'inventory'],
             ['name' => 'inventory.preventive_maintenance.manage', 'label' => 'Manage Preventive Maintenance Schedules and Records', 'group' => 'inventory'],
             ['name' => 'inventory.preventive_maintenance.notify', 'label' => 'Receive Preventive Maintenance Digest Reminders', 'group' => 'inventory'],
+            ['name' => 'inventory.export', 'label' => 'Export Inventory Data (Excel & PDF)', 'group' => 'inventory'],
 
             // Requests / Requisitions
             ['name' => 'requests.create', 'label' => 'Create and Submit Requisitions (Cart)', 'group' => 'requests'],
@@ -172,9 +173,10 @@ class RoleAndPermissionSeeder extends Seeder
             $roles['admin_cfs']->permissions()->sync($adminPermissionIds);
             $roles['admin_ict']->permissions()->sync($adminPermissionIds);
 
-            // Organizer CFS & Organizer ICT get admin permissions EXCEPT borrowing, requests, opname, and master data mutations
+            // Organizer CFS & Organizer ICT get admin permissions EXCEPT borrowing, requests, opname, export, and master data mutations
             $organizerExcludedPermissions = [
                 'inventory.borrow',
+                'inventory.export',
                 'inventory.manual_request',
                 'inventory.status_approval.request',
                 'inventory.opname.perform',
@@ -242,6 +244,7 @@ class RoleAndPermissionSeeder extends Seeder
             // Ensure newly added organizer roles still receive factory permissions if unseeded in production
             $organizerExcludedPermissions = [
                 'inventory.borrow',
+                'inventory.export',
                 'inventory.manual_request',
                 'inventory.status_approval.request',
                 'inventory.opname.perform',
@@ -286,6 +289,13 @@ class RoleAndPermissionSeeder extends Seeder
                 $roles['superadmin']->permissions()->syncWithoutDetaching([$permissions['inventory.preventive_maintenance.notify']->id]);
                 $roles['organizer_cfs']->permissions()->syncWithoutDetaching([$permissions['inventory.preventive_maintenance.notify']->id]);
                 $roles['organizer_ict']->permissions()->syncWithoutDetaching([$permissions['inventory.preventive_maintenance.notify']->id]);
+            }
+
+            // Safely attach newly introduced Data Export permission to superadmin and admin_* roles
+            if ($permissions['inventory.export']->wasRecentlyCreated) {
+                $roles['superadmin']->permissions()->syncWithoutDetaching([$permissions['inventory.export']->id]);
+                $roles['admin_cfs']->permissions()->syncWithoutDetaching([$permissions['inventory.export']->id]);
+                $roles['admin_ict']->permissions()->syncWithoutDetaching([$permissions['inventory.export']->id]);
             }
 
             $this->command?->warn('RoleAndPermissionSeeder: Default permission sync skipped to protect active permissions. (Use FORCE_ROLE_SEED=true to override).');

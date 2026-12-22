@@ -27,6 +27,7 @@ import {
     FileCheck,
     FilePlusCorner,
     ClipboardCheck,
+    SquareArrowUp,
 } from 'lucide-vue-next';
 import { ShieldCogCorner } from '@lucide/vue';
 
@@ -135,6 +136,14 @@ export const mainNavigation: NavSection[] = [
                 href: '/smart/scan',
                 icon: QrCode,
                 permission: ['inventory.manage', 'inventory.borrow'],
+            },
+            {
+                id: 'data_export',
+                title: 'Ekspor Data',
+                titleKey: 'nav.items.dataExport',
+                href: '/smart/data-export',
+                icon: SquareArrowUp,
+                permission: 'inventory.export',
             },
         ],
     },

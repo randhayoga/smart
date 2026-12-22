@@ -38,6 +38,8 @@ use App\Http\Controllers\Smart\Manager\ManagerRequestApprovalController;
 use App\Http\Controllers\Smart\Manager\ExternalApprovalController;
 use App\Http\Controllers\Smart\Admin\AssetLifecycleController;
 use App\Http\Controllers\Smart\Admin\ArchiveController;
+use App\Http\Controllers\Smart\Admin\DataExport\DataExportController;
+use App\Http\Controllers\Smart\Admin\DataExport\NonConsumableByLocationExportController;
 use App\Http\Controllers\Smart\Admin\InventoryLogController;
 use App\Http\Controllers\Smart\Admin\Master\CategoryController;
 use App\Http\Controllers\Smart\Admin\Master\TypeController;
@@ -246,6 +248,15 @@ Route::middleware(['auth'])->prefix('smart')->name('smart.')->group(function () 
     Route::get('/preventive-maintenance', [\App\Http\Controllers\Smart\Admin\PreventiveMaintenanceController::class, 'index'])
         ->middleware(['permission:inventory.preventive_maintenance.manage'])
         ->name('preventive-maintenance.index');
+
+    // Standalone Data Export Hub (Superadmin & Admin only)
+    Route::prefix('data-export')->name('data-export.')->middleware(['permission:inventory.export'])->group(function () {
+        Route::get('/', [DataExportController::class, 'index'])->name('index');
+        Route::get('/non-consumables-by-location/preview', [NonConsumableByLocationExportController::class, 'index'])
+            ->name('non-consumables-by-location.preview');
+        Route::get('/non-consumables-by-location/download', [NonConsumableByLocationExportController::class, 'show'])
+            ->name('non-consumables-by-location.download');
+    });
 
     // Asset Deletion Decisions
     Route::middleware(['permission:inventory.status_approval.decide'])->group(function () {

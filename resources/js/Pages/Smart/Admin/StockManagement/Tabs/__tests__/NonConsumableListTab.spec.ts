@@ -172,7 +172,6 @@ describe('NonConsumableListTab.vue - statusScope Flag', () => {
           DropdownMenuItem: { template: '<div><slot /></div>' },
           StatusBadge: { template: '<span></span>' },
           DeleteErrorModal: { name: 'DeleteErrorModal', template: '<div data-testid="delete-error-modal"></div>' },
-          ExportButtonGroup: { template: '<div></div>' },
           ResetFilterButton: { template: '<div></div>' },
         },
       },
@@ -305,12 +304,11 @@ describe('NonConsumableListTab.vue - statusScope Flag', () => {
       expect(whiteButtons.length).toBeGreaterThan(0);
     });
 
-    it('renders selectedActions label above export buttons even when hideActions is true', () => {
-      const wrapper = mountTab({ hideActions: true, hideExport: false });
+    it('hides selectedActions label when hideActions is true', () => {
+      const wrapper = mountTab({ hideActions: true });
       const labels = wrapper.findAll('label');
       const actionLabel = labels.find(l => l.text() === 'Aksi Terpilih');
-      expect(actionLabel).toBeDefined();
-      expect(actionLabel?.exists()).toBe(true);
+      expect(actionLabel).toBeUndefined();
     });
 
     it('renders rowsPerPage selection in-line with the actions/export row at the right', () => {
@@ -407,26 +405,6 @@ describe('NonConsumableListTab.vue - statusScope Flag', () => {
 
       expect(accessorKeys).not.toContain('condition');
       expect(accessorKeys).not.toContain('location');
-    });
-
-    it('omits condition and location in export payload when all units are software', () => {
-      const wrapper = mountTab({ units: softUnits });
-      const vm = wrapper.vm as any;
-      const { headers, rows } = vm.getExportPayload();
-
-      expect(headers).not.toContain('Kondisi');
-      expect(headers).not.toContain('Lokasi Penyimpanan');
-      expect(rows[0]).not.toContain('Bagus');
-    });
-
-    it('includes condition and location in export payload when units are standard non-software', () => {
-      const wrapper = mountTab({ units: sampleUnits });
-      const vm = wrapper.vm as any;
-      const { headers, rows } = vm.getExportPayload();
-
-      expect(headers).toContain('Kondisi');
-      expect(headers).toContain('Lokasi Penyimpanan');
-      expect(rows.length).toBeGreaterThan(0);
     });
   });
 

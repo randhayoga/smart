@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * Daftar Tidak Habis Pakai Tab component providing non-consumable inventory data table, multi-column filters, export, and batch operations.
- * Componentized into NonConsumableFilterBar, useNonConsumableColumns, and useNonConsumableExport (<500 LOC).
+ * Daftar Tidak Habis Pakai Tab component providing non-consumable inventory data table, multi-column filters, and batch operations.
+ * Componentized into NonConsumableFilterBar and useNonConsumableColumns.
  */
 import { ref, watch, onMounted, onUnmounted, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -16,13 +16,11 @@ import {
   DropdownMenuTrigger,
 } from '@/Components/ui/dropdown-menu';
 import DataTable from '@/Components/DataTable.vue';
-import ExportButtonGroup from '@/Components/ExportButtonGroup.vue';
 import DeleteErrorModal from '@/Components/DeleteErrorModal.vue';
 import EditAssetModal from '../Modals/EditAssetModal.vue';
 import DetailAssetModal from '../Modals/DetailAssetModal.vue';
 import NonConsumableFilterBar from './components/NonConsumableFilterBar.vue';
 import { useNonConsumableColumns, buildLocationTargetSetMap, getSoftwareRowClass } from './composables/useNonConsumableColumns';
-import { useNonConsumableExport } from './composables/useNonConsumableExport';
 import { prepareUnitsBundle, type CompactUnitsPayload } from '../utils/hydrateCompactUnits';
 import { parseAssetStatuses, hasAssetStatus } from '@/lib/assetStatus';
 import { usePermissions } from '@/composables/usePermissions';
@@ -503,16 +501,6 @@ const rowClassCallback = (row: any) => {
   return '';
 };
 
-const { getExportPayload, handleExportCSV, handleExportExcel, handlePrint } = useNonConsumableExport({
-  dataTableRef,
-  filteredUnits,
-  isAllSoft,
-  locationFilter,
-  locations: () => props.locations,
-  customPrintHandler: props.customPrintHandler,
-  t,
-});
-
 const pageSizeNumber = computed(() => {
   if (rowsPerPage.value === 'all' || (rowsPerPage.value as any) === 'Semua baris' || !rowsPerPage.value) {
     return 999999;
@@ -614,7 +602,7 @@ const totalAsetTerpilihCount = computed(() => {
           <!-- Row 2: Bulk Actions & Rows Per Page -->
           <div class="flex flex-wrap items-end justify-between gap-4 pt-2">
             <div class="space-y-2 flex-1 min-w-0">
-              <label v-if="(can('inventory.manage') && !props.hideActions) || !props.hideExport" class="text-xs text-muted-foreground font-medium block ml-0.5">{{ t('inventory.selectedActions') }}</label>
+              <label v-if="can('inventory.manage') && !props.hideActions" class="text-xs text-muted-foreground font-medium block ml-0.5">{{ t('inventory.selectedActions') }}</label>
               <div class="flex flex-wrap gap-2">
                 <Button
                   v-if="can('inventory.manage') && !props.hideActions"
@@ -625,13 +613,6 @@ const totalAsetTerpilihCount = computed(() => {
                   <Pencil class="w-4 h-4" />
                   <span class="hidden sm:inline">{{ t('inventory.editSelected') }}</span>
                 </Button>
-                <ExportButtonGroup
-                  v-if="!hideExport"
-                  @print="handlePrint"
-                  @export-pdf="handlePrint"
-                  @export-excel="handleExportExcel"
-                  @export-csv="handleExportCSV"
-                />
               </div>
             </div>
 
