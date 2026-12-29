@@ -40,6 +40,7 @@ use App\Http\Controllers\Smart\Admin\AssetLifecycleController;
 use App\Http\Controllers\Smart\Admin\ArchiveController;
 use App\Http\Controllers\Smart\Admin\DataExport\DataExportController;
 use App\Http\Controllers\Smart\Admin\DataExport\NonConsumableByLocationExportController;
+use App\Http\Controllers\Smart\Admin\DataExport\PreventiveMaintenanceExportController;
 use App\Http\Controllers\Smart\Admin\InventoryLogController;
 use App\Http\Controllers\Smart\Admin\Master\CategoryController;
 use App\Http\Controllers\Smart\Admin\Master\TypeController;
@@ -210,6 +211,8 @@ Route::middleware(['auth'])->prefix('smart')->name('smart.')->group(function () 
 
         // Asset Preventive Maintenance Schedules & Records
         Route::middleware(['permission:inventory.preventive_maintenance.manage'])->group(function () {
+            Route::get('assets/{asset}/preventive-maintenance-schedules/suggestions', [\App\Http\Controllers\Smart\Admin\StockManagement\AssetPreventiveMaintenanceScheduleController::class, 'suggestions'])
+                ->name('assets.preventive-maintenance-schedules.suggestions');
             Route::post('assets/{asset}/preventive-maintenance-schedules', [\App\Http\Controllers\Smart\Admin\StockManagement\AssetPreventiveMaintenanceScheduleController::class, 'store'])
                 ->name('assets.preventive-maintenance-schedules.store');
             Route::patch('asset-preventive-maintenance-schedules/{schedule}', [\App\Http\Controllers\Smart\Admin\StockManagement\AssetPreventiveMaintenanceScheduleController::class, 'update'])
@@ -256,6 +259,8 @@ Route::middleware(['auth'])->prefix('smart')->name('smart.')->group(function () 
             ->name('non-consumables-by-location.preview');
         Route::get('/non-consumables-by-location/download', [NonConsumableByLocationExportController::class, 'show'])
             ->name('non-consumables-by-location.download');
+        Route::get('/preventive-maintenance/download', [PreventiveMaintenanceExportController::class, 'show'])
+            ->name('preventive-maintenance.download');
     });
 
     // Asset Deletion Decisions

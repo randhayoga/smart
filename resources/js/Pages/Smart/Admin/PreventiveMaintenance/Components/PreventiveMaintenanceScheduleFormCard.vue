@@ -4,7 +4,7 @@
  */
 import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Plus, Trash2, ChevronDown, Loader2, X } from 'lucide-vue-next';
+import { Plus, Trash2, ChevronDown, Loader2, X, Copy } from 'lucide-vue-next';
 import { Button } from '@/Components/ui/button';
 import { Field, FieldLabel, FieldContent, FieldError } from '@/Components/ui/field';
 import { Input } from '@/Components/ui/input';
@@ -27,7 +27,7 @@ import {
   getShortMonthLabels,
   type PreventiveMaintenanceIntervalUnit,
 } from '@/lib/preventiveMaintenance';
-import type { ScheduleDraft } from './types';
+import type { ScheduleCopyTemplate, ScheduleDraft } from './types';
 
 const props = withDefaults(
   defineProps<{
@@ -36,9 +36,13 @@ const props = withDefaults(
     isSaving: boolean;
     formError: string;
     alwaysOpen?: boolean;
+    copyTemplates?: ScheduleCopyTemplate[];
+    checklistSuggestions?: string[];
   }>(),
   {
     alwaysOpen: false,
+    copyTemplates: () => [],
+    checklistSuggestions: () => [],
   }
 );
 
@@ -79,6 +83,28 @@ const addChecklistItem = () => {
 const removeChecklistItem = (index: number) => {
   props.draft.checklist_items.splice(index, 1);
 };
+
+const checklistDatalistId = `pm-checklist-suggestions-${Math.random().toString(36).slice(2, 9)}`;
+
+const applyCopyTemplate = (template: ScheduleCopyTemplate) => {
+  props.draft.interval_unit = template.interval_unit;
+  props.draft.interval_value = template.interval_value;
+  props.draft.due_day = template.due_day ?? (template.interval_unit === 'month' ? 15 : undefined);
+  props.draft.due_month = template.due_month ?? new Date().getMonth() + 1;
+  props.draft.reminder_days_before = template.reminder_days_before ?? 0;
+  props.draft.instruction = template.instruction || '';
+  props.draft.checklist_items = (template.checklist_items || []).map((label) => ({
+    label,
+    is_active: true,
+  }));
+};
+
+const formatTemplateLabel = (template: ScheduleCopyTemplate): string => {
+  const freq = `${template.interval_value} ${unitLabel(template.interval_unit)}`;
+  const instr = template.instruction ? ` — ${template.instruction}` : '';
+  const count = t('masterData.preventiveMaintenance.usedByAssets', { count: template.asset_count });
+  return `${freq}${instr} (${count})`;
+};
 </script>
 
 <template>
@@ -101,6 +127,40 @@ const removeChecklistItem = (index: number) => {
     </div>
 
     <div class="space-y-3">
+      <!-- Copy from existing sibling schedule (asset-specific creation only) -->
+      <Field v-if="editingScheduleId === null && copyTemplates.length > 0">
+        <FieldLabel class="flex items-center gap-1.5">
+          <Copy class="w-3.5 h-3.5 text-amber-600" />
+          <span>{{ t('masterData.preventiveMaintenance.copyFromExisting') }}</span>
+        </FieldLabel>
+        <FieldContent>
+          <DropdownMenu>
+            <DropdownMenuTrigger as-child>
+              <Button
+                type="button"
+                data-testid="copy-schedule-trigger"
+                variant="outline"
+                class="w-full justify-between rounded-[14px] h-9 font-normal text-muted-foreground focus-visible:ring-amber-500/30 focus-visible:border-amber-500"
+              >
+                <span class="truncate">{{ t('masterData.preventiveMaintenance.copyFromExistingPlaceholder') }}</span>
+                <ChevronDown class="w-4 h-4 opacity-50 shrink-0" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] max-h-56 overflow-y-auto z-[1005]">
+              <DropdownMenuItem
+                v-for="tpl in copyTemplates"
+                :key="tpl.signature"
+                data-testid="copy-schedule-item"
+                :class="dropdownItemClass"
+                @select="applyCopyTemplate(tpl)"
+              >
+                <span class="truncate">{{ formatTemplateLabel(tpl) }}</span>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </FieldContent>
+      </Field>
+
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <!-- Interval Value -->
         <Field :data-disabled="editingScheduleId !== null || undefined">
@@ -221,10 +281,14 @@ const removeChecklistItem = (index: number) => {
             v-model="newChecklistLabel"
             type="text"
             maxlength="255"
+            :list="checklistSuggestions.length > 0 ? checklistDatalistId : undefined"
             :placeholder="t('masterData.preventiveMaintenance.checklistItemPlaceholder')"
             class="flex-1 rounded-[14px] bg-background focus-visible:ring-amber-500/30 focus-visible:border-amber-500"
             @keydown.enter.prevent="addChecklistItem"
           />
+          <datalist v-if="checklistSuggestions.length > 0" :id="checklistDatalistId">
+            <option v-for="label in checklistSuggestions" :key="label" :value="label" />
+          </datalist>
           <Button type="button" size="icon" variant="outline" class="h-9 w-9 rounded-[14px] shrink-0" @click="addChecklistItem">
             <Plus class="w-4 h-4" />
           </Button>

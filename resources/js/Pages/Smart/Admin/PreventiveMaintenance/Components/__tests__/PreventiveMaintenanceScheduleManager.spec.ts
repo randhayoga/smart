@@ -32,6 +32,7 @@ vi.mock('vue-sonner', () => ({
 
 vi.mock('axios', () => ({
   default: {
+    get: vi.fn().mockResolvedValue({ data: { templates: [], checklist_labels: [] } }),
     post: vi.fn(),
     patch: vi.fn(),
     delete: vi.fn(),
@@ -208,5 +209,46 @@ describe('PreventiveMaintenanceScheduleManager', () => {
 
     expect(mockedDelete).toHaveBeenCalledWith('/smart/master/preventive-maintenance-schedules/55');
     expect(vi.mocked(toast.error)).toHaveBeenCalledWith('masterData.preventiveMaintenance.cannotDeleteWithHistory');
+  });
+
+  it('lazily fetches sibling schedule templates and checklist autocomplete suggestions in asset scope', async () => {
+    const mockedGet = vi.mocked(axios.get);
+    mockedGet.mockResolvedValueOnce({
+      data: {
+        templates: [
+          {
+            signature: 'sig-1',
+            interval_value: 2,
+            interval_unit: 'week',
+            due_day: null,
+            due_month: null,
+            reminder_days_before: 2,
+            instruction: 'Cek Suhu Ruang Server',
+            checklist_items: ['Cek Suhu', 'Cek Pipa'],
+            asset_count: 3,
+          },
+        ],
+        checklist_labels: ['Cek Suhu', 'Cek Pipa', 'Filter Udara'],
+      },
+    });
+
+    const wrapper = mount(PreventiveMaintenanceScheduleManager, {
+      props: {
+        scope: 'asset',
+        targetId: 42,
+        schedules: [],
+        inheritedSchedules: [],
+      },
+    });
+
+    await flushPromises();
+
+    expect(mockedGet).toHaveBeenCalledWith(
+      '/smart/stock-management/assets/42/preventive-maintenance-schedules/suggestions',
+      expect.any(Object)
+    );
+    expect(wrapper.find('[data-testid="copy-schedule-trigger"]').exists()).toBe(true);
+    const options = wrapper.findAll('datalist option').map((o) => o.attributes('value'));
+    expect(options).toEqual(['Cek Suhu', 'Cek Pipa', 'Filter Udara']);
   });
 });

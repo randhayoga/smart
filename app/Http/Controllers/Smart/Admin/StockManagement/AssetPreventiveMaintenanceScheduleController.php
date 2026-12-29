@@ -6,6 +6,7 @@ use App\Actions\Inventory\ManagePreventiveMaintenanceSchedule;
 use App\Http\Controllers\Controller;
 use App\Models\Inventory\Asset;
 use App\Models\Inventory\PreventiveMaintenanceSchedule;
+use App\Services\Inventory\PreventiveMaintenanceQueryService;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -18,6 +19,14 @@ class AssetPreventiveMaintenanceScheduleController extends Controller
     public function __construct(
         protected ManagePreventiveMaintenanceSchedule $manageSchedule
     ) {}
+
+    /**
+     * Return same-type sibling schedule templates and checklist label suggestions for consistent schedule creation.
+     */
+    public function suggestions(Asset $asset, PreventiveMaintenanceQueryService $queryService): JsonResponse
+    {
+        return response()->json($queryService->getScheduleSuggestionsForAsset($asset));
+    }
 
     /**
      * Store a new asset-specific preventive maintenance schedule for the given physical Asset.

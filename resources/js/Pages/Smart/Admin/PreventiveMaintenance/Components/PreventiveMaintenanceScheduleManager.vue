@@ -2,7 +2,7 @@
 /**
  * Shared preventive maintenance schedule configurator for Master Type (stacked toggle) and Asset (2-column split).
  */
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch, onBeforeUnmount } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { router } from '@inertiajs/vue3';
 import axios from 'axios';
@@ -11,7 +11,11 @@ import { Plus } from 'lucide-vue-next';
 import { Button } from '@/Components/ui/button';
 import PreventiveMaintenanceScheduleList from './PreventiveMaintenanceScheduleList.vue';
 import PreventiveMaintenanceScheduleFormCard from './PreventiveMaintenanceScheduleFormCard.vue';
-import type { PreventiveMaintenanceScheduleConfigItem, ScheduleDraft } from './types';
+import type {
+  PreventiveMaintenanceScheduleConfigItem,
+  ScheduleCopyTemplate,
+  ScheduleDraft,
+} from './types';
 
 export type { ChecklistItemDraft, PreventiveMaintenanceScheduleConfigItem } from './types';
 
@@ -66,6 +70,53 @@ const isSaving = ref(false);
 const deletingId = ref<number | null>(null);
 const formError = ref('');
 const draft = ref<ScheduleDraft>(createDefaultDraft());
+const copyTemplates = ref<ScheduleCopyTemplate[]>([]);
+const checklistSuggestions = ref<string[]>([]);
+let suggestionsAbortController: AbortController | null = null;
+
+const fetchSuggestions = async () => {
+  if (suggestionsAbortController) {
+    suggestionsAbortController.abort();
+    suggestionsAbortController = null;
+  }
+
+  if (props.scope !== 'asset' || !props.canManage || !props.targetId) {
+    copyTemplates.value = [];
+    checklistSuggestions.value = [];
+    return;
+  }
+
+  const controller = new AbortController();
+  suggestionsAbortController = controller;
+  try {
+    const res = await axios.get(
+      `/smart/stock-management/assets/${props.targetId}/preventive-maintenance-schedules/suggestions`,
+      { signal: controller.signal }
+    );
+    copyTemplates.value = Array.isArray(res?.data?.templates) ? res.data.templates : [];
+    checklistSuggestions.value = Array.isArray(res?.data?.checklist_labels) ? res.data.checklist_labels : [];
+  } catch {
+    // Non-critical helper; ignore cancellation or unavailable responses
+  } finally {
+    if (suggestionsAbortController === controller) {
+      suggestionsAbortController = null;
+    }
+  }
+};
+
+watch(
+  () => [props.scope, props.targetId, props.canManage],
+  () => {
+    fetchSuggestions();
+  },
+  { immediate: true }
+);
+
+onBeforeUnmount(() => {
+  if (suggestionsAbortController) {
+    suggestionsAbortController.abort();
+  }
+});
 
 const storeUrl = computed(() =>
   props.scope === 'asset'
@@ -124,6 +175,8 @@ const afterMutation = () => {
   emit('updated', localSchedules.value);
   if (props.scope === 'type') {
     router.reload({ only: ['types', 'subcategories'] });
+  } else if (props.scope === 'asset') {
+    fetchSuggestions();
   }
 };
 
@@ -289,6 +342,8 @@ const deleteSchedule = async (schedule: PreventiveMaintenanceScheduleConfigItem)
           :is-saving="isSaving"
           :form-error="formError"
           :always-open="true"
+          :copy-templates="copyTemplates"
+          :checklist-suggestions="checklistSuggestions"
           @save="saveSchedule"
           @cancel="handleCancelForm"
         />

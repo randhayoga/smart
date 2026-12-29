@@ -34,11 +34,15 @@ describe('DataExport.vue', () => {
           DropdownMenuContent: { template: '<div><slot /></div>' },
           DropdownMenuItem: {
             emits: ['select'],
-            template: '<button data-testid="dropdown-item" @click="$emit(\'select\')"><slot /></button>',
+            template: '<button @click="$emit(\'select\')"><slot /></button>',
           },
           NonConsumableByLocationExportPanel: {
             name: 'NonConsumableByLocationExportPanel',
             template: '<div data-testid="non-consumable-panel"></div>',
+          },
+          PreventiveMaintenanceExportPanel: {
+            name: 'PreventiveMaintenanceExportPanel',
+            template: '<div data-testid="pm-panel"></div>',
           },
         },
       },
@@ -53,30 +57,43 @@ describe('DataExport.vue', () => {
     expect(wrapper.find('p').exists()).toBe(false);
   });
 
-  it('starts with unselected template and renders placeholder cards 2 and 3', () => {
+  it('starts with unselected template, shows filters placeholder, and hides document preview', () => {
     const wrapper = mountPage('en');
 
     expect(wrapper.get('[data-testid="template-dropdown-trigger"]').text()).toContain('Select export template...');
     expect(wrapper.get('[data-testid="filters-placeholder-card"]').text()).toContain(
       'Select an export template above to configure filters'
     );
-    expect(wrapper.get('[data-testid="preview-placeholder-card"]').text()).toContain(
-      'Select an export template and configure filters above to preview'
-    );
+    expect(wrapper.find('[data-testid="preview-placeholder-card"]').exists()).toBe(false);
+    expect(wrapper.text()).not.toContain('Document Preview');
     expect(wrapper.find('[data-testid="non-consumable-panel"]').exists()).toBe(false);
   });
 
-  it('renders template dropdown item title only and mounts panel on selection', async () => {
+  it('renders default placeholder reset item and mounts/unmounts panel on selection', async () => {
     const wrapper = mountPage('en');
+    const resetItem = wrapper.get('[data-testid="template-dropdown-reset"]');
     const items = wrapper.findAll('[data-testid="template-dropdown-item"]');
 
-    expect(items).toHaveLength(1);
+    expect(resetItem.text()).toBe('Select export template...');
+    expect(items).toHaveLength(2);
     expect(items[0].text()).toBe('Non-Consumable Assets by Location');
+    expect(items[1].text()).toBe('Preventive Maintenance');
 
     await items[0].trigger('click');
 
     expect(wrapper.find('[data-testid="filters-placeholder-card"]').exists()).toBe(false);
     expect(wrapper.find('[data-testid="preview-placeholder-card"]').exists()).toBe(false);
     expect(wrapper.find('[data-testid="non-consumable-panel"]').exists()).toBe(true);
+
+    await items[1].trigger('click');
+    expect(wrapper.find('[data-testid="non-consumable-panel"]').exists()).toBe(false);
+    expect(wrapper.find('[data-testid="pm-panel"]').exists()).toBe(true);
+
+    await resetItem.trigger('click');
+
+    expect(wrapper.get('[data-testid="template-dropdown-trigger"]').text()).toContain('Select export template...');
+    expect(wrapper.find('[data-testid="filters-placeholder-card"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testid="non-consumable-panel"]').exists()).toBe(false);
+    expect(wrapper.find('[data-testid="pm-panel"]').exists()).toBe(false);
   });
 });

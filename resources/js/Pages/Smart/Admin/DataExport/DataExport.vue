@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Standalone Data Export Hub page providing a guided single-column 3-card workflow for Excel and PDF exports.
+ * Standalone Data Export Hub page providing a guided single-column workflow for Excel and PDF exports.
  */
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -14,6 +14,7 @@ import {
   DropdownMenuTrigger,
 } from '@/Components/ui/dropdown-menu';
 import NonConsumableByLocationExportPanel from './Variants/NonConsumableByLocationExportPanel.vue';
+import PreventiveMaintenanceExportPanel from './Variants/PreventiveMaintenanceExportPanel.vue';
 
 export interface TerminalLocationOption {
   id: number;
@@ -27,15 +28,34 @@ export interface OrganizerOption {
   name: string;
 }
 
+export interface PmIntervalOption {
+  value: number;
+  unit: 'day' | 'week' | 'month';
+  key: string;
+  mode: 'daily' | 'weekly' | 'monthly' | 'yearly';
+}
+
+export interface PmTypeIntervalOption {
+  id: number;
+  name: string;
+  type_name: string;
+  category_name: string;
+  label: string;
+  intervals: PmIntervalOption[];
+}
+
 interface Props {
   terminal_locations: TerminalLocationOption[];
   organizers: OrganizerOption[];
+  pm_type_intervals?: PmTypeIntervalOption[];
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), {
+  pm_type_intervals: () => [],
+});
 const { t } = useI18n();
 
-type ExportVariantKey = 'non_consumable_by_location';
+type ExportVariantKey = 'non_consumable_by_location' | 'preventive_maintenance';
 
 const activeVariant = ref<ExportVariantKey | ''>('');
 
@@ -43,6 +63,10 @@ const variants = computed(() => [
   {
     key: 'non_consumable_by_location' as const,
     title: t('dataExport.variants.nonConsumableByLocation.title'),
+  },
+  {
+    key: 'preventive_maintenance' as const,
+    title: t('dataExport.variants.preventiveMaintenance.title'),
   },
 ]);
 
@@ -91,6 +115,12 @@ const selectedVariantLabel = computed(() => {
               :side-offset="4"
             >
               <DropdownMenuItem
+                data-testid="template-dropdown-reset"
+                @select="activeVariant = ''"
+              >
+                {{ t('dataExport.selectTemplatePlaceholder') }}
+              </DropdownMenuItem>
+              <DropdownMenuItem
                 v-for="variant in variants"
                 :key="variant.key"
                 data-testid="template-dropdown-item"
@@ -103,42 +133,31 @@ const selectedVariantLabel = computed(() => {
         </div>
       </div>
 
-      <!-- Placeholder Cards 2 & 3 before a template is selected -->
-      <template v-if="!activeVariant">
-        <div
-          data-testid="filters-placeholder-card"
-          class="p-6 bg-card rounded-xl border border-border shadow-sm space-y-4"
-        >
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-base font-semibold text-foreground">{{ t('dataExport.filtersTitle') }}</h2>
-            </div>
-          </div>
-          <div class="py-6 text-center text-sm text-muted-foreground">
-            {{ t('dataExport.selectTemplateForFiltersPrompt') }}
+      <!-- Placeholder Card 2 before a template is selected -->
+      <div
+        v-if="!activeVariant"
+        data-testid="filters-placeholder-card"
+        class="p-6 bg-card rounded-xl border border-border shadow-sm space-y-4"
+      >
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-semibold text-foreground">{{ t('dataExport.filtersTitle') }}</h2>
           </div>
         </div>
-
-        <div
-          data-testid="preview-placeholder-card"
-          class="p-6 bg-card rounded-xl border border-border shadow-sm space-y-4"
-        >
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-base font-semibold text-foreground">{{ t('dataExport.previewTitle') }}</h2>
-            </div>
-          </div>
-          <div class="py-8 text-center text-sm text-muted-foreground">
-            {{ t('dataExport.selectTemplateForPreviewPrompt') }}
-          </div>
+        <div class="py-6 text-center text-sm text-muted-foreground">
+          {{ t('dataExport.selectTemplateForFiltersPrompt') }}
         </div>
-      </template>
+      </div>
 
-      <!-- Active Export Variant (renders Card 2 & Card 3) -->
+      <!-- Active Export Variant (renders Card 2 & variant-specific cards) -->
       <NonConsumableByLocationExportPanel
         v-else-if="activeVariant === 'non_consumable_by_location'"
         :locations="props.terminal_locations"
         :organizers="props.organizers"
+      />
+      <PreventiveMaintenanceExportPanel
+        v-else-if="activeVariant === 'preventive_maintenance'"
+        :type-intervals="props.pm_type_intervals"
       />
     </div>
   </AppLayout>

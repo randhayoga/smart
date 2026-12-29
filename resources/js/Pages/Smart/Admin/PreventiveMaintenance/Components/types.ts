@@ -32,3 +32,15 @@ export interface ScheduleDraft {
   is_active: boolean;
   checklist_items: ChecklistItemDraft[];
 }
+
+export interface ScheduleCopyTemplate {
+  signature: string;
+  interval_value: number;
+  interval_unit: PreventiveMaintenanceIntervalUnit;
+  due_day: number | null;
+  due_month: number | null;
+  reminder_days_before: number;
+  instruction: string;
+  checklist_items: string[];
+  asset_count: number;
+}

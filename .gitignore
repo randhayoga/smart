@@ -25,6 +25,7 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+*.xlsx
 
 # Graphify local and environment-specific files
 /graphify-out/

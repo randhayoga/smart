@@ -450,6 +450,137 @@ class PreventiveMaintenanceQueryService
     }
 
     /**
+     * Fetch lightweight same-type schedule templates (from sibling assets) and unique checklist item labels
+     * to help admins copy consistent asset-specific schedules without typos or formatting drift.
+     *
+     * @return array{
+     *     templates: array<int, array<string, mixed>>,
+     *     checklist_labels: array<int, string>
+     * }
+     */
+    public function getScheduleSuggestionsForAsset(Asset $asset): array
+    {
+        $asset->loadMissing('lot.model.type');
+        $typeId = $asset->lot?->model?->type_id;
+
+        if (!$typeId) {
+            return [
+                'templates' => [],
+                'checklist_labels' => [],
+            ];
+        }
+
+        // Intervals already configured on the Type or on this specific Asset cannot be duplicated
+        $occupiedIntervals = [];
+        $existingOwnAndType = DB::table('preventive_maintenance_schedules')
+            ->where(function ($q) use ($typeId, $asset) {
+                $q->where('type_id', $typeId)->orWhere('asset_id', $asset->id);
+            })
+            ->get(['id', 'interval_value', 'interval_unit']);
+
+        $allTypeScopeScheduleIds = [];
+        foreach ($existingOwnAndType as $row) {
+            $occupiedIntervals["{$row->interval_value}:{$row->interval_unit}"] = true;
+            $allTypeScopeScheduleIds[] = (int) $row->id;
+        }
+
+        // Sibling asset-specific schedules under the same Type
+        $siblingSchedules = DB::table('preventive_maintenance_schedules as pms')
+            ->join('assets as a', 'a.id', '=', 'pms.asset_id')
+            ->join('lots as l', 'l.id', '=', 'a.lot_id')
+            ->join('models as m', 'm.id', '=', 'l.model_id')
+            ->where('m.type_id', $typeId)
+            ->where('pms.asset_id', '!=', $asset->id)
+            ->where('pms.is_active', true)
+            ->orderBy('pms.interval_unit')
+            ->orderBy('pms.interval_value')
+            ->orderBy('pms.id')
+            ->get([
+                'pms.id',
+                'pms.interval_value',
+                'pms.interval_unit',
+                'pms.due_day',
+                'pms.due_month',
+                'pms.reminder_days_before',
+                'pms.instruction',
+            ]);
+
+        foreach ($siblingSchedules as $row) {
+            $allTypeScopeScheduleIds[] = (int) $row->id;
+        }
+        $allTypeScopeScheduleIds = array_values(array_unique($allTypeScopeScheduleIds));
+
+        $itemsBySchedule = [];
+        $uniqueLabels = [];
+        $seenLabels = [];
+
+        if (!empty($allTypeScopeScheduleIds)) {
+            $checklistRows = DB::table('preventive_maintenance_checklist_items')
+                ->whereIn('schedule_id', $allTypeScopeScheduleIds)
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get(['schedule_id', 'label']);
+
+            foreach ($checklistRows as $ci) {
+                $label = trim((string) ($ci->label ?? ''));
+                if ($label === '') {
+                    continue;
+                }
+                $itemsBySchedule[(int) $ci->schedule_id][] = $label;
+
+                $normLabel = mb_strtolower((string) preg_replace('/\s+/', ' ', $label));
+                if (!isset($seenLabels[$normLabel])) {
+                    $seenLabels[$normLabel] = true;
+                    $uniqueLabels[] = $label;
+                }
+            }
+        }
+
+        // Deduplicate sibling templates by (interval, normalized instruction, normalized checklist labels)
+        $templatesMap = [];
+        foreach ($siblingSchedules as $sched) {
+            $intervalKey = "{$sched->interval_value}:{$sched->interval_unit}";
+            if (isset($occupiedIntervals[$intervalKey])) {
+                continue;
+            }
+
+            $labels = $itemsBySchedule[(int) $sched->id] ?? [];
+            $normInstruction = mb_strtolower(trim((string) preg_replace('/\s+/', ' ', (string) ($sched->instruction ?? ''))));
+            $normLabels = array_map(
+                fn (string $lbl) => mb_strtolower(trim((string) preg_replace('/\s+/', ' ', $lbl))),
+                $labels
+            );
+            $sig = $intervalKey . '|' . $normInstruction . '|' . implode('|', $normLabels);
+
+            if (!isset($templatesMap[$sig])) {
+                $templatesMap[$sig] = [
+                    'signature' => md5($sig),
+                    'interval_value' => (int) $sched->interval_value,
+                    'interval_unit' => (string) $sched->interval_unit,
+                    'due_day' => $sched->due_day !== null ? (int) $sched->due_day : null,
+                    'due_month' => $sched->due_month !== null ? (int) $sched->due_month : null,
+                    'reminder_days_before' => (int) ($sched->reminder_days_before ?? 0),
+                    'instruction' => trim((string) ($sched->instruction ?? '')),
+                    'checklist_items' => $labels,
+                    'asset_count' => 1,
+                ];
+            } else {
+                $templatesMap[$sig]['asset_count']++;
+            }
+        }
+
+        $templates = array_values($templatesMap);
+        usort($templates, fn (array $a, array $b) => $b['asset_count'] <=> $a['asset_count']);
+        natcasesort($uniqueLabels);
+
+        return [
+            'templates' => $templates,
+            'checklist_labels' => array_values($uniqueLabels),
+        ];
+    }
+
+    /**
      * Fetch flattened AssetLifecycle rows filtered to preventive maintenance events for a single asset.
      *
      * @return array<int, array<string, mixed>>
