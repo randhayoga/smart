@@ -7,7 +7,6 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
-use PhpOffice\PhpSpreadsheet\Worksheet\PageSetup;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -158,14 +157,16 @@ class NonConsumableByLocationExcelExporter
             }
         }
 
-        // A4 Landscape Print Setup (fit 1 page wide, repeat table header row)
-        $pageSetup = $sheet->getPageSetup();
-        $pageSetup->setPaperSize(PageSetup::PAPERSIZE_A4);
-        $pageSetup->setOrientation(PageSetup::ORIENTATION_LANDSCAPE);
-        $pageSetup->setFitToWidth(1);
-        $pageSetup->setFitToHeight(0);
-        $pageSetup->setRowsToRepeatAtTopByStartAndEnd($tableHeaderRow, $tableHeaderRow);
-        $sheet->setShowGridlines(true);
+        // A4 Landscape zero-setup print layout (fit 1 page wide, repeat table header row, narrow margins, footer)
+        $lastUsedRow = max($tableHeaderRow, $lastDataRow);
+        ExcelPrintSetup::applyA4Landscape(
+            $sheet,
+            'G',
+            $lastUsedRow,
+            1,
+            [$tableHeaderRow, $tableHeaderRow],
+            null,
+        );
 
         return $spreadsheet;
     }

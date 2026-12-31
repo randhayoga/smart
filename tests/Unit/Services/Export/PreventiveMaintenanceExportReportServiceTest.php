@@ -17,6 +17,7 @@ use App\Models\Master\Type;
 use App\Models\Master\Uom;
 use App\Models\User;
 use App\Services\Export\PreventiveMaintenanceExportReportService;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -389,5 +390,102 @@ class PreventiveMaintenanceExportReportServiceTest extends TestCase
             'AC-0001 pada minggu 1 (Cek Pipa) : Sambungan retak (Sudah diperbaiki pada 05/03/2026)',
             'AC-0001 pada minggu 3 : Freon menipis',
         ], $report['notes']);
+    }
+
+    public function test_caps_future_columns_and_executions_when_exporting_mid_year(): void
+    {
+        Carbon::setTestNow(Carbon::create(2026, 7, 15, 10, 0, 0));
+
+        try {
+            $asset = Asset::withoutLifecycleLogging(fn () => Asset::create([
+                'number' => 'AC-MID-01',
+                'lot_id' => $this->acLot->id,
+                'location_id' => $this->roomA->id,
+                'active_status' => 'aktif',
+                'status' => 'tersedia',
+                'condition' => 'bagus',
+            ]));
+
+            $monthly1 = PreventiveMaintenanceSchedule::create([
+                'type_id' => $this->acType->id,
+                'interval_value' => 1,
+                'interval_unit' => 'month',
+                'due_day' => 10,
+                'is_active' => true,
+            ]);
+            PreventiveMaintenanceSchedule::create([
+                'type_id' => $this->acType->id,
+                'interval_value' => 3,
+                'interval_unit' => 'month',
+                'due_day' => 10,
+                'due_month' => 3,
+                'is_active' => true,
+            ]);
+            PreventiveMaintenanceSchedule::create([
+                'type_id' => $this->acType->id,
+                'interval_value' => 1,
+                'interval_unit' => 'day',
+                'is_active' => true,
+            ]);
+            PreventiveMaintenanceSchedule::create([
+                'type_id' => $this->acType->id,
+                'interval_value' => 3,
+                'interval_unit' => 'day',
+                'is_active' => true,
+            ]);
+            PreventiveMaintenanceSchedule::create([
+                'type_id' => $this->acType->id,
+                'interval_value' => 1,
+                'interval_unit' => 'week',
+                'is_active' => true,
+            ]);
+
+            // Execution in July (included) and future execution in September (must be excluded)
+            AssetPreventiveMaintenance::create([
+                'asset_id' => $asset->id,
+                'schedule_id' => $monthly1->id,
+                'performed_by' => $this->techA->id,
+                'performed_at' => '2026-07-10 09:00:00',
+                'result' => 'ok',
+            ]);
+            AssetPreventiveMaintenance::create([
+                'asset_id' => $asset->id,
+                'schedule_id' => $monthly1->id,
+                'performed_by' => $this->techA->id,
+                'performed_at' => '2026-09-10 09:00:00',
+                'result' => 'not_ok',
+                'note' => 'Future record should not appear',
+            ]);
+
+            // Monthly 1-month in July 2026 -> capped at 7 months (Jan-Jul)
+            $m1 = $this->service->buildReport($this->acType->id, 1, 'month', 2026);
+            $this->assertCount(7, $m1['time_columns']);
+            $this->assertSame('OK', $m1['assets'][0]['checklist_rows'][0]['results'][7]);
+            $this->assertEmpty($m1['notes']);
+
+            // Monthly 3-month in July 2026 -> ceil(7 / 3) = 3 slots (Q1, Q2, Q3)
+            $m3 = $this->service->buildReport($this->acType->id, 3, 'month', 2026);
+            $this->assertCount(3, $m3['time_columns']);
+
+            // Past year 2025 monthly 1-month -> still full 12 months
+            $m1Past = $this->service->buildReport($this->acType->id, 1, 'month', 2025);
+            $this->assertCount(12, $m1Past['time_columns']);
+
+            // Daily July 2026 (day 15): 1-day -> 15 cols, 3-day -> ceil(15/3) = 5 cols
+            $d1July = $this->service->buildReport($this->acType->id, 1, 'day', 2026, 7);
+            $this->assertCount(15, $d1July['time_columns']);
+            $d3July = $this->service->buildReport($this->acType->id, 3, 'day', 2026, 7);
+            $this->assertCount(5, $d3July['time_columns']);
+
+            // Daily past month June 2026 -> full 30 cols
+            $d1June = $this->service->buildReport($this->acType->id, 1, 'day', 2026, 6);
+            $this->assertCount(30, $d1June['time_columns']);
+
+            // Weekly July 2026 (day 15 -> week 3): 1-week -> 3 cols
+            $w1July = $this->service->buildReport($this->acType->id, 1, 'week', 2026, 7);
+            $this->assertCount(3, $w1July['time_columns']);
+        } finally {
+            Carbon::setTestNow();
+        }
     }
 }

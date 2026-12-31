@@ -36,7 +36,16 @@ const selectedMonth = ref<number>(currentMonth);
 const downloadingFormat = ref<'xlsx' | 'pdf' | null>(null);
 
 const yearOptions = [currentYear, currentYear - 1];
-const monthNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const availableMonths = computed(() => {
+  const maxMonth = selectedYear.value === currentYear ? currentMonth : 12;
+  return Array.from({ length: maxMonth }, (_, idx) => idx + 1);
+});
+
+watch(selectedYear, (yr) => {
+  if (yr === currentYear && selectedMonth.value > currentMonth) {
+    selectedMonth.value = currentMonth;
+  }
+});
 
 const selectedType = computed(() => {
   if (typeId.value === null || typeId.value === '') return null;
@@ -318,7 +327,7 @@ const handleDownload = async (format: 'xlsx' | 'pdf') => {
               :side-offset="4"
             >
               <DropdownMenuItem
-                v-for="m in monthNumbers"
+                v-for="m in availableMonths"
                 :key="m"
                 data-testid="month-dropdown-item"
                 @select="selectedMonth = m"

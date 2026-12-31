@@ -247,6 +247,11 @@ class NonConsumableByLocationExportTest extends TestCase
 
             $this->assertSame(PageSetup::PAPERSIZE_A4, $sheet->getPageSetup()->getPaperSize());
             $this->assertSame(PageSetup::ORIENTATION_LANDSCAPE, $sheet->getPageSetup()->getOrientation());
+            $this->assertTrue($sheet->getPageSetup()->getFitToPage());
+            $this->assertTrue($sheet->getPageSetup()->getHorizontalCentered());
+            $this->assertSame('A1:G7', $sheet->getPageSetup()->getPrintArea());
+            $this->assertFalse($sheet->getPrintGridlines());
+            $this->assertStringContainsString('Halaman &P dari &N', $sheet->getHeaderFooter()->getOddFooter());
 
             $this->assertSame('DAFTAR ASSET & INVENTARIS PT REKAYASA ENGINEERING', $sheet->getCell('A1')->getValue());
             $this->assertSame('Ruang Server', $sheet->getCell('A2')->getValue());

@@ -661,13 +661,22 @@ class PreventiveMaintenanceExportReportService
     protected function resolvePeriodAndColumns(string $mode, int $intervalValue, int $year, ?int $month): array
     {
         $step = max(1, $intervalValue);
+        $now = now();
+        $todayEnd = $now->copy()->endOfDay();
 
         if ($mode === 'daily') {
             $m = max(1, min(12, $month ?? 1));
             $start = Carbon::create($year, $m, 1, 0, 0, 0);
             $end = $start->copy()->endOfMonth()->endOfDay();
+            if ($end->gt($todayEnd)) {
+                $end = $todayEnd->copy();
+            }
+
             $daysInMonth = (int) $start->daysInMonth;
-            $slotCount = max(1, (int) ceil($daysInMonth / $step));
+            $effectiveDays = ($year === (int) $now->year && $m === (int) $now->month)
+                ? min($daysInMonth, (int) $now->day)
+                : $daysInMonth;
+            $slotCount = max(1, (int) ceil($effectiveDays / $step));
             $cols = [];
             for ($d = 1; $d <= $slotCount; $d++) {
                 $cols[] = ['key' => $d, 'label' => (string) $d];
@@ -687,8 +696,16 @@ class PreventiveMaintenanceExportReportService
             $m = max(1, min(12, $month ?? 1));
             $start = Carbon::create($year, $m, 1, 0, 0, 0);
             $end = $start->copy()->endOfMonth()->endOfDay();
-            $weeksInMonth = (int) ceil($start->daysInMonth / 7);
-            $slotCount = max(1, (int) ceil($weeksInMonth / $step));
+            if ($end->gt($todayEnd)) {
+                $end = $todayEnd->copy();
+            }
+
+            $daysInMonth = (int) $start->daysInMonth;
+            $effectiveDays = ($year === (int) $now->year && $m === (int) $now->month)
+                ? min($daysInMonth, (int) $now->day)
+                : $daysInMonth;
+            $effectiveWeeks = (int) ceil($effectiveDays / 7);
+            $slotCount = max(1, (int) ceil($effectiveWeeks / $step));
             $cols = [];
             for ($w = 1; $w <= $slotCount; $w++) {
                 $cols[] = ['key' => $w, 'label' => (string) $w];
@@ -707,7 +724,14 @@ class PreventiveMaintenanceExportReportService
         if ($mode === 'monthly') {
             $start = Carbon::create($year, 1, 1, 0, 0, 0);
             $end = Carbon::create($year, 12, 31, 23, 59, 59);
-            $slotCount = max(1, (int) ceil(12 / $step));
+            if ($end->gt($todayEnd)) {
+                $end = $todayEnd->copy();
+            }
+
+            $effectiveMonths = $year === (int) $now->year
+                ? (int) $now->month
+                : 12;
+            $slotCount = max(1, (int) ceil($effectiveMonths / $step));
             $cols = [];
             for ($m = 1; $m <= $slotCount; $m++) {
                 $cols[] = ['key' => $m, 'label' => (string) $m];
@@ -721,6 +745,9 @@ class PreventiveMaintenanceExportReportService
         $endYear = $year + $spanYears - 1;
         $start = Carbon::create($year, 1, 1, 0, 0, 0);
         $end = Carbon::create($endYear, 12, 31, 23, 59, 59);
+        if ($end->gt($todayEnd)) {
+            $end = $todayEnd->copy();
+        }
         $yearLabel = $spanYears > 1 ? "{$year}-{$endYear}" : (string) $year;
 
         return [

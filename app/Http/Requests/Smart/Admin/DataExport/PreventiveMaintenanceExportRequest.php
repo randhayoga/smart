@@ -22,9 +22,13 @@ class PreventiveMaintenanceExportRequest extends FormRequest
      */
     public function rules(): array
     {
-        $currentYear = (int) now()->year;
+        $now = now();
+        $currentYear = (int) $now->year;
+        $currentMonth = (int) $now->month;
+        $selectedYear = (int) $this->input('year', $currentYear);
         $intervalUnit = (string) $this->input('interval_unit', '');
         $requiresMonth = in_array($intervalUnit, ['day', 'week'], true);
+        $maxMonth = $selectedYear === $currentYear ? $currentMonth : 12;
 
         return [
             'type_id' => ['required', 'integer', 'exists:types,id'],
@@ -32,8 +36,8 @@ class PreventiveMaintenanceExportRequest extends FormRequest
             'interval_unit' => ['required', 'string', Rule::in(['day', 'week', 'month'])],
             'year' => ['required', 'integer', Rule::in([$currentYear, $currentYear - 1])],
             'month' => $requiresMonth
-                ? ['required', 'integer', 'between:1,12']
-                : ['nullable', 'integer', 'between:1,12'],
+                ? ['required', 'integer', "between:1,{$maxMonth}"]
+                : ['nullable', 'integer', "between:1,{$maxMonth}"],
             'format' => ['required', 'string', Rule::in(['xlsx', 'pdf'])],
         ];
     }

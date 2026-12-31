@@ -17,6 +17,7 @@ use App\Models\Master\Type;
 use App\Models\Master\Uom;
 use App\Models\User;
 use App\Services\Export\PreventiveMaintenanceExportReportService;
+use Carbon\Carbon;
 use Database\Seeders\RoleAndPermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PhpOffice\PhpSpreadsheet\IOFactory;
@@ -233,9 +234,14 @@ class PreventiveMaintenanceExportTest extends TestCase
 
             $this->assertSame(PageSetup::PAPERSIZE_A4, $sheet->getPageSetup()->getPaperSize());
             $this->assertSame(PageSetup::ORIENTATION_LANDSCAPE, $sheet->getPageSetup()->getOrientation());
+            $this->assertTrue($sheet->getPageSetup()->getFitToPage());
+            $this->assertTrue($sheet->getPageSetup()->getHorizontalCentered());
+            $this->assertFalse($sheet->getPrintGridlines());
+            $this->assertStringContainsString('Halaman &P dari &N', $sheet->getHeaderFooter()->getOddFooter());
             $this->assertSame(['A', 'H'], $sheet->getPageSetup()->getColumnsToRepeatAtLeft());
             // 3-day interval in Jan (31 days) -> ceil(31/3) = 11 time cols -> fits 1 page wide
             $this->assertSame(1, $sheet->getPageSetup()->getFitToWidth());
+            $this->assertNotEmpty($sheet->getPageSetup()->getPrintArea());
 
             $this->assertSame('Checklist Maintenance per 3 Hari Electronic Panel Listrik', $sheet->getCell('A1')->getValue());
             $this->assertSame('Pekerjaan: Pengecekan tegangan panel', $sheet->getCell('A2')->getValue());
@@ -362,6 +368,99 @@ class PreventiveMaintenanceExportTest extends TestCase
             $this->assertSame("Nama\nPetugas", $sheet->getCell('M5')->getValue());
         } finally {
             @unlink($tmpFile);
+        }
+    }
+
+    public function test_rejects_future_month_and_caps_mid_year_monthly_pdf_and_xlsx(): void
+    {
+        Carbon::setTestNow(Carbon::create(2026, 7, 15, 10, 0, 0));
+
+        try {
+            PreventiveMaintenanceSchedule::create([
+                'type_id' => $this->acType->id,
+                'interval_value' => 1,
+                'interval_unit' => 'month',
+                'due_day' => 10,
+                'instruction' => 'Servis bulanan',
+                'is_active' => true,
+            ]);
+
+            // Future month (August 2026) rejected for daily schedule
+            $this->actingAs($this->adminUser)
+                ->getJson(route('smart.data-export.preventive-maintenance.download', [
+                    'type_id' => $this->acType->id,
+                    'interval_value' => 3,
+                    'interval_unit' => 'day',
+                    'year' => 2026,
+                    'month' => 8,
+                    'format' => 'pdf',
+                ]))
+                ->assertStatus(422)
+                ->assertJsonValidationErrors(['month']);
+
+            // Mid-year monthly PDF splits 7 months cleanly into 4 + 3 (no Aug-Dec)
+            $report = app(PreventiveMaintenanceExportReportService::class)
+                ->buildReport($this->acType->id, 1, 'month', 2026, null, 'Admin Audit');
+            $html = view('exports.preventive-maintenance', $report)->render();
+
+            $this->assertStringContainsString('Bagian 1/2 (Bulan 1–4)', $html);
+            $this->assertStringContainsString('Bagian 2/2 (Bulan 5–7)', $html);
+            $this->assertStringNotContainsString('Bulan 9–12', $html);
+
+            // Mid-year monthly Excel has exactly 7 month columns (I..O) and Nama Petugas in P
+            $xlsxRes = $this->actingAs($this->adminUser)
+                ->get(route('smart.data-export.preventive-maintenance.download', [
+                    'type_id' => $this->acType->id,
+                    'interval_value' => 1,
+                    'interval_unit' => 'month',
+                    'year' => 2026,
+                    'format' => 'xlsx',
+                ]))
+                ->assertOk();
+
+            $tmpFile = tempnam(sys_get_temp_dir(), 'pm_midyear_') . '.xlsx';
+            file_put_contents($tmpFile, $xlsxRes->streamedContent());
+            try {
+                $sheet = IOFactory::load($tmpFile)->getActiveSheet();
+                $this->assertSame('7', $sheet->getCell('O6')->getValue());
+                $this->assertSame("Nama\nPetugas", $sheet->getCell('P5')->getValue());
+                $this->assertTrue($sheet->getPageSetup()->getFitToPage());
+            } finally {
+                @unlink($tmpFile);
+            }
+
+            // Wide 31-day Daily Excel (Jan 2026) sets fitToWidth = 3 with explicit column breaks & repeating A:H
+            PreventiveMaintenanceSchedule::create([
+                'type_id' => $this->acType->id,
+                'interval_value' => 1,
+                'interval_unit' => 'day',
+                'instruction' => 'Cek harian',
+                'is_active' => true,
+            ]);
+            $dailyXlsxRes = $this->actingAs($this->adminUser)
+                ->get(route('smart.data-export.preventive-maintenance.download', [
+                    'type_id' => $this->acType->id,
+                    'interval_value' => 1,
+                    'interval_unit' => 'day',
+                    'year' => 2026,
+                    'month' => 1,
+                    'format' => 'xlsx',
+                ]))
+                ->assertOk();
+
+            $tmpDaily = tempnam(sys_get_temp_dir(), 'pm_daily31_') . '.xlsx';
+            file_put_contents($tmpDaily, $dailyXlsxRes->streamedContent());
+            try {
+                $dailySheet = IOFactory::load($tmpDaily)->getActiveSheet();
+                $this->assertTrue($dailySheet->getPageSetup()->getFitToPage());
+                $this->assertSame(3, $dailySheet->getPageSetup()->getFitToWidth());
+                $this->assertSame(['A', 'H'], $dailySheet->getPageSetup()->getColumnsToRepeatAtLeft());
+                $this->assertNotEmpty($dailySheet->getColumnBreaks());
+            } finally {
+                @unlink($tmpDaily);
+            }
+        } finally {
+            Carbon::setTestNow();
         }
     }
 }

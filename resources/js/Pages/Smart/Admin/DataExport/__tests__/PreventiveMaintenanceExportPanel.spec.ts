@@ -166,4 +166,36 @@ describe('PreventiveMaintenanceExportPanel.vue', () => {
       })
     );
   });
+
+  it('caps month options to current month for current year and restores all 12 months for previous year', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 6, 15, 10, 0, 0)); // July 15, 2026
+
+    try {
+      const wrapper = mountPanel('en');
+      await wrapper.findComponent({ name: 'Combobox' }).vm.$emit('update:modelValue', 1);
+      await flushPromises();
+      await wrapper.findAll('[data-testid="interval-dropdown-item"]')[0].trigger('click');
+      await flushPromises();
+
+      // Current year (2026): only Jan..Jul (7 months)
+      expect(wrapper.findAll('[data-testid="month-dropdown-item"]')).toHaveLength(7);
+
+      // Switch to previous year (2025): all 12 months available
+      await wrapper.findAll('[data-testid="year-dropdown-item"]')[1].trigger('click');
+      await flushPromises();
+      expect(wrapper.findAll('[data-testid="month-dropdown-item"]')).toHaveLength(12);
+
+      // Pick December 2025, then switch back to 2026 -> auto-clamps to July
+      await wrapper.findAll('[data-testid="month-dropdown-item"]')[11].trigger('click');
+      await flushPromises();
+      expect(wrapper.get('[data-testid="month-dropdown-trigger"]').text()).toContain('December');
+
+      await wrapper.findAll('[data-testid="year-dropdown-item"]')[0].trigger('click');
+      await flushPromises();
+      expect(wrapper.get('[data-testid="month-dropdown-trigger"]').text()).toContain('July');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

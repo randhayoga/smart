@@ -8,7 +8,7 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
-use PhpOffice\PhpSpreadsheet\Worksheet\PageSetup;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -247,7 +247,14 @@ class PreventiveMaintenanceExcelExporter
                         }
                     }
 
-                    $sheet->getRowDimension($r)->setRowHeight(18);
+                    // Dynamic row height so wrapped checklist labels (and multi-line performers) never clip when printed
+                    $labelText = (string) $ciRow['label'];
+                    $labelLines = max(1, (int) ceil(mb_strlen($labelText) / 26));
+                    $performerLines = $rowCount === 1
+                        ? max(1, substr_count((string) $asset['performers_text'], "\n") + 1)
+                        : 1;
+                    $neededLines = max($labelLines, $performerLines);
+                    $sheet->getRowDimension($r)->setRowHeight(max(18, $neededLines * 13 + 4));
                 }
 
                 $currentRow = $endRow + 1;
@@ -392,15 +399,25 @@ class PreventiveMaintenanceExcelExporter
         }
         $sheet->getColumnDimension($lastColLetter)->setWidth(18);
 
-        // A4 Landscape Print Setup with Left Columns (A:H) & Table Headers Repeating on Every Printed Page
-        $pageSetup = $sheet->getPageSetup();
-        $pageSetup->setPaperSize(PageSetup::PAPERSIZE_A4);
-        $pageSetup->setOrientation(PageSetup::ORIENTATION_LANDSCAPE);
-        $pageSetup->setFitToWidth($timeColCount > 16 ? 2 : 1);
-        $pageSetup->setFitToHeight(0);
-        $pageSetup->setColumnsToRepeatAtLeftByStartAndEnd('A', 'H');
-        $pageSetup->setRowsToRepeatAtTopByStartAndEnd($headerRow1, $headerRow2);
-        $sheet->setShowGridlines(true);
+        // A4 Landscape zero-setup print layout with repeating Columns A:H, headers, narrow margins, and clean breaks
+        $fitToWidth = $timeColCount > 12 ? (int) ceil($timeColCount / 11) : 1;
+
+        if ($fitToWidth > 1) {
+            $chunkSize = (int) ceil($timeColCount / $fitToWidth);
+            for ($breakOffset = $chunkSize; $breakOffset < $timeColCount; $breakOffset += $chunkSize) {
+                $breakColLetter = Coordinate::stringFromColumnIndex($firstTimeColIdx + $breakOffset);
+                $sheet->setBreak("{$breakColLetter}1", Worksheet::BREAK_COLUMN);
+            }
+        }
+
+        ExcelPrintSetup::applyA4Landscape(
+            $sheet,
+            $lastColLetter,
+            $sigNameRow,
+            $fitToWidth,
+            [$headerRow1, $headerRow2],
+            ['A', 'H'],
+        );
 
         return $spreadsheet;
     }
